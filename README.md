@@ -2,7 +2,7 @@
 
 [Launch the editor](https://lab-studio-3d.vercel.app/)
 
-Design a room from an empty floor, or choose Demo to open the photo-based example. The interface uses the embedded MIT-licensed Three.js library and a deterministic English command parser. Commands and model edits stay on the device. No API keys or server-side image processing are required. Optional photo detection downloads about 20 MB of public model and runtime assets.
+The workspace opens on the photo-based example. Choose New lab to start with an empty floor. Demo reloads the sample. The interface uses the embedded MIT-licensed Three.js library and a deterministic English command parser. Commands and model edits stay on the device. No API keys or server-side image processing are required. Optional photo detection downloads about 20 MB of public model and runtime assets.
 
 ## Quick start
 
@@ -31,6 +31,10 @@ To run locally open index.html. To test the service worker serve the folder on l
 ## Limitations
 
 The assistant recognizes supported command patterns. Check dimensions and placement after each change. Overlap warnings are approximate. This is a conceptual layout editor. It does not certify construction, access, or laboratory compliance.
+
+## Fullscreen
+
+Use the expand icon at the upper right or press F. On touchscreens, pinch to zoom and drag empty space to orbit. Open Tools to return to the editing panel, choose an item, and tap the canvas to place it. Undo, New lab and Save HTML are also available from Tools. Tap the collapse icon to exit. When the browser disallows native fullscreen, the editor fills the available tab.
 
 ## Manual edit
 

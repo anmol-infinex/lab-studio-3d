@@ -1,1 +1,1 @@
-{"name":"Lab Studio 3D","short_name":"Lab Studio","start_url":"/","scope":"/","display":"standalone","theme_color":"#151e2a","background_color":"#ffffff","icons":[{"src":"/studio.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Lab Studio 3D","short_name":"Lab Studio","start_url":"/","scope":"/","display":"standalone","theme_color":"#101010","background_color":"#0c0c0c","icons":[{"src":"/studio.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
