@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab Studio • Room 01</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab Studio 3D</title><meta name="theme-color" content="#151e2a">
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:#192e3b;background:#edf1f4}header,section,.row,nav{display:flex;align-items:center;gap:9px}header{height:68px;padding:0 24px;background:white;border-bottom:1px solid #dae2e6}header strong{font-size:20px;letter-spacing:-.7px}header svg{background:#08796f;border-radius:10px;padding:7px}i{flex:1}button,input,select{font:inherit;color:inherit;border-radius:8px;border:1px solid #d6dfe3;background:white;padding:10px;min-width:0}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{background:#ecfaf7;color:#05645c}button:disabled{opacity:.4}button.on{background:#08796f;color:white;border-color:#08796f}main{display:grid;grid-template-columns:1fr 302px;height:calc(100dvh - 68px)}article{position:relative;overflow:hidden;background:radial-gradient(#f9fafb,#e4eaee)}canvas{display:block;touch-action:none;cursor:grab;width:100%;height:100%}aside{overflow:auto;background:white;border-left:1px solid #d6dfe3;padding:22px}h2{margin:0 0 16px;font-size:17px;letter-spacing:-.3px}small,label,p{color:#617380;font-size:12px;line-height:1.5}label{display:block;flex:1;min-width:0}input,select{display:block;width:100%;margin:4px 0 9px;font-size:14px;color:#182d3a}hr{border:none;border-top:1px solid #e4e9ec;margin:20px 0}nav,section,footer,#hint{position:absolute;z-index:2}nav,section{top:18px;background:white;padding:4px;border-radius:11px;box-shadow:0 2px 9px #18354715;gap:3px}nav{left:18px}section{right:18px}nav button,section button{border:none}footer{bottom:16px;text-align:center;left:0;width:100%;font-size:12px;color:#526471;pointer-events:none}#hint{bottom:46px;left:50%;transform:translateX(-50%);background:#fff1d4;color:#803900;border-radius:7px;padding:8px;font-size:12px;white-space:nowrap}.dim{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:#183542;color:white;font:bold 12px monospace;border-radius:5px;padding:5px 8px;white-space:nowrap}#add{white-space:nowrap}.tag{font-size:11px;font-weight:bold;color:#08796f;background:#e2f4f1;border-radius:6px;padding:5px 7px}#ops button{flex:1;padding:9px 4px}#fields{margin-top:8px}#note{background:#f2f6f7;padding:10px;border-radius:8px}select{margin-bottom:6px} @media(max-width:760px){main{display:block;height:auto}article{height:56dvh}aside{padding:16px}header{padding:0 9px;height:58px;gap:5px}header strong{font-size:16px}button{padding:8px}nav,section{top:8px}nav{left:6px}section{right:6px}footer{font-size:10px;bottom:5px}header small{display:none}}
 
@@ -12,10 +12,52 @@ button:hover{background:#355062;color:white}small,p,label,footer{color:#aabacc}h
 #tools{position:absolute;bottom:43px;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;border-radius:12px;padding:5px;gap:5px;box-shadow:0 8px 22px #06121e55}
 #hint{bottom:103px}.dim{background:#101a26;color:#87f3dc;border:1px solid #477077}
 @media(max-width:760px){#tools{bottom:23px}#hint{bottom:73px}article footer{font-size:0;bottom:0;padding:1px 0}footer:after{content:'Drag to move or orbit · Scroll to zoom';font-size:11px}header svg{width:27px;height:27px}button{font-size:12px;padding:7px}article{min-height:390px}}
+header{gap:12px}header button{padding:9px 14px}
+main{grid-template-columns:minmax(0,1fr) 356px}
+aside{padding:0;display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:flex;padding:14px;gap:6px;border-bottom:1px solid #2d3949}
+#tabs button{flex:1}
+#edit,#assistant{padding:18px;overflow:auto}
+#assistant{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+[hidden]{display:none!important}
+#log{overflow:auto;flex:1;min-height:85px;scrollbar-width:thin}
+#log div{white-space:pre-line;overflow-wrap:anywhere;background:#212e3e;border-radius:4px 13px 13px 13px;line-height:1.5;padding:12px;margin:0 8px 12px 0;font-size:13px}
+#log div.mine{background:#16413f;border-radius:13px 4px 13px 13px;margin:0 0 12px 18px;color:#c0fff0}
+#log div:before{display:block;content:'BUILDER';font-size:10px;font-weight:700;color:#70dfc7;letter-spacing:1px;margin-bottom:5px}
+#log div.mine:before{content:'YOU'}
+#examples{display:flex;gap:6px;flex-wrap:wrap}
+#examples button,#sides button{font-size:12px;font-weight:500;padding:7px 10px}
+#examples button{border-radius:16px}
+#compose{background:#0e1621;border:1px solid #466070;padding:10px;border-radius:13px}
+#compose:focus-within{border-color:#55dfc1}
+textarea{width:100%;resize:none;background:transparent;color:white;font:14px/1.5 system-ui;border:none;outline:none}
+#summary{position:absolute;top:80px;left:18px;pointer-events:none;z-index:2;background:#152332ee;padding:9px 13px;border-radius:10px;box-shadow:0 3px 12px #12223120;font-size:12px}
+#summary b{display:block;color:#7cebd3;margin-bottom:3px;font-size:13px}
+#sides{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#edit h2{margin-bottom:10px}
+#edit hr{margin:14px 0}
+#assistant h2{margin:0}
+#assistant small{font-size:11px}
+#edit select{margin:7px 0}
+@media(max-width:900px){main{grid-template-columns:1fr 315px}header{gap:6px}header button{padding:7px}#summary{top:65px;left:9px}}
+@media(max-width:760px){main{display:block}aside{height:560px}header strong{font-size:14px}header svg{display:none}header button{font-size:11px;padding:6px}#summary{top:51px;font-size:10px;padding:5px 8px}#summary b{font-size:11px}#assistant{padding:12px}#tools button{padding:7px 5px}header{padding:0 5px;gap:4px}header:has(#install:not([hidden])) strong{display:none}#tabs{padding:8px}}
 </style>
-<header><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5Z M2 6.5 12 12 22 6.5 M12 12V23M7 9.25 17 3.75"/></svg><strong>Lab Studio</strong><small> / &nbsp; Room 01</small><i></i><button id="undo">Undo</button><button id="reset">Reset</button><button class="on" id="save">Save HTML</button></header>
-<main><article id="view"><nav><button id="orbit" class="on">3D view</button><button id="plan">2D plan</button></nav><section><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><button id="walls">Walls</button></section><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap">Snap 5 cm</button><button id="shot">PNG</button></div><footer>1 m grid · Drag objects to move · Drag empty space to orbit · Scroll to zoom · Right-drag to pan</footer></article>
-<aside><div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><small>Wall benches adjust to the room. Freestanding items keep their size.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Photo-based model with estimated sizes. Front wall and entrance are unconfirmed. Save HTML downloads an editable copy of your layout.</p></aside></main>
+<header><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5Z M2 6.5 12 12 22 6.5 M12 12V23M7 9.25 17 3.75"/></svg><strong>Lab Studio</strong><small> / &nbsp; 3D designer</small><i></i><button hidden id="install">Install</button><button id="undo">Undo</button><button id="reset">New lab</button><button id="demo">Demo</button><button class="on" id="save">Save HTML</button></header>
+<main><article id="view"><div id="summary"></div><nav><button id="orbit" class="on">3D view</button><button id="plan">2D plan</button></nav><section><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><button id="walls">Walls</button></section><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap">Snap 5 cm</button><button id="shot">PNG</button></div><footer>1 m grid · Drag objects to move · Drag empty space to orbit · Scroll to zoom · Right-drag to pan</footer></article>
+<aside><div id="tabs"><button id="chatTab" class="on">✦ Lab builder</button><button id="editTab">Edit manually</button></div>
+<div id="assistant"><div class="row"><h2>Design chat</h2><i></i><span class="tag">● Local · Offline</span></div>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="examples">
+<button data-cmd="Build a basic lab 10 x 7 x 3 m with four walls and a front door">+ Room &amp; door</button>
+<button data-cmd="Add an island in the center">+ Island</button>
+<button data-cmd="Add 3 benches along the back wall">+ Benches</button>
+<button data-cmd="Add 4 chairs">+ Chairs</button>
+<button data-cmd="Add a 3 m partition on the left">+ Partition</button>
+<button data-cmd="Help">Commands</button></div>
+<form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Build a lab 8 m wide, 10 m long and 3 m high with a front door"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
+<small>Rule-based commands run on your device. Save HTML keeps an editable offline copy.</small></div>
+<div id="edit" hidden>
+<div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
 <script>/*The MIT License
 
 Copyright © 2010-2021 three.js authors
@@ -67,21 +109,21 @@ const pen=grain.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,256,256);
 for(let i=0;i<410;i++){pen.fillStyle='rgba(113,67,31,'+(.025+.04*Math.sin(i)**2)+')';pen.fillRect(i*113%256,i*37%320-80,1,50+i%100)}
 const veneer=new T.CanvasTexture(grain);
 function box(g,x,y,z,w,h,d,col,round=false){let m=mats[col]??=new T.MeshStandardMaterial({color:col,roughness:col===stone?.29:.72,map:col===oak?veneer:null,metalness:col===metal?.35:0});let b=new T.Mesh(round?cyl:cube,m);b.position.set(x,y,z);b.scale.set(w,h,d);b.receiveShadow=true;b.castShadow=h>.025;g.add(b);return b}
-const sizes={'Central island':[1.7,3.25,1.98],'Glass cabinet':[.55,1.85,2.24],'Chair':[.52,.53,.96],'Computer':[.57,.42,.48],'Instrument':[.42,.42,.35],'Workbench':[1.4,.68,.9],'Upper cabinets':[.36,4.7,.78]};
+const sizes={Partition:[2,.11,2.6],'Central island':[1.7,3.25,1.98],'Glass cabinet':[.55,1.85,2.24],'Chair':[.52,.53,.96],'Computer':[.57,.42,.48],'Instrument':[.42,.42,.35],'Workbench':[1.4,.68,.9],'Upper cabinets':[.36,4.7,.78]};
 function item(k,x,z,a=0,y=0){let [w,d,h]=sizes[k];return {k,x,z,a,y,w,d,h}}
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
 for(let [x,z,a] of [[2,.34,0],[4.7,.34,0],[5.7,.34,0],[.34,1.55,270],[.34,2.56,270],[.34,4.24,270],[7.04,2.5,90],[7.04,3.35,90],[3.24,4.6,90]])o.push(item('Instrument',x,z,a,.9));
-return {W:7.4,D:7.2,H:2.85,o}}
-let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||initial(),sel=0,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
+return {demo:true,sides:["left","right","back"],doors:[],W:7.4,D:7.2,H:2.85,o}}
+let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||blank(),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
 function cabinet(g,w,d,h,upper=false){let n=Math.max(1,Math.round(w/.52));box(g,0,h/2,0,w,h,d-.03,upper?trim:oak);for(let i=0;i<n;i++){let x=(i+.5)*w/n-w/2;box(g,x,h/2,d/2,w/n-.009,h-.025,.028,upper?white:oak);if(upper)box(g,x,h/2,d/2+.016,w/n-.065,h-.095,.01,0x67828a);else box(g,x,h*.81,d/2+.022,.116,.022,.025,metal)}}
 function bench(g,w,d,h){cabinet(g,w-.02,d-.04,h-.05);box(g,0,h-.025,0,w,.05,d,stone)}
 function group(x,y,z,a=0){let g=new T.Group();root.add(g);g.position.set(x,y,z);g.rotation.y=-a*Math.PI/180;return g}
 function model(o,i){let {k,x,y,z,a,w,d,h}=o,g=group(x-s.W/2,y,z-s.D/2,a);groups.push(g);g.userData.index=i;
 let b=(...args)=>box(g,...args);
 if(k==='Central island'){bench(g,1.7,3.25,.9);for(let j of [-1,0,1])b(0,1.44,j*1.585,.55,1.08,.05,oak);for(let t of [1.43,1.96])b(0,t,0,.55,.04,3.23,oak)}
-if(k==='Workbench')bench(g,1.4,.68,.9);
+if(k==='Partition'){b(0,1.3,0,2,2.6,.11,0xd7e4ea);b(0,2.58,0,2,.04,.115,metal)}if(k==='Workbench')bench(g,1.4,.68,.9);
 if(k==='Glass cabinet'||k==='Upper cabinets'){let f=new T.Group();g.add(f);f.rotation.y=k==='Glass cabinet'?Math.PI/2:-Math.PI/2;let [u,v,t]=sizes[k];cabinet(f,v,u,t,true)}
 if(k==='Chair'){b(0,.46,0,.49,.1,.45,black);b(0,.73,.21,.46,.45,.07,black);b(0,.25,0,.067,.39,.067,metal,true);for(let j=0;j<5;j++){let q=j*1.257;b(.12*Math.sin(q),.08,.12*Math.cos(q),.032,.04,.25,black).rotation.y=q;b(.22*Math.sin(q),.042,.22*Math.cos(q),.066,.075,.066,black,true)}}
 if(k==='Computer'){b(0,.31,-.11,.56,.33,.04,black);b(0,.31,-.086,.53,.3,.01,0x41859b);b(0,.11,-.12,.054,.21,.04,metal);b(0,.012,-.11,.24,.024,.14,black);b(-.035,.014,.12,.39,.025,.135,black);b(.23,.02,.12,.065,.04,.094,metal,true)}
@@ -91,10 +133,30 @@ function rebuild(){root.traverse(q=>{if(q.isLine){q.geometry.dispose();q.materia
 box(root,0,-.09,0,w,.18,d,0xd7dadd);
 for(let x=-X+.6;x<X;x+=.6)box(root,x,.001,0,.007,.002,d,0xb8c2c9);
 for(let z=-Z+.6;z<Z;z+=.6)box(root,0,.001,z,w,.002,.007,0xb8c2c9);
-for(let a of [-1,1])wall.push(box(root,a*(X+.045),h/2,0,.09,h,d,0xf2f1eb));
-let back=group(0,0,-Z-.04);wall.push(back);box(back,0,h/2,0,w,h,.072,glass);for(let j=0;j<=6;j++)box(back,w*j/6-X,h/2,0,.055,h,.1,white);for(let y of [.96,h-.06])box(back,0,y,0,w,.1,.11,white);
+for(let side of ['left','right','back','front']){
+ let lateral=side==='left'||side==='right',len=lateral?d:w;
+ let g=group(lateral?(side==='left'?-X-.055:X+.055):0,0,lateral?0:(side==='front'?Z+.055:-Z-.055),lateral?90:0);
+ wall.push(g);g.userData.side=side;
+ if(!s.sides.includes(side))continue;
+ let color=s.demo&&side==='back'?glass:0xf3f4ef;
+ function segment(start,end){
+ let mid=(start+end)/2,L=end-start;
+ box(g,mid,h/2,0,L,h,.11,color);
+ box(g,mid,h-.018,0,L,.036,.116,0x91a5b1);
+ box(g,mid,.057,0,L,.114,.127,0x657a84);
+ if(color===glass)for(let i=0;i<=6;i++)box(g,start+i*L/6,h/2,0,.04,h,.12,white)
+ }
+ if(s.doors.includes(side)){
+ segment(-len/2,-.5);segment(.5,len/2);
+ box(g,0,(h+2.1)/2,0,1,h-2.1,.11,color);
+ for(let a of [-1,1])box(g,a*.5,1.05,0,.05,2.1,.14,trim);
+ box(g,0,2.1,0,1.05,.055,.14,trim);box(root,g.position.x,.014,g.position.z,lateral?.28:1,.028,lateral?1:.28,0x17bda3);
+ }else segment(-len/2,len/2);
+}
+if(s.demo){
 bench(group(0,0,-Z+.35),w,.7,.9);
 for(let a of [-1,1]){let l=a<0?d-3.13:d-2.08;bench(group(a*(X-.35),0,-Z+.7+l/2,a*90),l,.7,.9)}
+}
 s.o.forEach(model);outline=new T.BoxHelper(groups[sel]||root,0x1ce4b1);outline.material.depthTest=false;outline.renderOrder=4;root.add(outline);
 marks=[];for(let [x,z,l,axis] of [[0,Z+.36,w,0],[-X-.36,0,d,1]]){let g=group(x,0,z,axis*90);box(g,0,0,0,l,.015,.015,0x466171);for(let a of [-1,1])box(g,a*l/2,0,0,.017,.02,.22,0x466171);marks.push(g.position)}
 draw()}
@@ -103,13 +165,13 @@ target=new V(0,topView?0:s.H*.32,0).add(pan);target.y-=.26;cam.position.set(Math
 let ca=Math.abs(Math.cos(a)),sa=Math.abs(Math.sin(a));unit=zoom*Math.min((w-44)/((s.W+1)*ca+(s.D+1)*sa),(h-183)/(((s.D+1)*ca+(s.W+1)*sa)*Math.sin(p)+s.H*Math.cos(p)*1.45));
 if(spinning)unit=zoom*Math.min((w-45)/Math.hypot(s.W+1,s.D+1),(h-184)/(Math.hypot(s.W+1,s.D+1)*Math.sin(p)+s.H*Math.cos(p)*1.3));
 unit=Math.max(1,unit);Object.assign(cam,{left:-w/2/unit,right:w/2/unit,top:h/2/unit,bottom:-h/2/unit});cam.updateProjectionMatrix();cam.updateMatrixWorld();
-wall.forEach((q,i)=>q.visible=show&&!topView&&(i===2?Math.cos(a)>0:i?Math.sin(a)<-.03:Math.sin(a)>.03));
+wall.forEach((q,i)=>{q.visible=show&&(topView||[Math.sin(a)>.03,Math.sin(a)<-.03,Math.cos(a)>0,Math.cos(a)<0][i]);q.scale.y=topView?.015:1});
 groups.forEach((g,i)=>g.visible=!topView||s.o[i].k!=='Upper cabinets'||sel===i);
 outline.visible=!!groups[sel];if(outline.visible)outline.setFromObject(groups[sel]);
 r.render(scene,cam);marks.forEach((v,i)=>{let q=v.clone().project(cam),e=$(i?'dl':'dw');e.style.left=(q.x+1)*w/2+'px';e.style.top=(1-q.y)*h/2+'px';e.textContent=(i?s.D:s.W).toFixed(2)+' m'});
-$('area').textContent=(s.W*s.D).toFixed(2)+' m²';$('undo').disabled=!historyList.length;$('walls').classList.toggle('on',show&&!topView);$('walls').disabled=topView;
+$('area').textContent=(s.W*s.D).toFixed(2)+' m²';$('undo').disabled=!historyList.length;$('walls').classList.toggle('on',show);$('walls').disabled=false;
 let high=o=>o.y+o.h*(o.k==='Central island'?.9/1.98:1);let bad=s.o.some((o,i)=>s.o.slice(i+1).some(t=>Math.min(high(o),high(t))-Math.max(o.y,t.y)>.015&&Math.abs(o.x-t.x)<(span(o)[0]+span(t)[0])/2-.01&&Math.abs(o.z-t.z)<(span(o)[1]+span(t)[1])/2-.01));
-bad=bad||s.o.some(o=>{let [w,d]=span(o);return o.y<.89&&(o.z-d/2<.695||(o.x-w/2<.695&&o.z-d/2<s.D-2.435)||(o.x+w/2>s.W-.695&&o.z-d/2<s.D-1.385))});$("hint").hidden=!bad;$('hint').textContent='Some item bounds overlap. Check placement.'}
+bad=bad||s.demo&&s.o.some(o=>{let [w,d]=span(o);return o.y<.89&&(o.z-d/2<.695||(o.x-w/2<.695&&o.z-d/2<s.D-2.435)||(o.x+w/2>s.W-.695&&o.z-d/2<s.D-1.385))});$("hint").hidden=!bad;$('hint').textContent='Some item bounds overlap. Check placement.'}
 function keep(){historyList.push(JSON.stringify(s));if(historyList.length>50)historyList.shift()}
 const clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),round=x=>Math.round(x*100)/100,span=o=>o.a%180?[o.d,o.w]:[o.w,o.d];
 function limit(o){let rot=o.a%180;o.w=Math.min(o.w,rot?s.D:s.W);o.d=Math.min(o.d,rot?s.W:s.D);o.h=Math.min(s.H,o.h);o.y=clamp(o.y,0,s.H-o.h);let [w,d]=span(o);o.x=clamp(o.x,w/2,s.W-w/2);o.z=clamp(o.z,d/2,s.D-d/2)}
@@ -118,9 +180,9 @@ if(!o||!['Central island','Workbench'].includes(o.k))return ()=>{};
 let [w,d]=span(o),old={...o},items=s.o.filter(t=>['Computer','Instrument'].includes(t.k)&&Math.abs(t.y-o.y-o.h*(o.k==='Workbench'?1:.9/1.98))<.02&&Math.abs(t.x-o.x)<w/2&&Math.abs(t.z-o.z)<d/2).map(t=>[t,{...t}]);
 return ()=>{let [u,v]=span(o);for(let [t,q] of items){let x=(q.x-old.x)/w,z=(q.z-old.z)/d;if(o.a!==old.a){[x,z]=[-z,x];t.a=(q.a+90)%360}t.x=o.x+x*u;t.z=o.z+z*v;t.y=o.y+o.h*(o.k==='Workbench'?1:.9/1.98);limit(t);let g=groups[s.o.indexOf(t)];if(g)g.position.set(t.x-s.W/2,t.y,t.z-s.D/2)}}
 }
-function resize(k,v){let links=s.o.map(linked);let old=s[k];s[k]=v;if(k!=='H'){let x=k==='W',key=x?'x':'z';for(let o of s.o){let t=o[key];if(!x&&o.k==='Glass cabinet'&&Math.abs(old-t-1.5)<.01){o.z=v-1.5;limit(o);continue}o[key]=x&&t<.72||!x&&t<.7?t:old-t<(x?.72:2.1)?v-old+t:t*v/old;limit(o)}}else s.o.forEach(limit);links.forEach(f=>f());zoom=1;pan.set(0,0,0)}
+function resize(k,v){let links=s.o.map(linked);let old=s[k];s[k]=v;if(k==='H')for(let o of s.o)if(o.k==='Partition'&&o.h===old)o.h=v;if(k!=='H'){let x=k==='W',key=x?'x':'z';for(let o of s.o){let t=o[key];if(!s.demo){let half=span(o)[x?0:1]/2;o[key]=t-half<.3?t:old-t-half<.3?v-old+t:t*v/old;limit(o);continue}if(!x&&o.k==='Glass cabinet'&&Math.abs(old-t-1.5)<.01){o.z=v-1.5;limit(o);continue}o[key]=x&&t<.72||!x&&t<.7?t:old-t<(x?.72:2.1)?v-old+t:t*v/old;limit(o)}}else s.o.forEach(limit);links.forEach(f=>f());zoom=1;pan.set(0,0,0)}
 function fields(el,obj,arr){el.innerHTML='';let row;arr.forEach(([k,title,min,max],j)=>{if(j% (obj===s?3:2)===0){row=document.createElement('div');row.className='row';el.append(row)}let lab=document.createElement('label');lab.textContent=title;let f=document.createElement('input');Object.assign(f,{type:'number',value:round(obj[k]),step:.01,min,max,id:'f'+k});lab.append(f);row.append(lab);f.onkeydown=e=>{if(e.key==='Enter')f.blur()};f.onchange=()=>{if(f.value!==''){keep();let v=round(clamp(+f.value,min,max));if(obj===s)resize(k,v);else{let follow=linked(obj);obj[k]=v;limit(obj);follow()}}refresh()}})}
-function panel(){fields($('room'),s,[['W','Width',5,20],['D','Length',5,20],['H','Height',2.3,6]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option(q.k+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
+function panel(){status();fields($('room'),s,[['W','Width',s.demo?5:2,30],['D','Length',s.demo?5:2,30],['H','Height',2.3,8]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option(q.k+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
 function refresh(){panel();rebuild()}
 $('pick').onchange=e=>{sel=+e.target.value;panel();draw()};
 Object.keys(sizes).forEach(k=>$('type').add(new Option(k,k)));$('type').value='Chair';
@@ -153,6 +215,153 @@ if(drag.mode==='move'){if(!drag.saved){keep();drag.saved=true}pointer(e);let o=s
 else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
-$('save').onclick=()=>{$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('canvas').remove();doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('save').onclick=()=>{$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('canvas').remove();doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+function blank(){return {W:8,D:6,H:3,o:[],sides:[],doors:[],demo:false}}
+const directions=['left','right','front','back'];
+function say(msg,mine=false){
+ const e=document.createElement('div');e.textContent=msg;if(mine)e.className='mine';$('log').append(e);$('log').scrollTop=$('log').scrollHeight
+}
+function tab(edit){$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
+$('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
+function roomInfo(){return [s.W,s.D,s.H].join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
+function status(){
+ $('summary').replaceChildren();let b=document.createElement('b');b.textContent=s.demo?'Photo demo':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
+ $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
+}
+function wallAction(side,remove,door){
+ const change=(arr,off)=>{if(off)return arr.filter(x=>x!==side);return [...new Set([...arr,side])]};
+ if(!door||!remove)s.sides=change(s.sides,remove);
+ if(door||remove)s.doors=change(s.doors,remove);
+}
+function locate(o,where,base=0){
+ let [w,d]=span(o),x=s.W/2,z=s.D/2;
+ if(where==='left')x=w/2+.05;if(where==='right')x=s.W-w/2-.05;
+ if(where==='front')z=s.D-d/2-.05;if(where==='back')z=d/2+.05;
+ if(o.k==='Chair'&&!where){
+ let benches=s.o.filter(t=>t.k==='Workbench'||t.k==='Central island');
+ if(benches.length){
+ let seats=s.o.filter(t=>t.k==='Chair').length,t=benches[seats%benches.length],dir=t.a*Math.PI/180;
+ let dx=t.k==='Workbench'?0:(seats%2?1:-1)*(t.w/2+.45),dz=t.k==='Workbench'?t.d/2+.45:(Math.floor(seats/2)%3-1)*t.d*.32;
+ x=clamp(t.x+dx*Math.cos(dir)-dz*Math.sin(dir),w/2,s.W-w/2);z=clamp(t.z+dx*Math.sin(dir)+dz*Math.cos(dir),d/2,s.D-d/2);
+ o.a=(t.a+(dx>0?270:dx<0?90:0))%360;
+ }}
+ let best=Infinity,result;
+ for(let i=0;i<=Math.ceil((s.W-w)/.2);i++)for(let j=0;j<=Math.ceil((s.D-d)/.2);j++){
+ let px=Math.min(s.W-w/2,w/2+i*.2),pz=Math.min(s.D-d/2,d/2+j*.2);
+ if(!i&& !j){px=x;pz=z}
+ let cost=(px-x)**2*(/left|right/.test(where)?150:1)+(pz-z)**2*(/front|back/.test(where)?150:1);
+ if(cost>=best)continue;
+ if(s.demo&&o.y<.89&&(pz-d/2<.7||px-w/2<.7&&pz-d/2<s.D-2.43||px+w/2>s.W-.7&&pz-d/2<s.D-1.38))continue;
+ if(s.doors.some(side=>({front:s.D-pz-d/2<1,back:pz-d/2<1,left:px-w/2<1,right:s.W-px-w/2<1}[side])&&(/left|right/.test(side)?Math.abs(pz-s.D/2)<d/2+.52:Math.abs(px-s.W/2)<w/2+.52)))continue;
+ if(s.o.some(t=>{let [u,v]=span(t);return o.y<t.y+t.h-.01&&t.y<o.y+o.h-.01&&Math.abs(t.x-px)<(u+w)/2+.08&&Math.abs(t.z-pz)<(v+d)/2+.08}))continue;
+ best=cost;result=[px,pz]
+ }
+ if(!result)throw Error('No free spot found. Try fewer objects or a bigger room.');
+ [o.x,o.z]=result;
+}
+function place(k,where='',length){
+ if(s.o.length>=100)throw Error('This editor supports up to 100 movable items.');
+ let lateral=['left','right'].includes(where),a=lateral?(where==='left'?270:90):where==='front'?180:0;
+ if(k==='Glass cabinet')a=(a+90)%360;
+ let o=item(k,s.W/2,s.D/2,a,k==='Upper cabinets'?1.5:0);
+ if(k==='Partition'){o.h=s.H;if(length)o.w=length}
+ if(k==='Workbench'&&length)o.w=length;
+ let [w,d]=span(o);if(w>s.W||d>s.D||o.w<.05)throw Error('That item does not fit. Try another length or direction.');
+ if(['Computer','Instrument'].includes(k)){
+ let found=false;
+ for(let t of s.o.filter(q=>['Workbench','Central island'].includes(q.k))){
+ o.a=t.a;let [u,v]=span(t),[a,b]=span(o);if(u<a||v<b)continue;
+ o.y=t.y+t.h*(t.k==='Workbench'?1:.9/1.98);
+ if(o.y+o.h>s.H)continue;
+ for(let dx=-(u-a)/2;dx<=(u-a)/2+.001;dx+=a+.05){
+ for(let dz=-(v-b)/2;dz<=(v-b)/2+.001;dz+=b+.05){
+ o.x=t.x+dx;o.z=t.z+dz;
+ if(t.k==='Central island'&&Math.abs(t.a%180?dz:dx)<t.w*.16+(t.a%180?b:a)/2)continue;
+ if(!s.o.some(q=>q!==t&&Math.abs(q.x-o.x)<(span(q)[0]+a)/2&&Math.abs(q.z-o.z)<(span(q)[1]+b)/2&&q.y+q.h>o.y+.01&&q.y<o.y+o.h)){found=true;break}
+ }if(found)break
+ }if(found)break
+ }
+ if(!found)throw Error('Add a workbench with free space first, then add the device.');
+ }else locate(o,where);
+ limit(o);sel=s.o.push(o)-1;
+}
+const guide='Try these commands\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
+function interpret(raw){
+ let q=raw.toLowerCase().replaceAll('basic stucher','basic structure').replaceAll('lenght','length').replaceAll('heigt','height').replace(/×/g,'x').replace(/\b(bulid|biuld)\b/g,'build').replace(/\blenth\b/g,'length').replace(/\b(hight|heigth)\b/g,'height').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,t=>'_ one two three four five six seven eight nine ten'.split(' ').indexOf(t)).replace(/(\d)\s*['’]/g,'$1 ft').replace(/\b(rear|north)\b/g,'back').trim();
+ if(!q)throw Error('Type a room size or an object to add.');
+ if(/-\s*\d/.test(q))throw Error('Use positive measurements.');
+ let notes=[],remove=/\b(remove|delete|erase)\b/.test(q);
+ let where=q.match(/\b(left|right|back|front)\b/)?.[1]||'';
+ let num='(\\d+(?:\\.\\d+)?)',unit='(millimeters?|millimetres?|mm|centimeters?|centimetres?|cm|meters?|metres?|m|feet|foot|ft)?',measure=num+'\\s*'+unit;
+ let metres=(v,u)=>round(+v*(/^f/.test(u)?.3048:/^(cm|cent)/.test(u)?.01:/^(mm|mill)/.test(u)?.001:1));
+ if(/^(move|rotate|delete|remove) (the )?(selected|it|selection)/.test(q)){
+ let o=s.o[sel];if(!o)throw Error('Select an object first.');
+ let follow=linked(o);
+ if(remove){s.o.splice(sel,1);sel=-1;return 'Removed '+o.k}
+ if(q.startsWith('rotate'))o.a=(o.a+90)%360;
+ else {let n=q.match(new RegExp(measure));let v=n?metres(n[1],n[2]):.5;if(!where)throw Error('Use left, right, front or back.');if(where==='left'||where==='right')o.x+=where==='left'?-v:v;else o.z+=where==='back'?-v:v}
+ limit(o);follow();return o.k+' · centre '+round(o.x)+', '+round(o.z)+' m · '+o.a+'°'
+ }
+ let dims={},triple=q.match(new RegExp(measure+'\\s*(?:x|by)\\s*'+measure+'(?:\\s*(?:x|by)\\s*'+measure+')?'));
+ let basic=/\b(lab|laboratory|room|structure|shell)\b/.test(q),part=/\b(partition|divider|internal wall|interior wall)\b/.test(q);
+ if(triple&&!part){let u=triple[6]||triple[4]||triple[2];dims.W=metres(triple[1],triple[2]||u);dims.D=metres(triple[3],triple[4]||u);if(triple[5])dims.H=metres(triple[5],u)}
+ let obj=/\b(chairs?|benches|bench|workbenches|workbench|tables?|desks?|cabinets?|computers?|instruments?|islands?|partitions?)\b/.test(q);
+ if(!part&&(!obj||basic))for(let [k,key] of [['W','width|wide'],['D','length|long|depth'],['H','height|high|tall']]){
+ let m=q.match(new RegExp('\\b(?:'+key+')\\b\\s*(?:is|of|to|=|:)?\\s*'+measure))||q.match(new RegExp(measure+'\\s*(?:'+key+')\\b'));
+ if(m)dims[k]=metres(m[1],m[2])
+ }
+ if(/\b(new|empty|blank|clear) (lab|room|floor|layout)\b/.test(q)||q==='clear'){s=blank();sel=-1;notes.push('Started a blank floor')}
+ for(let [k,v] of Object.entries(dims)){
+ let min=k==='H'?2.3:s.demo?5:2,max=k==='H'?8:30;
+ if(v<min||v>max)throw Error((k==='H'?'Height':'Floor dimensions')+' must be '+min+'–'+max+' m.');
+ resize(k,v);
+ }
+ if(Object.keys(dims).length)notes.push('Room size '+[s.W,s.D,s.H].join(' × ')+' m');
+ if((basic&&!/\b(new|empty|blank|clear|resize|set|change)\b/.test(q)&&!remove&&!/no walls|without walls/.test(q))||triple&&!s.sides.length&&!part&&!/without walls|no walls/.test(q)){s.sides=[...directions];notes.push('Built four walls')}
+ let door=/\b(door|doorway|entrance)\b/.test(q);
+ if(/\bwalls?\b/.test(q)&&!part&&(!obj||/\b(make|build|add|create) (all |4 |four )?walls\b/.test(q))&&(!door||/walls/.test(q))){
+ let sides=/all walls|4 walls|four walls/.test(q)||!where?directions:directions.filter(t=>q.includes(t));
+ for(let side of sides)wallAction(side,remove||/without walls|no walls/.test(q),false);
+ notes.push((remove?'Removed ':'Updated ')+sides.join(', ')+(sides.length===1?' wall':' walls'))
+ }
+ if(door){let side=q.match(/(front|back|left|right)\s+(?:wall\s+)?door/)?.[1]||where||'front';wallAction(side,remove,true);notes.push((remove?'Removed ':'Added ')+side+' doorway')}
+ const types=[['Partition','partitions?|dividers?|internal wall|interior wall'],['Central island','(?:central )?islands?'],['Workbench','(?:work)?bench(?:es)?|tables?|desks?'],['Chair','chairs?|stools?'],['Glass cabinet','(?:glass )?cabinets?'],['Computer','computers?|pcs?'],['Instrument','instruments?']];
+ for(let [k,re] of types){
+ let m=q.match(new RegExp('\\b(?:(\\d+)\\s+)?(?:'+re+')\\b'));if(!m)continue;
+ let count=m[1]?+m[1]:1;
+ if(count<1||count>20)throw Error('Add between 1 and 20 items per type.');
+ let length=q.match(new RegExp(measure+'\\s*(?:long )?(?:'+re+')\\b'))||q.match(new RegExp('(?:'+re+')\\s+(?:of |length |length of )?'+measure));
+ if(remove){let changed=0;for(let j=s.o.length-1;j>=0&&(/\ball\b/.test(q)||changed<count);j--)if(s.o[j].k===k){s.o.splice(j,1);changed++}sel=-1;notes.push('Removed '+changed+' × '+k)}
+ else {for(let i=0;i<count;i++)place(k,where,length&&(length[2]||!m[1])?metres(length[1],length[2]):undefined);notes.push('Added '+count+' × '+k)}
+ }
+ if(!notes.length)throw Error('I could not match that command. Tap Commands for examples.');
+ return notes.join(' · ')
+}
+function run(input){
+ let msg=input.trim();if(!msg)return;say(msg,true);
+ if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
+ if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');$('undo').click();return say('Undone. '+roomInfo())}
+ let prior=JSON.stringify(s),index=sel;
+ try{
+ let result=msg.split(/;|\n|\bthen\b|\band\s+(?=add |put |build |make |remove |place |create |set )/i).filter(t=>t.trim()).map(interpret);
+ if(!result.length)throw Error('Please enter a command.');
+ historyList.push(prior);if(historyList.length>50)historyList.shift();show=true;refresh();fit();say(result.join('\n')+'.'+($('hint').hidden?'':' Check the overlap warning.'))
+ }catch(err){s=JSON.parse(prior);sel=index;refresh();say('No changes made. '+err.message)}
+}
+$('compose').onsubmit=e=>{e.preventDefault();let msg=$('prompt').value;$('prompt').value='';run(msg)};
+$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}};
+document.querySelectorAll('[data-cmd]').forEach(el=>el.onclick=()=>run(el.dataset.cmd));
+$('reset').onclick=()=>{run('New lab');tab(false)};
+$('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
+say($('data').textContent==='null'?'Start with an empty floor. Tell me the size of your lab and I’ll draw it.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
+tab(false);
+
+$('add').onclick=()=>{let k=$('type').value,old=JSON.stringify(s);try{place(k);historyList.push(old);if(historyList.length>50)historyList.shift();refresh()}catch(e){$('note').textContent=e.message}};
+if(location.protocol==='https:'||location.hostname==='localhost'){
+ for(let [rel,href] of [['manifest','/app.webmanifest'],['icon','/studio.svg']]){
+ const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)}
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>say('Offline cache unavailable. Save HTML to work offline.'));
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
+}
 refresh();new ResizeObserver(()=>{r.setSize(view.clientWidth,view.clientHeight,false);draw()}).observe(view);
 </script></html>
