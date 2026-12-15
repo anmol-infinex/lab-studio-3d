@@ -67,7 +67,7 @@ details small{display:block;margin-top:6px}#edit p{margin:6px 0 10px}
 #log{overflow:auto;flex:1;min-height:100px}
 #log div{white-space:pre-line;overflow-wrap:anywhere;line-height:1.6;color:#dedede;padding:10px 2px;margin:0 6px 10px 0}
 #log div.mine{background:#242424;padding:10px 14px;border-radius:9px;margin-left:20px}
-#log div:before{display:block;content:'BUILDER';font-size:10px;font-weight:600;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
+#log div:before{display:block;content:'MAXIME';font-size:10px;font-weight:600;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
 #log div.mine:before{content:'YOU';color:#aaa}
 #examples{display:flex;flex-wrap:wrap;gap:5px}#examples button{font-size:11px;height:30px;padding:0 9px;font-weight:500}
 #compose{padding:11px;background:#0c0c0c;border:1px solid #383838;border-radius:9px}
@@ -155,7 +155,14 @@ body.focus #drawer{color:var(--accent)}
 @media(max-width:760px),(max-height:530px){#botNote{bottom:57px}}
 #redo{padding:0 8px}#fsActions button{padding:0 6px}
 @media(max-width:415px){header strong{display:none}header button,#save,#theme,#redo{padding:0 6px}}
-@media(max-width:365px){header>svg{display:none}}</style>
+@media(max-width:365px){header>svg{display:none}}#brain,#log button{height:30px;padding:0 9px;font-size:12px}
+#brain[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#log button{display:inline-flex;margin:7px 5px 0 0;vertical-align:middle;max-width:100%;height:auto;min-height:32px;white-space:normal}
+#log button:first-of-type{display:flex}
+#log button:disabled{display:none}
+#assistant{gap:10px}
+@media(max-height:680px){#examples{flex-wrap:nowrap;overflow:auto;flex:none}#examples button{flex:none}#prompt{height:42px}}
+</style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><button id="save" title="Save editable HTML" aria-label="Save editable HTML" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save HTML</span></button></header>
 <main><article id="view"><button hidden id="botNote" title="Finish animation"></button><button id="placeBar" hidden></button><div id="summary"></div><nav><button id="orbit" title="3D view" aria-label="3D view" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>3D view</span></button><button id="plan" title="2D plan" aria-label="2D plan" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h7V3M10 10h4m4 0h3"/></svg><span>2D plan</span></button></nav><section><button id="minus" title="Zoom out" aria-label="Zoom out" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="fit" title="Fit to view" aria-label="Fit to view" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8z"/></svg></button><button id="plus" title="Zoom in" aria-label="Zoom in" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><em></em><button id="walls" title="Show or hide walls" aria-label="Show or hide walls" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5l9 4 9-4v15l-9-4zM12 9v7"/></svg></button><button id="full" title="Fullscreen" aria-label="Fullscreen" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></section><div id="rail"><button id="fsTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button id="select" title="Select and move objects" aria-label="Select and move objects" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 8z"/></svg></button><button id="rotateView" title="Orbit camera" aria-label="Orbit camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16c-6-5 2-11 11-9l3 1M16 4l3 4-4 2M19 11c6 5-3 10-12 7M12 11a2 2 0 1 0 .01 4A2 2 0 0 0 12 11"/></svg></button><button id="panView" title="Pan camera" aria-label="Pan camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button><hr><button id="measure" title="Toggle dimensions" aria-label="Toggle dimensions" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21zM7 12l3 3M10 9l2 2M13 6l3 3"/></svg></button><button id="showGrid" title="Toggle grid" aria-label="Toggle grid" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button></div><button id="drawer" title="Open editing tools" aria-label="Open editing tools" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM14 3v18M17 8h1m-1 4h1"/></svg><span>Tools</span></button><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap" title="Snap to 5 cm" aria-label="Snap to 5 cm" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0zM4 9h5M15 9h5"/></svg><span>Snap 5 cm</span></button><em></em><button id="shot" title="Export PNG" aria-label="Export PNG" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 12 10"/></svg><span>PNG</span></button></div><footer><span>Grid &nbsp; <b>1 m</b></span><span>Drag to orbit &nbsp; / &nbsp; Right-drag to pan &nbsp; / &nbsp; Scroll to zoom</span><span id="zoom"></span></footer></article>
 <aside><div id="tabs"><button id="editTab" title="Manual edit" aria-label="Manual edit" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M8 17v4"/></svg><span>Manual edit</span></button><button id="chatTab" title="Chat" aria-label="Chat" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>Chat</span></button><button id="photoTab" title="Photo to 3D" aria-label="Photo to 3D" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 16 7"/></svg><span>Photo to 3D</span></button><button id="closePanel" title="Close panel" aria-label="Close panel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="fsActions" class="row"><button id="fsUndo">Undo</button><button id="fsRedo">Redo</button><button id="fsNew">New lab</button><button id="fsSave">Save HTML</button></div><div id="photos" hidden>
@@ -176,17 +183,17 @@ body.focus #drawer{color:var(--accent)}
 <small>Ref = feature match to the four annotated views. Panel = inferred from colour and edges. Percentages are detector scores.</small>
 </div></div>
 
-<div id="assistant"><div class="row"><h2>Design chat</h2><i></i><span class="tag">● Local · Offline</span></div>
+<div id="assistant"><div class="row"><h2>Maxime AI</h2><i></i><span class="tag">Local</span><button id="brain" title="Download MiniLM and runtime, about 34 MB" aria-pressed="false">Enable AI</button></div>
 <label id="motionLabel"><input type="checkbox" id="botMotion" checked>Animate builder</label><div id="log" role="log" aria-live="polite"></div>
 <div id="examples">
 <button data-cmd="Build a basic lab 10 x 7 x 3 m with four walls and a front door">+ Room &amp; door</button>
-<button data-cmd="Add an island in the center">+ Island</button>
+<button data-cmd="Plan stations">Plan stations</button><button data-cmd="Review layout">Review layout</button><button data-cmd="Add an island in the center">+ Island</button>
 <button data-cmd="Add 3 benches along the back wall">+ Benches</button>
 <button data-cmd="Add 4 chairs">+ Chairs</button>
 <button data-cmd="Add a 3 m partition on the left">+ Partition</button>
 <button data-cmd="Inventory">Inventory</button><button data-cmd="Help">Commands</button></div>
 <form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Add a door, then add 5 chairs"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
-<small>Rule-based commands run on your device. Save HTML keeps an editable offline copy.</small></div>
+<small>Commands work offline. Enable AI downloads MiniLM and its runtime (~34 MB). Messages stay on this device.</small></div>
 <div id="edit" hidden><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div id="palette"></div></details><hr>
 <div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
 <script>/*The MIT License
@@ -446,6 +453,7 @@ else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
 $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);
+ let ai=doc.querySelector('#brain');ai.disabled=false;ai.textContent='Enable AI';ai.setAttribute('aria-pressed','false');
  doc.querySelector('#botMotion').toggleAttribute('checked',$('botMotion').checked);
  doc.querySelector('#fsTheme').classList.remove('on');
  doc.querySelector('#note').textContent='Use chat to add a doorway. Check dimensions on site.';
@@ -779,7 +787,7 @@ $('uploadPhoto').onchange=async e=>{
  markers=markers.concat(found).slice(0,100);pins();
  if(!found.length){feedback.textContent=(failed?'Detector unavailable. ':'No supported furniture found. ')+'Your layout is unchanged. Add marks manually.';return}
  if(scanSettings()!==scanStart||s!==oldRoom||JSON.stringify(s)!==original||undoCount!==historyList.length||manual){feedback.textContent='Scan ready. You made changes, so review the marks and click Rebuild to apply.';return}
- buildScan(true);if(failed)feedback.textContent+=' Detector unavailable. Used reference matches.';
+ buildScan(true);
  if(failed)feedback.textContent+=' Detector unavailable. Used local visual matches only.'
 };
 $('applyPhoto').onclick=()=>buildScan();
@@ -894,7 +902,7 @@ function place(k,where='',length,template=null){
  }else locate(o,where);
  limit(o);sel=s.o.push(o)-1;
 }
-const guide='Try these commands\n\nNow clear it (blank room)\nAdd door\nRemove it\nAdd five chairs\nAdd 2 more\nRemove last chair\nClear furniture\nUndo\n\nBuild a computer lab for 8 students (replaces layout)\nInventory\nSelect chair 2\nMove chair 2 left 50 cm\nMove chair 1 to 3, 4\nResize bench 1 to 2 x 0.8 x 0.9 m\nRotate bench 1 by 90 degrees\nDuplicate chair 1\nAdd 2 microscopes\nAdd a sink and a fridge\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nRedo\nHow many chairs?\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
+const guide='Maxime · Try these commands\n\nPlan 8 stations in 10 x 7 m\nReview layout\nHow big is the room?\nAdd 4 chairs\nMake it 6\nMake it 20% wider\nWhere is it?\n\nEnable AI to match requests like “I need somewhere to sit”. Review the proposed edit before applying it.\n\nMore commands\n\nNow clear it (blank room)\nAdd door\nRemove it\nAdd five chairs\nAdd 2 more\nRemove last chair\nClear furniture\nUndo\n\nBuild a computer lab for 8 students (replaces layout)\nInventory\nSelect chair 2\nMove chair 2 left 50 cm\nMove chair 1 to 3, 4\nResize bench 1 to 2 x 0.8 x 0.9 m\nRotate bench 1 by 90 degrees\nDuplicate chair 1\nAdd 2 microscopes\nAdd a sink and a fridge\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nRedo\nHow many chairs?\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
 function interpret(raw){
  let q=raw.toLowerCase().replaceAll('basic stucher','basic structure').replaceAll('lenght','length').replaceAll('heigt','height').replace(/×/g,'x').replace(/\b(bulid|biuld)\b/g,'build').replace(/\blenth\b/g,'length').replace(/\b(hight|heigth)\b/g,'height').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,t=>'_ one two three four five six seven eight nine ten'.split(' ').indexOf(t)).replace(/(\d)\s*['’]/g,'$1 ft').replace(/\b(rear|north)\b/g,'back').trim();
  if(!q)throw Error('Type a room size or an object to add.');
@@ -1078,6 +1086,17 @@ function kindFor(q){
 }
 let lastTarget=null;
 function executePhrase(raw){
+ let gridSpec=raw.trim().match(/^arrange (\d+) stations in ([\d.]+) x ([\d.]+) x ([\d.]+)$/);
+ if(gridSpec){
+  let [n,W,D,H]=gridSpec.slice(1).map(Number),grid=stationGrid(n,W,D,H);
+  if(!grid)throw Error('The stations do not fit.');
+  s={...blank(),W,D,H,sides:[...directions],doors:['front']};
+  for(let i=0;i<n;i++){
+   let x=W/2+(i%grid.cols-(grid.cols-1)/2)*1.65,z=(D-grid.rows*1.9)/2+.5+Math.floor(i/grid.cols)*1.9;
+   s.o.push(item('Workbench',x,z),item('Computer',x,z,0,.9),item('Chair',x,z+.76))
+  }
+  sel=-1;lastTarget=null;return 'Built '+n+' computer stations in '+[W,D,H].join(' × ')+' m'
+ }
  let q=raw.trim().replace(/^[ ,]+|[ ,.!?]+$/g,'');
  q=q.replace(/\bcentimet(?:ers?|res?)\b/g,'cm').replace(/\bmillimet(?:ers?|res?)\b/g,'mm').replace(/\bmet(?:ers?|res?)\b/g,'m').replace(/\b(\d+)\s*inch\b/g,'$1 in').replace(/\b(\d+)\s*degrees?\b/g,'$1 degrees').replace(/^(rotate) (it|selected|this|that) (\d+)/,'$1 selected by $3');
  if(/\d*\.\d+\s+(?:more |upper |glass |central )?[a-z]+\b/.test(q)&&/\d*\.\d+\s+(?:more\b|upper|glass|central|chair|bench|door|wall|desk|computer|table|cabinet|island|sink|fridge|stool|cart|microscope|partition|instrument|shel|whiteboard|workbench)/.test(q))throw Error('Use whole numbers for item counts.');
@@ -1153,8 +1172,223 @@ function executePhrase(raw){
  else lastTarget=null;
  return result
 }
+// Local semantic search. Text and layout data stay in this browser.
+const concepts={
+ 'Review layout':['Look for problems or conflicts in my design','Is there furniture overlapping or in the way?','What can I improve in this room?'],
+ 'Inventory':['What items have I placed so far?','Show a list of everything inside this space'],
+ 'Room size':['How big is this floor?','Tell me the area and dimensions of this room'],
+ 'Undo':['I made a mistake take me back one step','Reverse my most recent change'],
+ 'Redo':['Bring back the change I just undid'],
+ 'Clear it':['Wipe the entire design and start from scratch','Give me a completely empty canvas'],
+ 'Add door':['Make an entrance to this room','I need another way to get inside','Create an opening for people to enter'],
+ 'Add all walls':['Enclose this floor on every side','Surround the room with walls'],
+ 'Add a partition':['Separate the room into sections','Put up a divider'],
+ 'Add a chair':['I need somewhere to sit down','Get me extra seating','Provide seats for people'],
+ 'Add a workbench':['I need a surface to work on','Give me an extra desk or table'],
+ 'Add shelving':['A place for my books','I need more storage for books and supplies','Put in some shelves'],
+ 'Add a whiteboard':['Give us somewhere to write notes during class','I want a teaching board'],
+ 'Add a fridge':['Give me somewhere to keep things cold','I need a refrigerator'],
+ 'Add a sink':['I need somewhere to wash my hands','Put in a wash basin'],
+ 'Add a computer':['Give me a desktop PC','Place a workstation computer'],
+ 'Add an island':['Place a large central work surface','Put an island in the middle'],
+ 'Duplicate selected':['Make a copy of this object','Give me one exactly like the selected one'],
+ 'Rotate selected':['Turn this piece of furniture around','Change its orientation'],
+ 'Center selected':['Put this in the middle of the room'],
+ 'Remove selected':['Get this object out of here','I do not need the selected item anymore'],
+ 'Plan stations':['Design a classroom with computer stations for students','Arrange desks with screens and seats for a group']
+};
+let brain=null,loading=false,chatSeq=0,pendingReply=null,retryRequest=null;
+const brainButton=$('brain');
+async function enableAI(){
+ if(loading)return;
+ if(brain){brain.session.release();brain=null;chatSeq++;brainButton.textContent='Enable AI';brainButton.setAttribute('aria-pressed','false');say('Semantic matching is off. Direct commands still work.');return}
+ let pending=retryRequest;loading=true;brainButton.disabled=true;brainButton.textContent='Loading…';
+ const base='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/',hf='https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/';
+ async function asset(file,hash){
+  let url=hf+file,cache=await window.caches?.open('studio-minilm-v1').catch(()=>null),res=await cache?.match(url);
+  if(!res){res=await fetch(url,{integrity:'sha384-'+hash});if(!res.ok)throw Error('Download failed');if(cache)await cache.put(url,res.clone()).catch(()=>{})}
+  return res
+ }
+ try{
+ if(!window.ort)await scriptFile(base+'ort.wasm.min.js','6hgW9I+eQKl5CrHLstudPd4L3E2eTYHm+qNKvf4pI+RZnfBJILOHAiaalHV+trgG');
+ ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=base;
+ let [model,tokens]=await Promise.all([asset('onnx/model_quantized.onnx','5sPb1QMRINX2+QdPv/WuACYwJoirnkkFlaU3BOB5Til/pMb+u3rBNAQ6oXdR10+v'),asset('vocab.txt','7yYjTFUssjIHpL7SN2oG7s8dCe0AAYUZdV3w5XVRwuVbyX4Yd7ACngiwzr3GWwyC')]);
+ let vocab=new Map((await tokens.text()).split(/\r?\n/).map((t,i)=>[t,i]));
+ let session=await ort.InferenceSession.create(await model.arrayBuffer(),{executionProviders:['wasm']});
+ // BERT WordPiece, masked mean pooling and L2 normalization.
+ function tokenize(text){
+  let ids=[101];
+  for(let word of text.normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').match(/[\p{L}\p{N}]+|[^\s]/gu)||[]){
+   let pieces=[];
+   for(let start=0;start<word.length;){
+    let stop=word.length,id;
+    while(stop>start){id=vocab.get((start?'##':'')+word.slice(start,stop));if(id!==undefined)break;stop--}
+    if(stop===start){pieces=[100];break}
+    pieces.push(id);start=stop
+   }
+   ids.push(...pieces);if(ids.length>=63)break
+  }
+  return [...ids.slice(0,63),102]
+ }
+ async function embed(text){
+  let ids=tokenize(text),n=ids.length,tensor=list=>new ort.Tensor('int64',BigInt64Array.from(list,BigInt),[1,n]);
+  let inputs={input_ids:tensor(ids),attention_mask:tensor(ids.map(()=>1)),token_type_ids:tensor(ids.map(()=>0))};
+  let outputs=await session.run(inputs),raw=outputs.last_hidden_state.data,vec=new Float32Array(384);
+  for(let i=0;i<raw.length;i++)vec[i%384]+=raw[i];
+  for(let t of [...Object.values(inputs),...Object.values(outputs)])t.dispose();
+  let norm=Math.hypot(...vec)||1;return vec.map(v=>v/norm)
+ }
+ let bank=[];
+ for(let [cmd,examples] of Object.entries(concepts)){
+  brainButton.textContent='Indexing '+bank.length+'/'+Object.keys(concepts).length;
+  await new Promise(r=>setTimeout(r,0));
+  let vectors=[];for(let text of examples)vectors.push(await embed(text));bank.push({cmd,vectors})
+ }
+ brain={session,async match(text){
+  let v=await embed(text);
+  return bank.map(({cmd,vectors})=>({cmd,score:Math.max(...vectors.map(a=>a.reduce((sum,x,i)=>sum+x*v[i],0)))})).sort((a,b)=>b.score-a.score)
+ }};
+ brainButton.textContent='AI on';brainButton.setAttribute('aria-pressed','true');
+ say('MiniLM is ready. Try “I need somewhere to sit” or “Give me somewhere to write notes during class”. I’ll preview inferred edits.')
+ if(pending&&pending.seq===chatSeq&&pending.state===JSON.stringify(s)&&pending.sel===sel)await infer(pending.text,chatSeq);
+ }catch(error){console.warn('Local language model',error);brainButton.textContent='Retry AI';say('Could not load MiniLM. Check your connection or browser settings. You can still build, review and edit with direct commands.')}
+ finally{loading=false;brainButton.disabled=false}
+}
+brainButton.onclick=enableAI;
+function offer(text,choices){
+ say(text);let entry=$('log').lastElementChild,seq=chatSeq,state=JSON.stringify(s),chosen=sel;
+ pendingReply={choices,state,chosen};
+ for(let [title,cmd] of choices){
+  let btn=document.createElement('button');btn.textContent=title;btn.onclick=()=>{
+   if(seq!==chatSeq||state!==JSON.stringify(s)||chosen!==sel){say('That preview is out of date. Ask again for the current layout.');return}
+   run(cmd)
+  };entry.append(btn)
+ }
+ $('log').scrollTop=$('log').scrollHeight
+}
+async function infer(text,seq){
+ let layout=JSON.stringify(s),selected=sel;
+ try{
+ let [a,b]=await brain.match(text);
+ if(seq!==chatSeq)return;
+ if(layout!==JSON.stringify(s)||selected!==sel)return say('The layout changed. Please ask again.');
+ if(a.score<.39)return say('I’m unsure what to do. Name an item and action, or type “help”.');
+ let choices=[a];if(a.score-b.score<.09)choices.push(b);
+ let n=text.match(/\b\d+\b/)?.[0],side=text.match(/\b(left|right|back|front)\b/)?.[0];
+ offer('Did you mean one of these? No changes yet.',choices.map(({cmd})=>{
+ if(cmd==='Plan stations'&&n)cmd='Plan '+n+' stations';
+ else if(cmd.startsWith('Add ')){
+ if(n&&cmd!=='Add all walls')cmd=cmd.replace(/^Add (?:a |an )?/,'Add '+n+' ');
+ if(side)cmd+=' on the '+side
+ }
+ return [cmd,cmd]
+ }))
+ }catch{if(seq===chatSeq)say('I couldn’t match that request. Try “commands”.')}
+}
+function reviewRoom(){
+ let conflicts=[],seats=0,computers=0;
+ const top=o=>o.y+o.h*(o.k==='Central island'?.9/1.98:1);
+ for(let [i,o] of s.o.entries()){
+  if(o.k==='Chair'||o.k==='Stool')seats++;
+  if(o.k==='Computer')computers++;
+  let [w,d]=span(o),label=o.k+' #'+(i+1);
+  for(let j=0;j<i;j++){
+   let t=s.o[j],[u,v]=span(t);
+   if(Math.min(top(o),top(t))-Math.max(o.y,t.y)>.015&&Math.abs(o.x-t.x)<(w+u)/2-.01&&Math.abs(o.z-t.z)<(d+v)/2-.01)conflicts.push(label+' overlaps '+t.k+' #'+(j+1))
+  }
+  for(let side of s.doors){
+   let depth={front:s.D-o.z-d/2,back:o.z-d/2,left:o.x-w/2,right:s.W-o.x-w/2}[side];
+   if(o.y<2.1&&depth<1&&(/left|right/.test(side)?Math.abs(o.z-s.D/2)<d/2+.5:Math.abs(o.x-s.W/2)<w/2+.5))conflicts.push(label+' is within 1 m of the '+side+' opening')
+  }
+ }
+ let text='Floor area '+round(s.W*s.D)+' m² · '+seats+' seats · '+computers+' computers.\n';
+ text+=conflicts.length?conflicts.slice(0,4).join('\n')+(conflicts.length>4?'\nAnd '+(conflicts.length-4)+' more.':''):'No overlaps between movable items or nearby doorway obstructions found.';
+ if(s.sides.length===4&&!s.doors.length)text+='\nThe room has four walls and no doorway.';
+ if(computers>seats)text+='\nFor one seat per computer, add '+(computers-seats)+' seats.';
+ let options=[['Inventory','inventory']];
+ if(!s.doors.length)options.push(['Add doorway','add door']);
+ if(computers>seats&&computers-seats<=20)options.push(['Add seats','add '+(computers-seats)+' chairs']);
+ offer(text+'\nApproximate geometry check only.',options)
+}
+function stationGrid(n,w,d,h){
+ if(!Number.isInteger(n)||n<1||n>20||!(w>=2&&w<=30&&d>=2&&d<=30&&h>=2.3&&h<=8))return;
+ let cols=Math.min(n,Math.floor((w-1)/1.65)),rows=Math.ceil(n/cols);
+ if(cols<1||rows*1.9+1.2>d)return;
+ return {cols,rows}
+}
+function chatPlan(n,dims=null){
+ if(Number.isNaN(n)||n===undefined){pendingReply={dims,count:true,state:JSON.stringify(s),chosen:sel};return say('How many computer stations? Reply with a number from 1 to 20.')}
+ if(n<1||n>20||!Number.isInteger(n))return say('Choose 1 to 20 stations.');
+ let cols=Math.min(4,Math.ceil(Math.sqrt(n))),rows=Math.ceil(n/cols);
+ if(dims){
+  let [w,d,h]=dims,layout=stationGrid(n,w,d,h);
+  if(!layout)return say('That grid won’t fit my station spacing. Try fewer stations or a larger room. The layout is unchanged.');
+  return offer('Proposed replacement · '+dims.join(' × ')+' m\n'+n+' desks, computers and chairs across '+layout.rows+' rows. This replaces the current room.',[['Build '+n+' stations','arrange '+n+' stations in '+dims.join(' x ')],['Cancel','cancel']])
+ }
+ offer('Proposed replacement · '+round(2+cols*1.65)+' × '+round(2+rows*1.9)+' × 3 m\n'+n+' desks, '+n+' computers and '+n+' chairs in '+rows+' rows, with a front door. This replaces the current layout.',[['Build '+n+' stations','build a computer lab for '+n+' students'],['Cancel','cancel']])
+}
+function converse(msg,reply){
+ let q=msg.replace(/\b(ek|teen|charon|paanch|panch|chaar|chhe|saat|aath|nau|das)\b/g,w=>({ek:1,teen:3,charon:4,paanch:5,panch:5,chaar:4,chhe:6,saat:7,aath:8,nau:9,das:10})[w]).replace(/^(?:hey |hi )?(?:maxime|jarvis|builder|bot)[, ]*/,'').replace(/\b(?:lagao|laga do|daal do|rakh do|jodo|banao|bana do|karo|kar do|kro|chahiye|mujhe|mere liye|mein|pe|par|ekdum|abhi|ab|side|ki taraf)\b/g,' ').replace(/\b(?:kursi|kursiyan|kursiya)\b/g,'chair').replace(/\b(?:darwaza|darvaza|darwaja)\b/g,'door').replace(/\b(?:hata do|hatao|nikalo)\b/g,'remove').replace(/\b(?:saaf|khali)\b/g,'clear').replace(/\b(?:aur|or bhi)\b/g,'and').replace(/\s+/g,' ').trim();
+ if(!q||/^(hi|hello|hey|namaste|what can you do|how do you work|help me|who are you)$/.test(q)){
+ offer('I’m Maxime, your layout assistant. I can plan computer stations, place furniture, check overlaps and edit your selection.',[['Plan stations','plan stations'],['Review layout','review layout'],['Commands','help']]);return
+ }
+ if(/^(?:cancel|no|no thanks|stop|nevermind|never mind)$/.test(q)){say('No changes made.');return}
+ if(reply&&(/^(yes|sure|apply|do it|confirm|go ahead)$/.test(q)||reply.count&&/^\d+(?: (?:people|students|stations|seats))?$/.test(q))){
+  if(reply.state!==JSON.stringify(s)||reply.chosen!==sel){say('Your selection or layout changed. Ask me again to refresh the preview.');return}
+  if(reply.count){chatPlan(parseInt(q),reply.dims);return}
+  if(reply.choices.length===1||reply.choices[1][1]==='cancel'){run(reply.choices[0][1]);return}
+  say('Choose a specific option from the preview.');return
+ }
+ if(/\b(?:not|never|nope|dont|don't|cannot|can't|except|avoid|instead of|without|no)\b/.test(q))return msg;
+ if(/^(?:review|check|inspect|analyze|analyse|audit|improve|optimise|optimize|suggest|recommend)\b|\b(?:overlap|overlaps|clashes|blocked|collisions|suggestions|improvements)\b/.test(q)){reviewRoom();return}
+ if(/^(?:room size|dimensions|area|floor area|how big (?:is )?(?:(?:the|my|this) )?(?:room|lab|floor).*|what.*(?:dimensions|area|room size|room height|room width|room length).*|tell me.*size.*)$/.test(q)){say(roomInfo()+'\nFloor area '+round(s.W*s.D)+' m² · Volume '+round(s.W*s.D*s.H)+' m³.');return}
+ if(/^(where|how (?:big|large|wide|tall)|what size|which item)\b/.test(q)&&(/\b(selected|it|this)\b/.test(q)||kindFor(q))){
+  let kind=kindFor(q),o=kind?s.o.filter(t=>t.k===kind)[+(q.match(/\d+/)?.[0]||1)-1]:s.o[sel];
+  say(o?o.k+' · '+[o.w,o.d,o.h].map(round).join(' × ')+' m\nCentre '+round(o.x)+' m from left, '+round(o.z)+' m from back. Base '+round(o.y)+' m · '+o.a+'°.':'Select an item or specify its number.');return
+ }
+ if(/^arrange \d+ stations in [\d.]+ x [\d.]+ x [\d.]+$/.test(q))return q;
+ if(/^(?:plan|arrange|set up|i need|i want|fit|design|prepare|create|make|build)\b/.test(q)&&/\b(?:students?|people|stations?|workstations?|classroom|computer lab|seats?)\b/.test(q)&&! /^(?:build|create|make|design|add|set up) (?:a )?(?:(?:\d+)[ -](?:seat|person|student) )?computer lab(?: (?:for|with) \d+(?: students| seats| computers)?)?$/.test(q)){
+  let dims=q.match(/(\d+(?:\.\d+)?)\s*m?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*m?(?:\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*m?)?/);
+  let rest=dims?q.replace(dims[0],''):q;
+  if(/\b(?:feet|ft|cm|mm|width|height|length|long|wide)\b/.test(q)||/\d+\.\d+|-[0-9]/.test(rest)){say('Use a whole station count and dimensions in metres, like “plan 6 stations in 9 x 7 x 3 m”.');return}
+  chatPlan(Number(rest.match(/\d+/)?.[0]),dims?[+dims[1],+dims[2],Number(dims[3]||3)]:/\b(?:my|this|current|existing) (?:lab|room|space)\b/.test(q)?[s.W,s.D,s.H]:null);return
+ }
+ if(/^(?:how many|count|number of)\b/.test(q)&&/\b(?:items|objects|things|furniture)\b/.test(q))return 'inventory';
+ if(/^make (?:it|that|them) \d+ [a-z ]+$/.test(q)&&kindFor(q)&&!q.endsWith('total'))q+=' total';
+ if(/^(?:make (?:it|that|them)|change (?:it|that|them) to|i want|i need|set) (?:a total of )?\d+(?: (?:in )?total| [a-z ]+ total| [a-z ]+ in total)?$/.test(q)){
+  let k=kindFor(q)||s.o[sel]?.k,n=+q.match(/\d+/)[0];
+  if(!k){say('Which item? Try “make it 6 chairs total”.');return}
+  let count=s.o.filter(t=>t.k===k).length,delta=n-count;
+  if(!delta){say('There are already '+n+' × '+k+'.');return}
+  if(Math.abs(delta)>20){say('Change up to 20 items at a time.');return}
+  let cmd=(delta>0?'add ':'remove ')+Math.abs(delta)+' '+k.toLowerCase();
+  if(delta<0){offer('Reduce '+k+' from '+count+' to '+n+'? The most recent items will be removed first.',[[cmd,cmd],['Cancel','cancel']]);return}
+  return cmd
+ }
+ let relative=q.match(/^(?:make|increase|decrease) (?:it|selected)(?: by)? (\d+(?:\.\d+)?)\s*(cm|mm|m|%)? (wider|narrower|taller|shorter|deeper|smaller|bigger|larger)$/);
+ if(relative){
+  let o=s.o[sel];if(!o){say('Select a piece of furniture first.');return}
+  let [,n,u,way]=relative,sign=/narrower|shorter|smaller/.test(way)?-1:1;
+  let axes=({wider:'w',narrower:'w',taller:'h',shorter:'h',deeper:'d'})[way]||'wdh';
+  let dims=['w','d','h'].map(k=>round(o[k]+(axes.includes(k)?sign*n*(u==='%'?o[k]/100:u==='cm'?.01:u==='mm'?.001:1):0)));
+  return 'resize selected to '+dims.join(' x ')+' m'
+ }
+ q=q.replace(/^turn (?:it|this|selected)(?: around)?$/,'rotate selected by 180 degrees').replace(/^turn (?:it|this|selected) (left|right)$/,(_,v)=>'rotate selected by '+(v==='left'?270:90)+' degrees').replace(/^(?:slide|shift|push|nudge) /,'move ').replace(/^move (?:it |selected )?(\d+(?:\.\d+)?\s*(?:m|cm|mm|ft)) (?:to the )?(left|right|front|back)$/,'move selected $2 $1').replace(/^(?:start from scratch|wipe the slate clean|clear everything out|sab clear|sab remove)$/,'clear it').replace(/^(?:bring it back|reverse that|undo last change)$/,'undo').replace(/^(?:i need|i want|give me|put in|could i get|i would like|i'd like|please put) (?=(?:a |an |\d+ )?(?:chair|desk|table|door|wall|monitor|pc|computer|bench|stool|sink|fridge|cart|shelf|microscope|partition|island|whiteboard|cabinet))/,'add ');
+ if(/ remove$/.test(q))q='remove '+q.slice(0,-7);
+ if(/^(?:left|right|front|back) \d+ /.test(q))q=q.replace(/^(\w+) (.*)$/,'$2 $1');
+ if(/^\d+ /.test(q)&&(kindFor(q)||/\bdoors?\b/.test(q)))q='add '+q;
+ if(/^\d+ and$/.test(q))q=q.replace(' and',' more');
+ if(/^(?:chair|desk|bench|door|table|computer|wall|stool)s?(?: (?:left|right|front|back))?$/.test(q))q='add '+q;
+ if(/^(?:i need|i want|give me|i would like|i'd like)\b/.test(q))return 'infer '+q;
+ return q
+}
+
 function run(input){
- endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);msg=plain(msg);
+ const seq=++chatSeq,reply=pendingReply;pendingReply=null;retryRequest=null;
+ for(let el of $('log').querySelectorAll('button'))el.disabled=true;
+
+ endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);let request=msg;msg=converse(plain(msg),reply);if(!msg)return;
+ if(msg.startsWith('infer ')){if(brain)return infer(plain(request),seq);retryRequest={seq,text:plain(request),state:JSON.stringify(s),sel};return say('Enable AI to interpret this request, or try a direct command like “add 2 chairs”.')}
  if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=allKinds.map(k=>[k,s.o.filter(t=>t.k===k).length]).filter(p=>p[1]);return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(msg==='redo')return say(revert(true)?'Redone. '+roomInfo():'Nothing to redo.');
@@ -1171,14 +1405,14 @@ function run(input){
  if(!result.length)throw Error('Please enter a command.');
  if(s.o.some(o=>![o.x,o.y,o.z,o.w,o.d,o.h,o.a].every(Number.isFinite)))throw Error('Check the measurements.');
  let changed=JSON.stringify(s)!==prior;if(changed){record(prior);show=true}refresh();if(changed){fit();launchBuilder(prior)}say(result.join('\n')+'.'+($('hint').hidden?'':' Check the overlap warning.'))
- }catch(err){pan.copy(cameraPan);zoom=cameraZoom;s=JSON.parse(prior);sel=index;lastTarget=previous?{...previous,room:s}:null;refresh();say('No changes made. '+err.message)}
+ }catch(err){pan.copy(cameraPan);zoom=cameraZoom;s=JSON.parse(prior);sel=index;lastTarget=previous?{...previous,room:s}:null;refresh();if(/could not match|Try an action/.test(err.message)&&!/[;]|\bthen\b/.test(msg)){if(brain)return infer(msg,seq);retryRequest={seq,text:msg,state:JSON.stringify(s),sel};return say('No changes made. Enable AI to interpret this request, or try “commands”.')}say('No changes made. '+err.message)}
 }
 $('compose').onsubmit=e=>{e.preventDefault();let msg=$('prompt').value;$('prompt').value='';run(msg)};
 $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}};
 document.querySelectorAll('[data-cmd]').forEach(el=>el.onclick=()=>run(el.dataset.cmd));
 $('reset').onclick=()=>{keep();s=blank();sel=-1;lastTarget=null;show=true;refresh();fit();tab(false);say('Started a blank floor. Undo restores your previous design.')};
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
-say($('data').textContent==='null'?'Tell me what to build. Try “clear it”, “add a door” or “add 5 chairs”. Type “remove” to remove the selected item.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
+say($('data').textContent==='null'?'Try “Plan stations”, “Review layout” or “Add 5 chairs”. Follow up with “make it 7” or “move it left 20 cm”.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
 focusMode(false);setMode('select');$('showGrid').classList.add('on');$('measure').classList.add('on');tab(false);
 $('edit').scrollTop=0;
 $('add').onclick=()=>{let k=$('type').value,old=JSON.stringify(s);try{place(k);record(old);refresh()}catch(e){$('note').textContent=e.message}};
