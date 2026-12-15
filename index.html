@@ -147,9 +147,15 @@ body.focus #drawer{color:var(--accent)}
 .light #palette img{filter:drop-shadow(0 1px 2px #0003)}
 .light #palette button[title="Chair"] img{filter:none!important}
 .light.focus.open #closePanel{background:#eee;color:#222}
+#botNote{position:absolute;bottom:107px;left:50%;transform:translateX(-50%);z-index:4;color:var(--accent);box-shadow:0 3px 14px #0002}
+#botNote:after{content:'Skip ›';color:var(--muted);font-weight:400;padding-left:5px}
+#botNote:not([hidden])~#hint{visibility:hidden}
+#motionLabel{display:flex;align-items:center;gap:7px;cursor:pointer;flex:none;font-size:12px}
+#botMotion{width:15px;height:15px;margin:0;accent-color:#ef913e}
+@media(max-width:760px),(max-height:530px){#botNote{bottom:57px}}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><button id="save" title="Save editable HTML" aria-label="Save editable HTML" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save HTML</span></button></header>
-<main><article id="view"><button id="placeBar" hidden></button><div id="summary"></div><nav><button id="orbit" title="3D view" aria-label="3D view" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>3D view</span></button><button id="plan" title="2D plan" aria-label="2D plan" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h7V3M10 10h4m4 0h3"/></svg><span>2D plan</span></button></nav><section><button id="minus" title="Zoom out" aria-label="Zoom out" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="fit" title="Fit to view" aria-label="Fit to view" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8z"/></svg></button><button id="plus" title="Zoom in" aria-label="Zoom in" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><em></em><button id="walls" title="Show or hide walls" aria-label="Show or hide walls" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5l9 4 9-4v15l-9-4zM12 9v7"/></svg></button><button id="full" title="Fullscreen" aria-label="Fullscreen" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></section><div id="rail"><button id="fsTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button id="select" title="Select and move objects" aria-label="Select and move objects" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 8z"/></svg></button><button id="rotateView" title="Orbit camera" aria-label="Orbit camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16c-6-5 2-11 11-9l3 1M16 4l3 4-4 2M19 11c6 5-3 10-12 7M12 11a2 2 0 1 0 .01 4A2 2 0 0 0 12 11"/></svg></button><button id="panView" title="Pan camera" aria-label="Pan camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button><hr><button id="measure" title="Toggle dimensions" aria-label="Toggle dimensions" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21zM7 12l3 3M10 9l2 2M13 6l3 3"/></svg></button><button id="showGrid" title="Toggle grid" aria-label="Toggle grid" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button></div><button id="drawer" title="Open editing tools" aria-label="Open editing tools" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM14 3v18M17 8h1m-1 4h1"/></svg><span>Tools</span></button><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap" title="Snap to 5 cm" aria-label="Snap to 5 cm" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0zM4 9h5M15 9h5"/></svg><span>Snap 5 cm</span></button><em></em><button id="shot" title="Export PNG" aria-label="Export PNG" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 12 10"/></svg><span>PNG</span></button></div><footer><span>Grid &nbsp; <b>1 m</b></span><span>Drag to orbit &nbsp; / &nbsp; Right-drag to pan &nbsp; / &nbsp; Scroll to zoom</span><span id="zoom"></span></footer></article>
+<main><article id="view"><button hidden id="botNote" title="Finish animation"></button><button id="placeBar" hidden></button><div id="summary"></div><nav><button id="orbit" title="3D view" aria-label="3D view" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>3D view</span></button><button id="plan" title="2D plan" aria-label="2D plan" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h7V3M10 10h4m4 0h3"/></svg><span>2D plan</span></button></nav><section><button id="minus" title="Zoom out" aria-label="Zoom out" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="fit" title="Fit to view" aria-label="Fit to view" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8z"/></svg></button><button id="plus" title="Zoom in" aria-label="Zoom in" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><em></em><button id="walls" title="Show or hide walls" aria-label="Show or hide walls" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5l9 4 9-4v15l-9-4zM12 9v7"/></svg></button><button id="full" title="Fullscreen" aria-label="Fullscreen" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></section><div id="rail"><button id="fsTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button id="select" title="Select and move objects" aria-label="Select and move objects" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 8z"/></svg></button><button id="rotateView" title="Orbit camera" aria-label="Orbit camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16c-6-5 2-11 11-9l3 1M16 4l3 4-4 2M19 11c6 5-3 10-12 7M12 11a2 2 0 1 0 .01 4A2 2 0 0 0 12 11"/></svg></button><button id="panView" title="Pan camera" aria-label="Pan camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button><hr><button id="measure" title="Toggle dimensions" aria-label="Toggle dimensions" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21zM7 12l3 3M10 9l2 2M13 6l3 3"/></svg></button><button id="showGrid" title="Toggle grid" aria-label="Toggle grid" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button></div><button id="drawer" title="Open editing tools" aria-label="Open editing tools" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM14 3v18M17 8h1m-1 4h1"/></svg><span>Tools</span></button><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap" title="Snap to 5 cm" aria-label="Snap to 5 cm" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0zM4 9h5M15 9h5"/></svg><span>Snap 5 cm</span></button><em></em><button id="shot" title="Export PNG" aria-label="Export PNG" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 12 10"/></svg><span>PNG</span></button></div><footer><span>Grid &nbsp; <b>1 m</b></span><span>Drag to orbit &nbsp; / &nbsp; Right-drag to pan &nbsp; / &nbsp; Scroll to zoom</span><span id="zoom"></span></footer></article>
 <aside><div id="tabs"><button id="editTab" title="Manual edit" aria-label="Manual edit" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M8 17v4"/></svg><span>Manual edit</span></button><button id="chatTab" title="Chat" aria-label="Chat" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>Chat</span></button><button id="photoTab" title="Photo to 3D" aria-label="Photo to 3D" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 16 7"/></svg><span>Photo to 3D</span></button><button id="closePanel" title="Close panel" aria-label="Close panel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="fsActions" class="row"><button id="fsUndo">Undo</button><button id="fsNew">New lab</button><button id="fsSave">Save HTML</button></div><div id="photos" hidden>
 <div class="row"><h2 style="margin:0">Photo to 3D</h2><i></i><span class="tag">On device</span></div>
 <p>Choose one room photo for automatic 3D. You can also combine up to four matching views of the reference lab. The first scan downloads about 20 MB of open-source files. Your photo stays here.</p>
@@ -169,7 +175,7 @@ body.focus #drawer{color:var(--accent)}
 </div></div>
 
 <div id="assistant"><div class="row"><h2>Design chat</h2><i></i><span class="tag">● Local · Offline</span></div>
-<div id="log" role="log" aria-live="polite"></div>
+<label id="motionLabel"><input type="checkbox" id="botMotion" checked>Animate builder</label><div id="log" role="log" aria-live="polite"></div>
 <div id="examples">
 <button data-cmd="Build a basic lab 10 x 7 x 3 m with four walls and a front door">+ Room &amp; door</button>
 <button data-cmd="Add an island in the center">+ Island</button>
@@ -177,7 +183,7 @@ body.focus #drawer{color:var(--accent)}
 <button data-cmd="Add 4 chairs">+ Chairs</button>
 <button data-cmd="Add a 3 m partition on the left">+ Partition</button>
 <button data-cmd="Inventory">Inventory</button><button data-cmd="Help">Commands</button></div>
-<form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Build a lab 8 m wide, 10 m long and 3 m high with a front door"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
+<form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Add a door, then add 5 chairs"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
 <small>Rule-based commands run on your device. Save HTML keeps an editable offline copy.</small></div>
 <div id="edit" hidden><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div id="palette"></div></details><hr>
 <div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
@@ -317,11 +323,11 @@ wall.forEach((q,i)=>{q.visible=show&&(topView||[Math.sin(a)>.03,Math.sin(a)<-.03
 groups.forEach((g,i)=>g.visible=!topView||s.o[i].k!=='Upper cabinets'||sel===i);
 outline.visible=!!groups[sel];if(outline.visible)outline.setFromObject(groups[sel]);
 $('zoom').textContent=Math.round(zoom*100)+'%';for(let v of marks)v.ruler.visible=measure;
-r.render(scene,cam);marks.forEach((v,i)=>{let q=v.clone().project(cam),e=$(i?'dl':'dw');e.hidden=!measure;e.style.left=(q.x+1)*w/2+'px';e.style.top=(1-q.y)*h/2+'px';e.textContent=(i?s.D:s.W).toFixed(2)+' m'});
+r.render(scene,cam);paintBot();marks.forEach((v,i)=>{let q=v.clone().project(cam),e=$(i?'dl':'dw');e.hidden=!measure;e.style.left=(q.x+1)*w/2+'px';e.style.top=(1-q.y)*h/2+'px';e.textContent=(i?s.D:s.W).toFixed(2)+' m'});
 $('area').textContent=(s.W*s.D).toFixed(2)+' m²';$('fsUndo').disabled=$('undo').disabled=!historyList.length;$('walls').classList.toggle('on',show);$('walls').disabled=false;
 let high=o=>o.y+o.h*(o.k==='Central island'?.9/1.98:1);let bad=s.o.some((o,i)=>s.o.slice(i+1).some(t=>Math.min(high(o),high(t))-Math.max(o.y,t.y)>.015&&Math.abs(o.x-t.x)<(span(o)[0]+span(t)[0])/2-.01&&Math.abs(o.z-t.z)<(span(o)[1]+span(t)[1])/2-.01));
 bad=bad||s.demo&&s.o.some(o=>{let [w,d]=span(o);return o.y<.89&&(o.z-d/2<.695||(o.x-w/2<.695&&o.z-d/2<s.D-2.435)||(o.x+w/2>s.W-.695&&o.z-d/2<s.D-1.385))});$("hint").hidden=!bad;$('hint').textContent='Some item bounds overlap. Check placement.'}
-function keep(){historyList.push(JSON.stringify(s));if(historyList.length>50)historyList.shift()}
+function keep(){endBuild();historyList.push(JSON.stringify(s));if(historyList.length>50)historyList.shift()}
 const clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),round=x=>Math.round(x*100)/100,span=o=>o.a%180?[o.d,o.w]:[o.w,o.d];
 function limit(o){let rot=o.a%180;o.w=Math.min(o.w,rot?s.D:s.W);o.d=Math.min(o.d,rot?s.W:s.D);o.h=Math.min(s.H,o.h);o.y=clamp(o.y,0,s.H-o.h);let [w,d]=span(o);o.x=clamp(o.x,w/2,s.W-w/2);o.z=clamp(o.z,d/2,s.D-d/2)}
 function linked(o){
@@ -332,7 +338,7 @@ return ()=>{let [u,v]=span(o);for(let [t,q] of items){let x=(q.x-old.x)/w,z=(q.z
 function resize(k,v){let links=s.o.map(linked);let old=s[k];s[k]=v;if(k==='H')for(let o of s.o)if(o.k==='Partition'&&o.h===old)o.h=v;if(k!=='H'){let x=k==='W',key=x?'x':'z';for(let o of s.o){let t=o[key];if(!s.demo){let half=span(o)[x?0:1]/2;o[key]=t-half<.3?t:old-t-half<.3?v-old+t:t*v/old;limit(o);continue}if(!x&&o.k==='Glass cabinet'&&Math.abs(old-t-1.5)<.01){o.z=v-1.5;limit(o);continue}o[key]=x&&t<.72||!x&&t<.7?t:old-t<(x?.72:2.1)?v-old+t:t*v/old;limit(o)}}else s.o.forEach(limit);links.forEach(f=>f());zoom=1;pan.set(0,0,0)}
 function fields(el,obj,arr){el.innerHTML='';let row;arr.forEach(([k,title,min,max],j)=>{if(j% (obj===s?3:2)===0){row=document.createElement('div');row.className='row';el.append(row)}let lab=document.createElement('label');lab.textContent=title;let f=document.createElement('input');Object.assign(f,{type:'number',value:round(obj[k]),step:.01,min,max,id:'f'+k});lab.append(f);row.append(lab);f.onkeydown=e=>{if(e.key==='Enter')f.blur()};f.onchange=()=>{if(f.value!==''){keep();let v=round(clamp(+f.value,min,max));if(obj===s)resize(k,v);else{let follow=linked(obj);obj[k]=v;limit(obj);follow()}}refresh()}})}
 function panel(){status();fields($('room'),s,[['W','Width',s.demo?5:2,30],['D','Length',s.demo?5:2,30],['H','Height',2.3,8]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option(q.k+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
-function refresh(){arm("");panel();rebuild()}
+function refresh(){endBuild(false);arm("");panel();rebuild()}
 $('pick').onchange=e=>{sel=+e.target.value;panel();draw()};
 Object.keys(sizes).forEach(k=>$('type').add(new Option(k,k)));$('type').value='Chair';
 $('turn').onclick=()=>{keep();let o=s.o[sel],follow=linked(o);o.a=(o.a+90)%360;limit(o);follow();refresh()};
@@ -344,11 +350,11 @@ $('undo').onclick=()=>{if(historyList.length){s=JSON.parse(historyList.pop());if
 let last=0;
 function animate(time){if(!spinning)return;yaw+=Math.min(70,time-last)*.00042;last=time;draw();requestAnimationFrame(animate)}
 function stopSpin(){spinning=false;$('spin').textContent='▷ Turntable';$('spin').classList.remove('on')}
-$('spin').onclick=()=>{if(spinning){stopSpin();draw();return}if(topView)$('orbit').click();spinning=true;last=performance.now();$('spin').textContent='Ⅱ Pause';$('spin').classList.add('on');requestAnimationFrame(animate)};
+$('spin').onclick=()=>{endBuild();if(spinning){stopSpin();draw();return}if(topView)$('orbit').click();spinning=true;last=performance.now();$('spin').textContent='Ⅱ Pause';$('spin').classList.add('on');requestAnimationFrame(animate)};
 $('snap').onclick=()=>{snapping=!snapping;$('snap').classList.toggle('on',snapping)};
 $('light').onclick=()=>{evening=!evening;sun.color.setHex(evening?0xffba84:0xfff8ea);sun.intensity=evening?.66:.37;sun.position.set(evening?6:-6,evening?6:10,4);scene.children.find(q=>q.isHemisphereLight).intensity=evening?.47:.71;$('light').textContent=evening?'☾ Dusk':'☀ Daylight';draw()};
-$('shot').onclick=()=>{let pic=document.createElement('canvas');pic.width=c.width;pic.height=c.height;let ctx=pic.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,pic.width,pic.height);let prev=outline.visible;outline.visible=false;r.render(scene,cam);ctx.drawImage(c,0,0);outline.visible=prev;draw();ctx.scale(r.getPixelRatio(),r.getPixelRatio());ctx.fillStyle=document.documentElement.classList.contains('light')?'#813808':'#ffbe8e';ctx.font='bold 15px sans-serif';ctx.fillText('Lab Studio   /   '+s.W+' × '+s.D+' × '+s.H+' m',16,29);let a=document.createElement('a');a.download='Lab-view.png';a.href=pic.toDataURL();a.click()};
-function fit(){stopSpin();if(topView&&motion==='rotateView')setMode('select');zoom=1;pan.set(0,0,0);yaw=-.49;pitch=.72;draw()}
+$('shot').onclick=()=>{endBuild();let pic=document.createElement('canvas');pic.width=c.width;pic.height=c.height;let ctx=pic.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,pic.width,pic.height);let prev=outline.visible;outline.visible=false;r.render(scene,cam);ctx.drawImage(c,0,0);outline.visible=prev;draw();ctx.scale(r.getPixelRatio(),r.getPixelRatio());ctx.fillStyle=document.documentElement.classList.contains('light')?'#813808':'#ffbe8e';ctx.font='bold 15px sans-serif';ctx.fillText('Lab Studio   /   '+s.W+' × '+s.D+' × '+s.H+' m',16,29);let a=document.createElement('a');a.download='Lab-view.png';a.href=pic.toDataURL();a.click()};
+function fit(){endBuild();stopSpin();if(topView&&motion==='rotateView')setMode('select');zoom=1;pan.set(0,0,0);yaw=-.49;pitch=.72;draw()}
 $('reset').onclick=()=>{keep();fit();show=true;s=initial();sel=0;refresh();fit()};
 $('fit').onclick=fit;$('walls').onclick=()=>{show=!show;draw()};
 for(let id of ['plan','orbit'])$(id).onclick=()=>{topView=id==='plan';$('plan').classList.toggle('on',topView);$('orbit').classList.toggle('on',!topView);fit()};
@@ -407,17 +413,17 @@ c.addEventListener('pointermove',e=>{
 for(let type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>{fingers.delete(e.pointerId)},true);
 
 c.oncontextmenu=e=>e.preventDefault();
-c.onpointerdown=e=>{if(pending){if(e.button===0)deposit(e);else arm("");return}stopSpin();pointer(e);c.setPointerCapture(e.pointerId);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;let mode=e.button||e.shiftKey||motion==='panView'?'pan':motion==='rotateView'&&!topView?'orbit':g?'move':topView?'pan':'orbit';drag={mode,x:e.clientX,z:e.clientY};if(mode==='move'){sel=g.userData.index;let o=s.o[sel];drag.follow=linked(o);drag.offset=ground(o.y).sub(g.position);panel();draw()}c.style.cursor='grabbing'};
+c.onpointerdown=e=>{endBuild();if(pending){if(e.button===0)deposit(e);else arm("");return}stopSpin();pointer(e);c.setPointerCapture(e.pointerId);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;let mode=e.button||e.shiftKey||motion==='panView'?'pan':motion==='rotateView'&&!topView?'orbit':g?'move':topView?'pan':'orbit';drag={mode,x:e.clientX,z:e.clientY};if(mode==='move'){sel=g.userData.index;let o=s.o[sel];drag.follow=linked(o);drag.offset=ground(o.y).sub(g.position);panel();draw()}c.style.cursor='grabbing'};
 c.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dz=e.clientY-drag.z;if(!dx&&!dz)return;drag.x=e.clientX;drag.z=e.clientY;
 if(drag.mode==='move'){if(!drag.saved){keep();drag.saved=true}pointer(e);let o=s.o[sel],v=ground(o.y).sub(drag.offset);let step=n=>snapping?Math.round(n*20)/20:round(n);o.x=step(v.x+s.W/2);o.z=step(v.z+s.D/2);limit(o);drag.follow();groups[sel].position.set(o.x-s.W/2,o.y,o.z-s.D/2);$('fx').value=round(o.x);$('fz').value=round(o.z)}
 else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
-$('save').onclick=()=>{$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 let pending='',paletteReady=false,markers=[],serial=0,detector;
 const allKinds=Object.keys(sizes),devices=['Computer','Microscope','Instrument'];
 function options(el,choice){el.replaceChildren(...allKinds.map(k=>new Option(k,k)));el.value=choice}
-function arm(k){
+function arm(k){if(k)endBuild();
  pending=k;if(k){drawer(false);setMode('select')}stopSpin();$('placeBar').hidden=!k;$('placeBar').textContent='Place '+k+' on map  ·  × Cancel';
  c.style.cursor=k?'crosshair':'grab';
  for(let btn of $('palette').children)btn.classList.toggle('on',btn.title===k);
@@ -788,7 +794,7 @@ const directions=['left','right','front','back'];
 function say(msg,mine=false){
  const e=document.createElement('div');e.textContent=msg;if(mine)e.className='mine';$('log').append(e);$('log').scrollTop=$('log').scrollHeight
 }
-function tab(edit){arm('');$('photoTab').classList.remove('on');$('photos').hidden=true;if(edit)thumbnails();$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
+function tab(edit){endBuild();arm('');$('photoTab').classList.remove('on');$('photos').hidden=true;if(edit)thumbnails();$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
 $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
 function roomInfo(){return [s.W,s.D,s.H].join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
@@ -852,7 +858,7 @@ function place(k,where='',length){
  }else locate(o,where);
  limit(o);sel=s.o.push(o)-1;
 }
-const guide='Try these commands\n\nBuild a computer lab for 8 students (replaces layout)\nInventory\nSelect chair 2\nMove chair 2 left 50 cm\nMove chair 1 to 3, 4\nResize bench 1 to 2 x 0.8 x 0.9 m\nRotate bench 1 by 90 degrees\nDuplicate chair 1\nAdd 2 microscopes\nAdd a sink and a fridge\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
+const guide='Try these commands\n\nNow clear it (blank room)\nAdd door\nRemove it\nAdd five chairs\nAdd 2 more\nRemove last chair\nClear furniture\nUndo\n\nBuild a computer lab for 8 students (replaces layout)\nInventory\nSelect chair 2\nMove chair 2 left 50 cm\nMove chair 1 to 3, 4\nResize bench 1 to 2 x 0.8 x 0.9 m\nRotate bench 1 by 90 degrees\nDuplicate chair 1\nAdd 2 microscopes\nAdd a sink and a fridge\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
 function interpret(raw){
  let q=raw.toLowerCase().replaceAll('basic stucher','basic structure').replaceAll('lenght','length').replaceAll('heigt','height').replace(/×/g,'x').replace(/\b(bulid|biuld)\b/g,'build').replace(/\blenth\b/g,'length').replace(/\b(hight|heigth)\b/g,'height').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,t=>'_ one two three four five six seven eight nine ten'.split(' ').indexOf(t)).replace(/(\d)\s*['’]/g,'$1 ft').replace(/\b(rear|north)\b/g,'back').trim();
  if(!q)throw Error('Type a room size or an object to add.');
@@ -904,25 +910,199 @@ function interpret(raw){
  if(!notes.length)throw Error('I could not match that command. Tap Commands for examples.');
  return notes.join(' · ')
 }
+// A foreground Three.js layer keeps the little builder readable at every zoom.
+const assistantScene=new T.Scene(),overlayCam=new T.OrthographicCamera(0,1,1,0,.1,400),robot=new T.Group();
+overlayCam.position.z=200;assistantScene.add(robot,new T.HemisphereLight(0xffffff,0x99a4bb,1.1));
+const lamp=new T.DirectionalLight(0xfff4de,.64);lamp.position.set(-1,3,4);assistantScene.add(lamp);
+const plastic=new T.SphereGeometry(1,24,16),amber=0xff8225,porcelain=0xe7ecef,ink=0x19222d,mint=0x69ffdc;
+function part(parent,x,y,z,w,h,d,color,glow=false){
+ let mesh=new T.Mesh(plastic,glow?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.55}));
+ mesh.scale.set(w,h,d);mesh.position.set(x,y,z);parent.add(mesh);return mesh
+}
+part(robot,0,-6,0,10,10,8,porcelain);
+part(robot,0,-7,7,5,3,2,ink);
+part(robot,0,-7,9,2.7,1,1,mint,true);
+part(robot,0,8,0,16,13,12,porcelain);
+part(robot,0,7,6,14,10,8,ink);
+part(robot,0,15,0,16,9,12,amber);
+part(robot,0,14,1,18,2,14,amber);
+part(robot,0,20,0,3,5,10,0xffb642);
+const eyes=[],hands=[];
+for(let sign of [-1,1]){
+ eyes.push(part(robot,sign*5,7,13.3,1.7,3,1.2,mint,true));
+ part(robot,sign*15,7,0,2.8,5,4.2,amber);
+ part(robot,sign*6,-15,0,5,3,5,ink);
+ part(robot,sign*6,-19,0,2,3,2,mint,true);
+ hands.push(part(robot,sign*12,-7,4,4,5,4,amber));
+}
+const ring=new T.Mesh(new T.RingGeometry(9,10.5,40),new T.MeshBasicMaterial({color:amber,transparent:true,depthTest:false}));
+assistantScene.add(ring);
+const beamGeo=new T.BufferGeometry().setFromPoints([new V(),new V()]);
+const beam=new T.Line(beamGeo,new T.LineBasicMaterial({color:0xff9c40,transparent:true,depthTest:false}));assistantScene.add(beam);
+let job=null,frameId=0;
+function endBuild(redraw=true){
+ if(!job)return;
+ cancelAnimationFrame(frameId);
+ for(let t of job.targets)if(t.g){t.g.scale.copy(t.base);t.g.visible=true}
+ job=null;$('botNote').hidden=true;
+ if(redraw)draw()
+}
+function paintBot(){
+ if(!job)return;
+ let saved=r.autoClear;r.autoClear=false;r.clearDepth();r.render(assistantScene,overlayCam);r.autoClear=saved
+}
+function launchBuilder(prior){
+ if(!$('botMotion').checked||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const old=JSON.parse(prior),targets=[];
+ const encode=o=>JSON.stringify(o);
+ let before=old.o.map(encode),after=s.o.map(encode);
+ const point=o=>new V(o.x-s.W/2,o.y+Math.min(o.h*.65,1.1),o.z-s.D/2);
+ for(let side of directions){
+ let changedDoor=s.doors.includes(side)!==old.doors.includes(side);
+ if(!changedDoor&&s.sides.includes(side)===old.sides.includes(side))continue;
+ let x=side==='left'?-s.W/2:side==='right'?s.W/2:0,z=side==='front'?s.D/2:side==='back'?-s.D/2:0;
+ targets.push({p:new V(x,.06,z),name:side+(changedDoor?' door':' wall')})
+ }
+ s.o.forEach((o,i)=>{if(!before.includes(after[i]))targets.push({p:point(o),g:groups[i],base:groups[i].scale.clone(),name:o.k})});
+ if(!targets.length&&s.o.length<old.o.length){
+ for(let o of old.o)if(!after.includes(encode(o)))targets.push({p:point(o),name:'Remove '+o.k});
+ }
+ if(!targets.length&&old.W===s.W&&old.D===s.D&&old.H===s.H&&sel>=0)targets.push({p:point(s.o[sel]),name:s.o[sel].k});
+ if(!targets.length||!s.o.length&&!s.sides.length)targets.splice(0,targets.length,{p:new V(),name:s.sides.length?'Room':'Clear floor'});
+ const total=targets.length,legs=Math.min(total,12),ms=legs===1?1500:Math.min(840,4800/legs);
+ job={targets,start:performance.now()};let prev=-1;
+ for(let t of targets)if(t.g)t.g.scale.setScalar(.0001);
+ $('botNote').hidden=false;
+ if(shell.classList.contains('focus'))drawer(false);
+ if(innerWidth<=760&&!shell.classList.contains('focus'))view.scrollIntoView({block:'start'});
+ function tick(time){
+ if(!job)return;
+ let elapsed=Math.max(0,time-job.start),leg=Math.min(legs-1,Math.floor(elapsed/ms)),t=clamp(elapsed/ms-leg,0,1);
+ let i=Math.floor(leg*total/legs),stop=Math.floor((leg+1)*total/legs),dest=targets[i];
+ if(leg!==prev){$('botNote').textContent=dest.name+(legs>1?'  ·  '+stop+' / '+total:'');prev=leg}
+ let w=view.clientWidth,h=view.clientHeight;
+ Object.assign(overlayCam,{right:w,top:h});overlayCam.updateProjectionMatrix();
+ function screen(p){let q=p.clone().project(cam);return new V(clamp((1+q.x)*w*.5,14,w-14),clamp((1+q.y)*h*.5,15,h-15),0)}
+ const end=screen(dest.p),from=leg?screen(targets[Math.floor((leg-1)*total/legs)].p):new V(w*.17,h*.35,0);
+ const u=clamp(t/.55,0,1),ease=u*u*(3-2*u),a=clamp((t-.42)/.44,0,1),grow=1-(1-a)**3;
+ for(let j=0;j<stop;j++)if(targets[j].g)targets[j].g.scale.copy(targets[j].base).multiplyScalar(j<i?1:Math.max(.0001,grow));
+ let position=from.lerp(end,ease),size=clamp(w/850,.84,1.25);
+ let lift=Math.sin(u*Math.PI);
+ robot.position.set(clamp(position.x-28,32,w-32),clamp(position.y+46+lift*40+Math.sin(time*.012)*3,50,h-46),2);
+ robot.rotation.set(.06,.18,Math.sin(time*.009)*.07-lift*.23);
+ robot.scale.setScalar(size*Math.min(1,elapsed/130,(legs*ms-elapsed)/170));
+ hands[1].position.y=-7+Math.sin(time*.032)*4;hands[0].position.y=-7+lift*7;
+ for(let e of eyes)e.scale.y=Math.sin(time*.005)>.986?.45:3;
+ ring.position.copy(end);ring.scale.set(1+a*1.1,.56+a*.6,1);ring.material.opacity=u*.95;
+ let pos=beamGeo.attributes.position;pos.setXYZ(0,robot.position.x+12,robot.position.y-9,0);pos.setXYZ(1,end.x,end.y,0);pos.needsUpdate=true;beam.frustumCulled=false;
+ beam.material.opacity=t>.45&&t<.91?.9:0;
+ if(elapsed>=legs*ms){endBuild();return}
+ draw();frameId=requestAnimationFrame(tick)
+ }
+ tick(job.start)
+}
+$('botMotion').onchange=()=>{if(!$('botMotion').checked)endBuild();try{localStorage.setItem('studio.builder.motion',String($('botMotion').checked))}catch{}};
+try{$('botMotion').checked=localStorage.getItem('studio.builder.motion')!=='false'}catch{}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('botMotion').checked=false;$('botMotion').disabled=true;$('botMotion').parentElement.title='Reduced motion is enabled on this device'}
+$('botNote').onclick=()=>endBuild();
+const substitutions={
+ chre:'chair',chres:'chairs',cher:'chair',chare:'chair',chere:'chair',chiar:'chair',chear:'chair',char:'chair',chirs:'chairs',chairses:'chairs',chais:'chairs',chairs:'chairs',seat:'chair',seating:'chairs',
+ reomve:'remove',remve:'remove',rmv:'remove',delet:'delete',clr:'clear',clera:'clear',cleer:'clear',dor:'door',dore:'door',gate:'door',entry:'door',doorway:'door',benchs:'benches',shelfs:'shelves',comp:'computer',lenth:'length',hight:'height',bulid:'build',biuld:'build',monitors:'computers',monitor:'computer',fridges:'fridges',centre:'center',walll:'wall'
+};
+const lexicon=('chair chairs door doors wall walls table tables desk desks bench benches workbench workbenches computer computers island islands partition partitions shelf shelves shelving cabinet cabinets fridge refrigerator stool stools sink sinks microscope microscopes instrument instruments cart carts whiteboard whiteboards height width length move remove resize duplicate select rotate place build create front right left back center delete selected').split(' ');
+function spelling(a,b){
+ let rows=Array.from({length:a.length+1},(_,i)=>[i]);rows[0]=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+ let val=Math.min(rows[i-1][j]+1,rows[i][j-1]+1,rows[i-1][j-1]+(a[i-1]!==b[j-1]));
+ if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])val=Math.min(val,rows[i-2][j-2]+1);
+ rows[i][j]=val
+ }
+ return rows[a.length][b.length]
+}
+function fixWord(w){
+ if(Object.hasOwn(substitutions,w))return substitutions[w];
+ if(w.length<4||w.length>16||lexicon.includes(w)||/^(more|clear|wide|high|long|four|five|seven|eight|nine|eleven|twelve|three|then|this|that|from|there|here|room|with|help|them|make|into|want|please|meters|metres|each|have|none|undo|keep|last|floor|plan|only|side|give|need|just|start|over|down|turn|show|open|close|size|build|could|would|same|solid|space|tall|copy|area|after|centered|panel|doors|inches|place|middle|sides|basic|white|black|wide|feet|rear|wallpaper|chairs|depth|additionally|short|small|large|bring|where|what|work|redo|stop)$/.test(w))return w;
+ let limit=w.length>=8?2:1;
+ let possible=lexicon.filter(t=>Math.abs(w.length-t.length)<=limit&&t[0]===w[0]).map(t=>[t,spelling(w,t)]).filter(p=>p[1]<=limit).sort((a,b)=>a[1]-b[1]);
+ return possible.length&&possible[0][1]!==possible[1]?.[1]?possible[0][0]:w
+}
+function plain(raw){
+ let q=raw.toLowerCase().replace(/\n/g,';').replace(/[’]/g,"'").replace(/\b(?:pls|plz|please|now|kindly|just|okay|ok|hey bot|hey builder|for me|right now|can you|could you|would you|i want you to|i need you to)\b[,! ]*/g,' ').replace(/(\d)(?=[a-z]{3})/g,'$1 ').replace(/[a-z]+/g,fixWord).replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/g,w=>'_ one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ').indexOf(w)).replace(/\b(?:put in|install|insert|drop in|bring in)\b/g,'add').replace(/\b(?:take out|get rid of|throw away)\b/g,'remove').replace(/\b(?:this one|that one|this 1|that 1|this item|that item|that object|this object)\b/g,'selected').replace(/\b(?:go back|undo that|undo it|undo last|undo last change)\b/g,'undo').replace(/\b(?:a couple of|a pair of)\b/g,'2').replace(/\b(?:a|an) more\b/g,'1 more').replace(/\b(?:at the|on the|to the) (left|right|back|front|center)\b/g,'$1').replace(/\b(office|lab|swivel) chairs?\b/g,'chair').replace(/\s+/g,' ').replace(/^[ ,.!?]+|[ ,.!?]+$/g,'').trim();
+ return q
+}
+let lastTarget=null;
+function executePhrase(raw){
+ let q=raw.trim().replace(/^[ ,]+|[ ,.!?]+$/g,'');
+ if(!q)throw Error('Type a command, such as “add 5 chairs”.');
+ if(/\b(?:not|never|nope|dont|don't|cannot|can't|except|avoid|instead of)\b/.test(q))throw Error('Please state only the change you want.');
+ if(/^(clear|reset|wipe|empty)(?: (?:it|this|that|everything|all|the|my|whole|entire|lab|room|layout|floor|map|scene|canvas|workspace|out|up))*$|^(start over|start fresh|remove everything|delete everything|remove all|delete all)$/.test(q)){
+  s=blank();sel=-1;lastTarget=null;return 'Cleared the layout. Undo brings it back'
+ }
+ if(/^(?:clear|remove|delete) (?:all )?(?:furniture|items|objects)$/.test(q)){
+  s.o=[];s.demo=false;sel=-1;lastTarget=null;return 'Removed the furniture and kept the room'
+ }
+ if(/^clear /.test(q))q=q.replace(/^clear /,'remove ');
+ if(/^(?:remove|delete|erase)(?: (?:it|this|that|selected|selection|the selected item|last|last item|the last item))?$/.test(q)){
+  if(s.o[sel])q='delete selected';
+  else if(lastTarget?.room===s&&lastTarget.side&&s[lastTarget.door?'doors':'sides'].includes(lastTarget.side))q='remove '+lastTarget.side+(lastTarget.door?' door':' wall');
+  else throw Error('What should I remove? Select an object or type “remove chair 2” or “remove front door”.')
+ }
+ if(/^(?:remove|delete|erase) (?:all |the )?doors$/.test(q)){s.doors=[];lastTarget=null;return 'Removed all doors'}
+ let extra=q.match(/^(?:add |place |put )?(?:(\d+) more|another|more|another 1|same again)(?: of (?:them|these))?$/);
+ if(extra){
+  let k=s.o[sel]?.k||((lastTarget?.room===s)&&lastTarget.k);
+  if(!k)throw Error('Which item should I add? Try “add 2 more chairs”.');
+  let count=Number(extra[1]||1);if(count<1||count>20)throw Error('Choose 1–20 items.');
+  for(let i=0;i<count;i++)place(k);
+  lastTarget={room:s,k};return 'Added '+count+' × '+k
+ }
+ q=q.replace(/(\d+) more /g,'$1 ').replace(/\banother /g,'1 ');
+ if(/^(?:add|put|place|create|make|build|remove|erase|delete) (?:a |the |1 )?(?:door|entrance)$/.test(q)||q==='door'){
+  let removing=/^(remove|erase|delete)/.test(q);
+  let side=removing?s.doors.at(-1):['front','right','left','back'].find(t=>!s.doors.includes(t));
+  if(!side)throw Error(removing?'There is no door to remove.':'All four walls already have a door.');
+  q=(removing?'remove ':'add ')+side+' door'
+ }
+ if(/^(?:remove|delete|erase) (?:the |a )?wall$/.test(q)&&s.sides.length>1)throw Error('Which wall? Try “remove left wall” or “remove all walls”.');
+ if(/^(?:move|rotate|resize|duplicate|select|copy)\b/.test(q)&&!s.o[sel]&&/\b(it|selected)\b/.test(q))throw Error('Select a piece of furniture first.');
+ if(/^(?:move|rotate|resize|duplicate|select|copy)\b/.test(q)&&/\b(door|wall)\b/.test(q))throw Error('Use “remove front door then add left door” to change its side.');
+ if(/^(?:move|rotate|resize|duplicate|copy|select)\b/.test(q)&&!/^select /.test(q)){
+  q=q.replace(/^(move|rotate|resize|duplicate|copy) (this|that)\b/,'$1 selected').replace(/^move (left|right|front|back)\b/,'move selected $1');
+  if(/^(rotate|duplicate|copy)$/.test(q))q+=' selected'
+ }
+ if(/^(?:remove|delete|erase) (?:the |a )?(?:last )?(chair|bench|table|desk|computer|stool|sink|fridge|cart|microscope|island|partition)$/.test(q)){
+  let name=q.split(' ').at(-1);name=['table','bench','desk'].includes(name)?'workbench':name;
+  let idx=s.o.map((o,i)=>o.k.toLowerCase().endsWith(name)?i:-1).filter(i=>i>=0);
+  if(!idx.length)throw Error('No matching item in the room.');
+  sel=idx.includes(sel)&&!q.includes('last')?sel:idx.at(-1);q='delete selected'
+ }
+ let doors=[...s.doors],sides=[...s.sides],before=s.o.length;
+ if(s.demo&&/^(?:build|create|make|design) (?:a |an )?(?:basic |empty )?(?:lab|room|laboratory)\b/i.test(q)){s=blank();sel=-1}
+ let result=advanced(q);
+ let door=s.doors.find(v=>!doors.includes(v)),side=s.sides.find(v=>!sides.includes(v));
+ if((door||side)&&s.o.length===before){sel=-1;lastTarget={room:s,side:door||side,door:!!door}}
+ else if(s.o[sel])lastTarget={room:s,k:s.o[sel].k};
+ else lastTarget=null;
+ return result
+}
 function run(input){
- arm('');let msg=input.trim();if(!msg)return;say(msg,true);
+ endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);msg=plain(msg);
  if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=allKinds.map(k=>[k,s.o.filter(t=>t.k===k).length]).filter(p=>p[1]);return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');$('undo').click();return say('Undone. '+roomInfo())}
- let prior=JSON.stringify(s),index=sel;
+ let prior=JSON.stringify(s),index=sel,previous=lastTarget;
  try{
- if(s.demo&&/^(?:build|create|make|design) (?:a |an )?(?:basic |empty )?(?:lab|room|laboratory)\b/i.test(msg)){s=blank();sel=-1}
- let result=msg.split(/;|\n|\bthen\b|\band\s+(?=add |put |build |make |remove |place |create |set )/i).filter(t=>t.trim()).map(advanced);
+ let result=msg.split(/;|\n|\bthen\b|(?:,\s*|\band\s+)(?=add |put |build |make |remove |delete |clear |move |rotate |select |place |create |set )/i).filter(t=>t.trim()).map(executePhrase);
  if(!result.length)throw Error('Please enter a command.');
- historyList.push(prior);if(historyList.length>50)historyList.shift();show=true;refresh();fit();say(result.join('\n')+'.'+($('hint').hidden?'':' Check the overlap warning.'))
- }catch(err){s=JSON.parse(prior);sel=index;refresh();say('No changes made. '+err.message)}
+ if(JSON.stringify(s)!==prior)historyList.push(prior);if(historyList.length>50)historyList.shift();show=true;refresh();fit();launchBuilder(prior);say(result.join('\n')+'.'+($('hint').hidden?'':' Check the overlap warning.'))
+ }catch(err){s=JSON.parse(prior);sel=index;lastTarget=previous?{...previous,room:s}:null;refresh();say('No changes made. '+err.message)}
 }
 $('compose').onsubmit=e=>{e.preventDefault();let msg=$('prompt').value;$('prompt').value='';run(msg)};
 $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}};
 document.querySelectorAll('[data-cmd]').forEach(el=>el.onclick=()=>run(el.dataset.cmd));
 $('reset').onclick=()=>{run('New lab');tab(false)};
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
-say($('data').textContent==='null'?'Tell me the room size or try “Build a computer lab for 8 students”. Use Manual edit to place objects or Photo → 3D to scan a room.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
+say($('data').textContent==='null'?'Tell me what to build. Try “clear it”, “add a door” or “add 5 chairs”. Type “remove” to remove the selected item.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
 focusMode(false);setMode('select');$('showGrid').classList.add('on');$('measure').classList.add('on');tab(false);
 $('edit').scrollTop=0;
 $('add').onclick=()=>{let k=$('type').value,old=JSON.stringify(s);try{place(k);historyList.push(old);if(historyList.length>50)historyList.shift();refresh()}catch(e){$('note').textContent=e.message}};
