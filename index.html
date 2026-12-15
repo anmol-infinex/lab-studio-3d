@@ -41,10 +41,49 @@ textarea{width:100%;resize:none;background:transparent;color:white;font:14px/1.5
 #edit select{margin:7px 0}
 @media(max-width:900px){main{grid-template-columns:1fr 315px}header{gap:6px}header button{padding:7px}#summary{top:65px;left:9px}}
 @media(max-width:760px){main{display:block}aside{height:560px}header strong{font-size:14px}header svg{display:none}header button{font-size:11px;padding:6px}#summary{top:51px;font-size:10px;padding:5px 8px}#summary b{font-size:11px}#assistant{padding:12px}#tools button{padding:7px 5px}header{padding:0 5px;gap:4px}header:has(#install:not([hidden])) strong{display:none}#tabs{padding:8px}}
+#tabs{padding:12px 10px;gap:5px}#tabs button{white-space:nowrap;padding:10px 6px;font-size:12px}
+#photos{overflow:auto;padding:17px;min-height:0}
+#drop{cursor:pointer;display:block;background:#19343a;color:#91f3df;border:1px dashed #55bda8;border-radius:12px;padding:18px;text-align:center;font-size:14px}
+#uploadPhoto{max-width:100%;background:none;border:none;padding:0;color:#b6c8d7;margin:8px 0 0;font-size:11px}
+#uploadPhoto::file-selector-button{display:none}
+#picture{position:relative;cursor:crosshair;margin:auto;max-width:100%}
+#source{height:auto;cursor:crosshair;border-radius:9px}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#54eacb;border:2px solid #102932;color:#092332;padding:0;width:24px;height:24px;border-radius:50%;font-size:11px;touch-action:none;cursor:move}
+#matches{max-height:175px;overflow:auto;margin:9px 0}
+#matches select,#mark{flex:1;padding:6px;margin:5px 0;font-size:13px}
+#matches button{padding:5px 9px}#matches b{width:22px;color:#69efd1;text-align:center}
+.wide{width:100%;margin:9px 0}
+#palette{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+#palette button{padding:4px 1px 7px;font-size:11px;color:#e2ebf4;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#palette img{height:54px;width:100%;object-fit:contain;pointer-events:none}
+#palette button.on{background:#18443f;border-color:#61f1d0}
+#placeBar{position:absolute;left:50%;transform:translateX(-50%);top:78px;z-index:4;border:1px solid #55dfc1;background:#102934;color:#83f6db;white-space:nowrap;box-shadow:0 4px 12px #10293435}
+#edit summary{font-weight:650;cursor:pointer;font-size:16px}
+#edit details{margin-bottom:12px}
+#feedback{color:#91e9d8}#edit,#photos{scrollbar-width:thin}
+@media(max-width:760px){#placeBar{top:100px}#palette img{height:46px}}
 </style>
 <header><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M12 1 22 6.5V17.5L12 23 2 17.5V6.5Z M2 6.5 12 12 22 6.5 M12 12V23M7 9.25 17 3.75"/></svg><strong>Lab Studio</strong><small> / &nbsp; 3D designer</small><i></i><button hidden id="install">Install</button><button id="undo">Undo</button><button id="reset">New lab</button><button id="demo">Demo</button><button class="on" id="save">Save HTML</button></header>
-<main><article id="view"><div id="summary"></div><nav><button id="orbit" class="on">3D view</button><button id="plan">2D plan</button></nav><section><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><button id="walls">Walls</button></section><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap">Snap 5 cm</button><button id="shot">PNG</button></div><footer>1 m grid · Drag objects to move · Drag empty space to orbit · Scroll to zoom · Right-drag to pan</footer></article>
-<aside><div id="tabs"><button id="chatTab" class="on">✦ Lab builder</button><button id="editTab">Edit manually</button></div>
+<main><article id="view"><button id="placeBar" hidden></button><div id="summary"></div><nav><button id="orbit" class="on">3D view</button><button id="plan">2D plan</button></nav><section><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><button id="walls">Walls</button></section><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap">Snap 5 cm</button><button id="shot">PNG</button></div><footer>1 m grid · Drag objects to move · Drag empty space to orbit · Scroll to zoom · Right-drag to pan</footer></article>
+<aside><div id="tabs"><button id="chatTab" class="on">✦ Chat</button><button id="editTab">Manual edit</button><button id="photoTab">Photo → 3D</button></div><div id="photos" hidden>
+<div class="row"><h2 style="margin:0">Photo to 3D</h2><i></i><span class="tag">On device</span></div>
+<p>Choose one room photo. The first scan downloads about 20 MB of open-source files. Your photo stays here.</p>
+<label id="drop">＋ Choose a lab photo<input id="uploadPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p id="feedback" role="status">Face the back wall and include the floor for best results.</p>
+<div id="review" hidden>
+<div id="picture"><canvas id="source"></canvas><div id="pins"></div></div>
+<div class="row"><select id="mark" aria-label="Object to mark"></select><button id="clearPins">Clear marks</button></div>
+<small>Click the bottom of an object in the photo to mark it. Drag a number to adjust its position.</small>
+<div id="matches"></div>
+<div class="row"><label>Width · m<input id="pw" type="number" min="2" max="30" step=".1" value="8"></label><label>Length · m<input id="pd" type="number" min="2" max="30" step=".1" value="6"></label><label>Height · m<input id="ph" type="number" min="2.3" max="8" step=".1" value="3"></label></div>
+<label>Placement method<select id="projection"><option value="room">Room photo · estimate depth</option><option value="plan">Top-down · use image positions</option></select></label>
+<small>Sizes and positions are estimates. The room starts with four walls. Check hidden areas and doors manually.</small>
+<button id="applyPhoto" class="on wide">Build 3D layout</button>
+<button id="useDemo" class="wide" hidden>Use matching photo demo</button>
+<small>Replaces the current layout. Undo restores it.</small>
+</div></div>
+
 <div id="assistant"><div class="row"><h2>Design chat</h2><i></i><span class="tag">● Local · Offline</span></div>
 <div id="log" role="log" aria-live="polite"></div>
 <div id="examples">
@@ -53,10 +92,10 @@ textarea{width:100%;resize:none;background:transparent;color:white;font:14px/1.5
 <button data-cmd="Add 3 benches along the back wall">+ Benches</button>
 <button data-cmd="Add 4 chairs">+ Chairs</button>
 <button data-cmd="Add a 3 m partition on the left">+ Partition</button>
-<button data-cmd="Help">Commands</button></div>
+<button data-cmd="Inventory">Inventory</button><button data-cmd="Help">Commands</button></div>
 <form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Build a lab 8 m wide, 10 m long and 3 m high with a front door"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
 <small>Rule-based commands run on your device. Save HTML keeps an editable offline copy.</small></div>
-<div id="edit" hidden>
+<div id="edit" hidden><details open><summary>Object library</summary><small>Choose an icon, then click the map. Press Esc to cancel.</small><div id="palette"></div></details><hr>
 <div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
 <script>/*The MIT License
 
@@ -109,7 +148,7 @@ const pen=grain.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,256,256);
 for(let i=0;i<410;i++){pen.fillStyle='rgba(113,67,31,'+(.025+.04*Math.sin(i)**2)+')';pen.fillRect(i*113%256,i*37%320-80,1,50+i%100)}
 const veneer=new T.CanvasTexture(grain);
 function box(g,x,y,z,w,h,d,col,round=false){let m=mats[col]??=new T.MeshStandardMaterial({color:col,roughness:col===stone?.29:.72,map:col===oak?veneer:null,metalness:col===metal?.35:0});let b=new T.Mesh(round?cyl:cube,m);b.position.set(x,y,z);b.scale.set(w,h,d);b.receiveShadow=true;b.castShadow=h>.025;g.add(b);return b}
-const sizes={Partition:[2,.11,2.6],'Central island':[1.7,3.25,1.98],'Glass cabinet':[.55,1.85,2.24],'Chair':[.52,.53,.96],'Computer':[.57,.42,.48],'Instrument':[.42,.42,.35],'Workbench':[1.4,.68,.9],'Upper cabinets':[.36,4.7,.78]};
+const sizes={Chair:[.52,.53,.96],Workbench:[1.4,.68,.9],Computer:[.57,.42,.48],Stool:[.4,.605,.4],Sink:[1.2,.72,1.22],Fridge:[.79,.74,1.84],Microscope:[.25,.34,.47],Shelving:[1.2,.45,1.88],Cart:[.88,.53,.95],Whiteboard:[1.65,.45,1.695],Partition:[2,.11,2.6],'Central island':[1.7,3.25,1.98],'Glass cabinet':[.55,1.85,2.24],'Instrument':[.42,.42,.35],'Upper cabinets':[.36,4.7,.78]};
 function item(k,x,z,a=0,y=0){let [w,d,h]=sizes[k];return {k,x,z,a,y,w,d,h}}
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
@@ -128,6 +167,31 @@ if(k==='Glass cabinet'||k==='Upper cabinets'){let f=new T.Group();g.add(f);f.rot
 if(k==='Chair'){b(0,.46,0,.49,.1,.45,black);b(0,.73,.21,.46,.45,.07,black);b(0,.25,0,.067,.39,.067,metal,true);for(let j=0;j<5;j++){let q=j*1.257;b(.12*Math.sin(q),.08,.12*Math.cos(q),.032,.04,.25,black).rotation.y=q;b(.22*Math.sin(q),.042,.22*Math.cos(q),.066,.075,.066,black,true)}}
 if(k==='Computer'){b(0,.31,-.11,.56,.33,.04,black);b(0,.31,-.086,.53,.3,.01,0x41859b);b(0,.11,-.12,.054,.21,.04,metal);b(0,.012,-.11,.24,.024,.14,black);b(-.035,.014,.12,.39,.025,.135,black);b(.23,.02,.12,.065,.04,.094,metal,true)}
 if(k==='Instrument'){b(0,.165,0,.4,.33,.4,white);b(0,.335,-.015,.355,.03,.31,i%3?metal:0xf6a537);b(-.055,.2,.204,.22,.115,.015,stone);b(.115,.2,.208,.055,.055,.02,0x18ad9d)}
+if(k==='Shelving'){
+ for(let y of [.04,.49,.94,1.39,1.84])b(0,y,0,1.2,.04,.45,oak);
+ for(let x of [-.57,.57])for(let z of [-.2,.2])b(x,.94,z,.04,1.88,.04,metal);
+ for(let x of [-.35,0,.35])b(x,.63,0,.27,.24,.3,x?0x72b3c1:white)
+}
+if(k==='Sink'){
+ bench(g,1.2,.72,.9);b(0,.91,0,.7,.025,.48,metal);b(0,.93,0,.61,.015,.4,0x6593a4);b(0,1.05,-.28,.044,.32,.044,metal,true);b(0,1.2,-.18,.044,.04,.24,metal)
+}
+if(k==='Fridge'){
+ b(0,.92,0,.79,1.84,.69,white);b(0,1.31,.35,.79,.014,.022,metal);for(let h of [1,1.55])b(-.31,h,.37,.035,.32,.055,black);b(.14,1.64,.355,.21,.09,.018,0x24778e)
+}
+if(k==='Stool'){
+ b(0,.56,0,.4,.09,.4,0x146b79,true);b(0,.27,0,.07,.52,.07,metal,true);b(0,.03,0,.39,.06,.39,black,true)
+}
+if(k==='Microscope'){
+ b(0,.022,0,.25,.045,.34,white);b(0,.19,-.11,.08,.34,.07,white);b(0,.155,0,.23,.026,.19,black);b(0,.32,-.045,.12,.08,.21,white);b(0,.27,.025,.05,.09,.05,metal,true);b(0,.405,.01,.06,.13,.06,black,true).rotation.x=.38
+}
+if(k==='Cart'){
+ for(let y of [.15,.8])b(0,y,0,.88,.04,.53,0x6aabbb);
+ for(let x of [-.4,.4])for(let z of [-.22,.22]){b(x,.5,z,.04,.84,.04,metal);b(x,.054,z,.09,.104,.09,black,true)}
+ b(.4,.93,0,.05,.04,.49,metal)
+}
+if(k==='Whiteboard'){
+ b(0,1.2,0,1.65,.99,.055,metal);b(0,1.2,.032,1.58,.92,.018,white);for(let x of [-.68,.68]){b(x,.38,0,.045,.76,.045,metal);b(x,.025,0,.06,.05,.45,metal)}
+}
 let n=sizes[k];g.scale.set(w/n[0],h/n[2],d/n[1]);return g}
 function rebuild(){root.traverse(q=>{if(q.isLine){q.geometry.dispose();q.material.dispose()}});root.clear();groups=[];wall=[];let {W:w,D:d,H:h}=s,X=w/2,Z=d/2;
 box(root,0,-.09,0,w,.18,d,0xd7dadd);
@@ -177,20 +241,20 @@ const clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),round=x=>Math.round(x*100)/100,sp
 function limit(o){let rot=o.a%180;o.w=Math.min(o.w,rot?s.D:s.W);o.d=Math.min(o.d,rot?s.W:s.D);o.h=Math.min(s.H,o.h);o.y=clamp(o.y,0,s.H-o.h);let [w,d]=span(o);o.x=clamp(o.x,w/2,s.W-w/2);o.z=clamp(o.z,d/2,s.D-d/2)}
 function linked(o){
 if(!o||!['Central island','Workbench'].includes(o.k))return ()=>{};
-let [w,d]=span(o),old={...o},items=s.o.filter(t=>['Computer','Instrument'].includes(t.k)&&Math.abs(t.y-o.y-o.h*(o.k==='Workbench'?1:.9/1.98))<.02&&Math.abs(t.x-o.x)<w/2&&Math.abs(t.z-o.z)<d/2).map(t=>[t,{...t}]);
+let [w,d]=span(o),old={...o},items=s.o.filter(t=>['Computer','Microscope','Instrument'].includes(t.k)&&Math.abs(t.y-o.y-o.h*(o.k==='Workbench'?1:.9/1.98))<.02&&Math.abs(t.x-o.x)<w/2&&Math.abs(t.z-o.z)<d/2).map(t=>[t,{...t}]);
 return ()=>{let [u,v]=span(o);for(let [t,q] of items){let x=(q.x-old.x)/w,z=(q.z-old.z)/d;if(o.a!==old.a){[x,z]=[-z,x];t.a=(q.a+90)%360}t.x=o.x+x*u;t.z=o.z+z*v;t.y=o.y+o.h*(o.k==='Workbench'?1:.9/1.98);limit(t);let g=groups[s.o.indexOf(t)];if(g)g.position.set(t.x-s.W/2,t.y,t.z-s.D/2)}}
 }
 function resize(k,v){let links=s.o.map(linked);let old=s[k];s[k]=v;if(k==='H')for(let o of s.o)if(o.k==='Partition'&&o.h===old)o.h=v;if(k!=='H'){let x=k==='W',key=x?'x':'z';for(let o of s.o){let t=o[key];if(!s.demo){let half=span(o)[x?0:1]/2;o[key]=t-half<.3?t:old-t-half<.3?v-old+t:t*v/old;limit(o);continue}if(!x&&o.k==='Glass cabinet'&&Math.abs(old-t-1.5)<.01){o.z=v-1.5;limit(o);continue}o[key]=x&&t<.72||!x&&t<.7?t:old-t<(x?.72:2.1)?v-old+t:t*v/old;limit(o)}}else s.o.forEach(limit);links.forEach(f=>f());zoom=1;pan.set(0,0,0)}
 function fields(el,obj,arr){el.innerHTML='';let row;arr.forEach(([k,title,min,max],j)=>{if(j% (obj===s?3:2)===0){row=document.createElement('div');row.className='row';el.append(row)}let lab=document.createElement('label');lab.textContent=title;let f=document.createElement('input');Object.assign(f,{type:'number',value:round(obj[k]),step:.01,min,max,id:'f'+k});lab.append(f);row.append(lab);f.onkeydown=e=>{if(e.key==='Enter')f.blur()};f.onchange=()=>{if(f.value!==''){keep();let v=round(clamp(+f.value,min,max));if(obj===s)resize(k,v);else{let follow=linked(obj);obj[k]=v;limit(obj);follow()}}refresh()}})}
 function panel(){status();fields($('room'),s,[['W','Width',s.demo?5:2,30],['D','Length',s.demo?5:2,30],['H','Height',2.3,8]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option(q.k+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
-function refresh(){panel();rebuild()}
+function refresh(){arm("");panel();rebuild()}
 $('pick').onchange=e=>{sel=+e.target.value;panel();draw()};
 Object.keys(sizes).forEach(k=>$('type').add(new Option(k,k)));$('type').value='Chair';
 $('turn').onclick=()=>{keep();let o=s.o[sel],follow=linked(o);o.a=(o.a+90)%360;limit(o);follow();refresh()};
 $('del').onclick=()=>{keep();s.o.splice(sel,1);sel=-1;refresh()};
 function add(o){keep();limit(o);sel=s.o.push(o)-1;refresh()}
 $('copy').onclick=()=>{let o=s.o[sel];add({...o,x:o.x+.64,z:o.z+.38})};
-$('add').onclick=()=>{let k=$('type').value;add(item(k,s.W/2,s.D-.8,0,k==='Upper cabinets'?1.5:['Computer','Instrument'].includes(k)?.9:0))};
+$('add').onclick=()=>{let k=$('type').value;add(item(k,s.W/2,s.D-.8,0,k==='Upper cabinets'?1.5:['Computer','Microscope','Instrument'].includes(k)?.9:0))};
 $('undo').onclick=()=>{if(historyList.length){s=JSON.parse(historyList.pop());if(!s.o[sel])sel=-1;refresh()}};
 let last=0;
 function animate(time){if(!spinning)return;yaw+=Math.min(70,time-last)*.00042;last=time;draw();requestAnimationFrame(animate)}
@@ -209,19 +273,186 @@ let drag;
 function pointer(e){let b=c.getBoundingClientRect();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam)}
 function ground(y){return ray.ray.intersectPlane(new T.Plane(new V(0,1,0),-y),new V())}
 c.oncontextmenu=e=>e.preventDefault();
-c.onpointerdown=e=>{stopSpin();pointer(e);c.setPointerCapture(e.pointerId);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;let mode=e.button||e.shiftKey?'pan':g?'move':topView?'pan':'orbit';drag={mode,x:e.clientX,z:e.clientY};if(mode==='move'){sel=g.userData.index;let o=s.o[sel];drag.follow=linked(o);drag.offset=ground(o.y).sub(g.position);panel();draw()}c.style.cursor='grabbing'};
+c.onpointerdown=e=>{if(pending){if(e.button===0)deposit(e);else arm("");return}stopSpin();pointer(e);c.setPointerCapture(e.pointerId);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;let mode=e.button||e.shiftKey?'pan':g?'move':topView?'pan':'orbit';drag={mode,x:e.clientX,z:e.clientY};if(mode==='move'){sel=g.userData.index;let o=s.o[sel];drag.follow=linked(o);drag.offset=ground(o.y).sub(g.position);panel();draw()}c.style.cursor='grabbing'};
 c.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dz=e.clientY-drag.z;if(!dx&&!dz)return;drag.x=e.clientX;drag.z=e.clientY;
 if(drag.mode==='move'){if(!drag.saved){keep();drag.saved=true}pointer(e);let o=s.o[sel],v=ground(o.y).sub(drag.offset);let step=n=>snapping?Math.round(n*20)/20:round(n);o.x=step(v.x+s.W/2);o.z=step(v.z+s.D/2);limit(o);drag.follow();groups[sel].position.set(o.x-s.W/2,o.y,o.z-s.D/2);$('fx').value=round(o.x);$('fz').value=round(o.z)}
 else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
-$('save').onclick=()=>{$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('canvas').remove();doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('save').onclick=()=>{$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+let pending='',paletteReady=false,markers=[],serial=0,detector;
+const allKinds=Object.keys(sizes),devices=['Computer','Microscope','Instrument'];
+function options(el,choice){el.replaceChildren(...allKinds.map(k=>new Option(k,k)));el.value=choice}
+function arm(k){
+ pending=k;stopSpin();$('placeBar').hidden=!k;$('placeBar').textContent='Place '+k+' on map  ·  × Cancel';
+ c.style.cursor=k?'crosshair':'grab';
+ for(let btn of $('palette').children)btn.classList.toggle('on',btn.title===k);
+ if(k&&innerWidth<=760)view.scrollIntoView({block:'start'})
+}
+$('placeBar').onclick=()=>arm('');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')arm('')});
+function thumbnails(){
+ if(paletteReady)return;paletteReady=true;
+ let sc=new T.Scene(),camera=new T.OrthographicCamera(-1.25,1.25,1,-1,.1,30);
+ let key=new T.DirectionalLight(0xfff9f0,.57);key.position.set(3,6,4);sc.add(key,new T.HemisphereLight(0xffffff,0xccccff,.87));
+ camera.position.set(3,2.6,5);camera.lookAt(0,0,0);
+ let prev=r.getSize(new V()),ratio=r.getPixelRatio();r.setPixelRatio(1);r.setSize(180,144,false);r.setClearColor(0,0);
+ for(let k of allKinds){
+ let g=model(item(k,s.W/2,s.D/2),1);groups.pop();sc.add(g);
+ let bounds=new T.Box3().setFromObject(g),center=bounds.getCenter(new V()),dims=bounds.getSize(new V()),scale=1.85/Math.max(dims.x,dims.y,dims.z);
+ g.position.copy(center).multiplyScalar(-scale);g.scale.multiplyScalar(scale);r.render(sc,camera);
+ let btn=document.createElement('button'),img=new Image();img.src=c.toDataURL();img.alt='';if(k==='Chair')img.style.filter='brightness(3)';btn.title=k;btn.append(img,k);btn.onclick=()=>arm(pending===k?'':k);$('palette').append(btn);sc.remove(g)
+ }
+ r.setPixelRatio(ratio);r.setSize(prev.x,prev.y,false);draw()
+}
+function deposit(e){
+ pointer(e);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;
+ let t=g?s.o[g.userData.index]:null;
+ let y=pending==='Upper cabinets'?1.5:0;
+ if(devices.includes(pending)){
+ if(t&&['Workbench','Central island'].includes(t.k))y=t.y+t.h*(t.k==='Workbench'?1:.9/1.98);
+ else if(s.demo&&ray.intersectObjects(root.children.filter(q=>q.isGroup&&!groups.includes(q)),true).some(q=>Math.abs(q.point.y-.9)<.01))y=.9;
+ }
+ let p=ground(y);if(!p||Math.abs(p.x)>s.W/2||Math.abs(p.z)>s.D/2){$('placeBar').textContent='Click inside the floor · × Cancel';return}
+ if(s.o.length>=100){arm('');$('note').textContent='100 object limit reached.';return}
+ let step=n=>snapping?Math.round(n*20)/20:round(n);
+ let o=item(pending,step(p.x+s.W/2),step(p.z+s.D/2),0,y);if(o.k==='Partition')o.h=s.H;
+ arm('');add(o);$('pick').scrollIntoView({block:'nearest'})
+}
+$('photoTab').onclick=()=>{arm('');$('edit').hidden=$('assistant').hidden=true;$('photos').hidden=false;for(let id of ['photoTab','editTab','chatTab'])$(id).classList.toggle('on',id==='photoTab')};
+options($('mark'),'Chair');
+function pins(){
+ $('matches').replaceChildren();$('pins').replaceChildren();
+ markers.forEach((m,i)=>{
+ let dot=document.createElement('button');dot.textContent=i+1;dot.title=m.k;
+ function position(){dot.style.left=m.x*100+'%';dot.style.top=m.y*100+'%'}
+ position();dot.onpointerdown=e=>{dot.setPointerCapture(e.pointerId);e.stopPropagation()};
+ dot.onpointermove=e=>{if(dot.hasPointerCapture(e.pointerId)){Object.assign(m,coords(e));position()}};
+ $('pins').append(dot);
+ let row=document.createElement('div');row.className='row';let number=document.createElement('b');number.textContent=i+1;
+ let select=document.createElement('select');options(select,m.k);select.onchange=()=>{m.k=select.value;dot.title=m.k};
+ let score=document.createElement('small');score.textContent=m.score?Math.round(m.score*100)+'%':'Pin';
+ let remove=document.createElement('button');remove.textContent='×';remove.title='Remove mark';remove.onclick=()=>{markers.splice(i,1);pins()};
+ row.append(number,select,score,remove);$('matches').append(row)
+ });
+ $('applyPhoto').disabled=!markers.length;$('applyPhoto').textContent='Build 3D layout · '+markers.length+' items'
+}
+function coords(e){let b=$('source').getBoundingClientRect();return {x:clamp((e.clientX-b.left)/b.width,.025,.975),y:clamp((e.clientY-b.top)/b.height,.025,.975)}}
+$('source').onclick=e=>{if(markers.length<100){markers.push({...coords(e),k:$('mark').value});pins()}};
+$('clearPins').onclick=()=>{serial++;markers=[];pins();$('feedback').textContent='Click the photo to place marks.'};
+function scriptFile(src,digest){
+ return new Promise((yes,no)=>{let tag=document.createElement('script');tag.crossOrigin='anonymous';tag.integrity='sha384-'+digest;tag.src=src;tag.onload=()=>{tag.remove();yes()};tag.onerror=()=>{tag.remove();no(Error('Could not load detector'))};document.head.append(tag)})
+}
+async function loadVision(){
+ if(!window.tf)await scriptFile('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js','vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre');
+ if(!window.cocoSsd)await scriptFile('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js','7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl');
+ await tf.setBackend('cpu');await tf.ready();return cocoSsd.load({base:'lite_mobilenet_v2'})
+}
+const known=['33c068a130a05cc1','b82328884230091c','eab157925d036735','5138b46aa315ce7b'];
+$('uploadPhoto').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;e.target.value='';
+ let token=++serial,feedback=$('feedback');$('review').hidden=true;$('useDemo').hidden=true;
+ if(file.size>24000000){feedback.textContent='Choose a JPG, PNG or WebP under 24 MB.';return}
+ let bmp;try{bmp=await createImageBitmap(file)}catch{feedback.textContent='Image could not be read. Try JPG, PNG or WebP.';return}
+ if(token!==serial){bmp.close();return}
+ let img=$('source'),f=Math.min(1,960/Math.max(bmp.width,bmp.height));img.width=Math.max(1,Math.round(bmp.width*f));img.height=Math.max(1,Math.round(bmp.height*f));img.getContext('2d').drawImage(bmp,0,0,img.width,img.height);bmp.close();
+ $('picture').style.width=Math.min(310,330*img.width/img.height)+'px';$('review').hidden=false;
+ for(let key of ['W','D','H'])$('p'+key.toLowerCase()).value=s[key];
+ markers=[];pins();feedback.textContent='Scanning locally…';
+ if(crypto.subtle){let hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))).slice(0,8).map(n=>n.toString(16).padStart(2,'0')).join('');if(token!==serial)return;$('useDemo').hidden=!known.includes(hash)}
+ feedback.textContent='Scanning locally… You can also mark objects by hand.';
+ try{
+ let net=await (detector??=loadVision());if(token!==serial)return;
+ let results=await net.detect(img,35,.30);if(token!==serial)return;
+ if($('projection').value==='room'){
+ let crop=document.createElement('canvas'),ctx=crop.getContext('2d');
+ crop.width=Math.round(img.width*.62);crop.height=Math.round(img.height*.47);
+ for(let dx of [0,img.width-crop.width]){
+ feedback.textContent='Checking smaller objects · '+(dx?'right':'left')+' side…';
+ let dy=Math.floor(img.height*.31);
+ ctx.drawImage(img,dx,dy,crop.width,crop.height,0,0,crop.width,crop.height);
+ await new Promise(done=>setTimeout(done,12));if(token!==serial)return;
+ let more=await net.detect(crop,25,.36);if(token!==serial)return;
+ for(let p of more){let [x,y,w,h]=p.bbox;if(y+h>crop.height*.985||x<1&&dx||x+w>crop.width*.99&&!dx)continue;
+ p.bbox=[x+dx,y+dy,w,h];results.push(p)}
+ }
+ }
+ results.sort((a,b)=>b.score-a.score);
+
+ let labels={chair:'Chair','dining table':'Workbench',tv:'Computer',laptop:'Computer',sink:'Sink',refrigerator:'Fridge',bench:'Workbench'};
+ let found=[];
+ for(let p of results){let k=labels[p.class];if(!k)continue;let [x,y,w,h]=p.bbox;let m={k,x:clamp((x+w/2)/img.width,.025,.975),y:clamp((y+h)/img.height,.025,.975),score:p.score};
+ if(![...markers,...found].some(t=>t.k===k&&Math.hypot(m.x-t.x,m.y-t.y)<.07))found.push(m)}
+ markers=markers.concat(found).slice(0,100);pins();feedback.textContent=found.length?'Detected '+found.length+' possible item(s). Check numbers and labels before building.':'No familiar furniture detected. Choose an item and click its position in the photo.'
+ }catch(err){detector=null;if(token===serial)feedback.textContent='Detector unavailable. Check the connection or mark items on the photo manually.'}
+};
+$('useDemo').onclick=()=>{$('demo').click();tab(true)};
+$('applyPhoto').onclick=()=>{
+ let [W,D,H]=['pw','pd','ph'].map(id=>+$(id).value);
+ if(W<2||D<2||H<2.3||W>30||D>30||H>8){$('feedback').textContent='Width and length must be 2–30 m. Height must be 2.3–8 m.';return}
+ if(!markers.length)return;serial++;
+ keep();s={W,D,H,sides:[...directions],doors:[],o:[],demo:false};
+ let plan=$('projection').value==='plan';
+ for(let m of [...markers].sort((a,b)=>Number(devices.includes(a.k))-Number(devices.includes(b.k)))){
+ let depth=plan?m.y:clamp((m.y-.4)/.6,.06,.96);
+ let x=plan?m.x:.5+(m.x-.5)*(1.18-.35*depth);
+ let o=item(m.k,round(x*W),round(depth*D),0,m.k==='Upper cabinets'?1.5:0);
+ if(m.k==='Partition')o.h=H;
+ if(devices.includes(m.k)){
+ let bench=s.o.filter(t=>['Central island','Workbench'].includes(t.k)).sort((a,b)=>Math.hypot(o.x-a.x,o.z-a.z)-Math.hypot(o.x-b.x,o.z-b.z))[0];
+ if((!bench||Math.hypot(bench.x-o.x,bench.z-o.z)>=2)&&s.o.length+markers.length<100){bench=item('Workbench',o.x,o.z);limit(bench);s.o.push(bench)}
+ if(bench&&Math.hypot(bench.x-o.x,bench.z-o.z)<2){o.x=clamp(o.x,bench.x-bench.w/2+o.w/2,bench.x+bench.w/2-o.w/2);o.z=bench.z;o.y=.9}
+ }
+ limit(o);if(s.o.length<100)s.o.push(o)
+ }
+ sel=-1;show=true;refresh();$('orbit').click();$('feedback').textContent='Editable estimate created. Devices may have an inferred support bench. Adjust positions on the map.';view.scrollIntoView({block:'nearest'})
+};
+
+function advanced(q){
+ q=q.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/^(please |can you |could you )+/,'').replace(/\b(it|this item)\b/g,'selected').replace(/\b(bench|table|desk)\b/g,'workbench').replace(/\bpc\b/g,'computer').replace(/\bfridge unit\b/g,'fridge').replace(/\brefrigerator\b/g,'fridge').replace(/\b(shelf|rack)\b/g,'shelving').replace(/\b(centre)\b/g,'center');
+ if(/^(?:build|make|create|design|add|set up) (?:a )?(?:(\d+)[ -](?:seat|person|student) )?computer lab(?: (?:for|with) (\d+)(?: students| seats| computers)?)?$/.test(q)){
+ let n=+(q.match(/\d+/)?.[0]||6);if(n<1||n>20)throw Error('Choose 1–20 computer stations.');
+ let cols=Math.min(4,Math.ceil(Math.sqrt(n))),rows=Math.ceil(n/cols);
+ s={...blank(),W:round(2+cols*1.65),D:round(2+rows*1.9),sides:[...directions],doors:['front']};
+ for(let i=0;i<n;i++){let x=1.825+(i%cols)*1.65,z=1.1+Math.floor(i/cols)*1.9;s.o.push(item('Workbench',x,z),item('Computer',x,z,0,.9),item('Chair',x,z+.76))}
+ sel=-1;return 'Created '+n+' computer stations in a new '+s.W+' × '+s.D+' m room'
+ }
+ let m=q.match(/^(select|move|rotate|resize|duplicate|copy|center|delete|remove) (?:the )?(selected|[a-z ]+?)(?:\s*#?\s*(\d+))?(?:\s+(?:to |by )?((?:left|right|front|back|center|\d|at ).*))?$/);
+ if(!m)return interpret(q);
+ let [,action,name,num,rest='']=m;
+ let kind=allKinds.find(k=>k.toLowerCase()===name||k.toLowerCase().endsWith(' '+name));
+ if(!kind&&name!=='selected')return interpret(q);
+ let ids=s.o.map((o,i)=>o.k===kind?i:-1).filter(i=>i>=0);
+ let idx=name==='selected'?sel:ids[(num?Number(num):1)-1];
+ let o=s.o[idx];if(!o)throw Error('No matching item. Type inventory to see available items.');
+ sel=idx;let follow=linked(o);
+ let numbers=rest.match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+ let factor=/\b(?:feet|ft)\b|\dft/.test(rest)?.3048:/cm/.test(rest)?.01:/mm/.test(rest)?.001:1;
+ if(action==='delete'||action==='remove'){s.o.splice(sel,1);sel=-1;return 'Removed '+o.k}
+ if(action==='copy'||action==='duplicate'){if(s.o.length>=100)throw Error('Object limit reached.');let other={...o};locate(other,'');sel=s.o.push(other)-1;return 'Duplicated '+o.k}
+ if(action==='rotate'){let degrees=numbers[0]??90;if(degrees%90)throw Error('Choose a multiple of 90 degrees.');o.a=(o.a+degrees)%360}
+ if(action==='resize'){
+ if(numbers.length<2||numbers.length>3)throw Error('Try resize bench 1 to 2 x 0.8 x 0.9 m');
+ let [w,d,h]=numbers.map(n=>round(n*factor));o.w=w;o.d=d;o.h=h??o.h;
+ if(Math.min(w,d,o.h)<.05||span(o)[0]>s.W||span(o)[1]>s.D||o.h+o.y>s.H)throw Error('Choose dimensions that fit inside the room.')
+ }
+ if(action==='center'||rest==='center'){o.x=s.W/2;o.z=s.D/2}
+ else if(action==='move'){
+ let n=(numbers[0]??.5)*factor;
+ if(/left|right/.test(rest))o.x+=rest.includes('left')?-n:n;
+ else if(/front|back/.test(rest))o.z+=rest.includes('back')?-n:n;
+ else if(numbers.length===2){o.x=n;o.z=numbers[1]*factor}
+ else throw Error('Try move chair 2 left 50 cm or move chair 2 to 2, 3')
+ }
+ limit(o);follow();return o.k+' · '+o.w+' × '+o.d+' × '+o.h+' m · centre ('+round(o.x)+', '+round(o.z)+') · '+o.a+'°'
+}
+
 function blank(){return {W:8,D:6,H:3,o:[],sides:[],doors:[],demo:false}}
 const directions=['left','right','front','back'];
 function say(msg,mine=false){
  const e=document.createElement('div');e.textContent=msg;if(mine)e.className='mine';$('log').append(e);$('log').scrollTop=$('log').scrollHeight
 }
-function tab(edit){$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
+function tab(edit){arm('');$('photoTab').classList.remove('on');$('photos').hidden=true;if(edit)thumbnails();$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
 $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
 function roomInfo(){return [s.W,s.D,s.H].join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
@@ -267,7 +498,7 @@ function place(k,where='',length){
  if(k==='Partition'){o.h=s.H;if(length)o.w=length}
  if(k==='Workbench'&&length)o.w=length;
  let [w,d]=span(o);if(w>s.W||d>s.D||o.w<.05)throw Error('That item does not fit. Try another length or direction.');
- if(['Computer','Instrument'].includes(k)){
+ if(['Computer','Microscope','Instrument'].includes(k)){
  let found=false;
  for(let t of s.o.filter(q=>['Workbench','Central island'].includes(q.k))){
  o.a=t.a;let [u,v]=span(t),[a,b]=span(o);if(u<a||v<b)continue;
@@ -285,7 +516,7 @@ function place(k,where='',length){
  }else locate(o,where);
  limit(o);sel=s.o.push(o)-1;
 }
-const guide='Try these commands\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
+const guide='Try these commands\n\nBuild a computer lab for 8 students (replaces layout)\nInventory\nSelect chair 2\nMove chair 2 left 50 cm\nMove chair 1 to 3, 4\nResize bench 1 to 2 x 0.8 x 0.9 m\nRotate bench 1 by 90 degrees\nDuplicate chair 1\nAdd 2 microscopes\nAdd a sink and a fridge\n\nBuild a lab 8 x 10 x 3 m\nSet length to 30 ft and height to 10 ft\nAdd all walls\nRemove the front wall\nAdd a left door\nAdd a 4 m partition\nAdd 2 benches on the right\nAdd 2 computers\nAdd 4 chairs\nMove selected left 1 m\nRotate selected\nDelete selected\nUndo\nNew lab\n\nSizes use width × length × height. Doors are centred, 1 m wide and 2.1 m tall. Use Edit manually for exact placement.';
 function interpret(raw){
  let q=raw.toLowerCase().replaceAll('basic stucher','basic structure').replaceAll('lenght','length').replaceAll('heigt','height').replace(/×/g,'x').replace(/\b(bulid|biuld)\b/g,'build').replace(/\blenth\b/g,'length').replace(/\b(hight|heigth)\b/g,'height').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,t=>'_ one two three four five six seven eight nine ten'.split(' ').indexOf(t)).replace(/(\d)\s*['’]/g,'$1 ft').replace(/\b(rear|north)\b/g,'back').trim();
  if(!q)throw Error('Type a room size or an object to add.');
@@ -325,7 +556,7 @@ function interpret(raw){
  notes.push((remove?'Removed ':'Updated ')+sides.join(', ')+(sides.length===1?' wall':' walls'))
  }
  if(door){let side=q.match(/(front|back|left|right)\s+(?:wall\s+)?door/)?.[1]||where||'front';wallAction(side,remove,true);notes.push((remove?'Removed ':'Added ')+side+' doorway')}
- const types=[['Partition','partitions?|dividers?|internal wall|interior wall'],['Central island','(?:central )?islands?'],['Workbench','(?:work)?bench(?:es)?|tables?|desks?'],['Chair','chairs?|stools?'],['Glass cabinet','(?:glass )?cabinets?'],['Computer','computers?|pcs?'],['Instrument','instruments?']];
+ const types=[['Microscope','microscopes?'],['Sink','sinks?'],['Cart','carts?|trolleys?'],['Whiteboard','whiteboards?'],['Shelving','shelves|shelving|racks?'],['Fridge','fridges?|refrigerators?'],['Stool','stools?'],['Partition','partitions?|dividers?|internal wall|interior wall'],['Central island','(?:central )?islands?'],['Workbench','(?:work)?bench(?:es)?|tables?|desks?'],['Chair','chairs?'],['Glass cabinet','(?:glass )?cabinets?'],['Computer','computers?|pcs?'],['Instrument','instruments?']];
  for(let [k,re] of types){
  let m=q.match(new RegExp('\\b(?:(\\d+)\\s+)?(?:'+re+')\\b'));if(!m)continue;
  let count=m[1]?+m[1]:1;
@@ -338,12 +569,13 @@ function interpret(raw){
  return notes.join(' · ')
 }
 function run(input){
- let msg=input.trim();if(!msg)return;say(msg,true);
+ arm('');let msg=input.trim();if(!msg)return;say(msg,true);
+ if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=allKinds.map(k=>[k,s.o.filter(t=>t.k===k).length]).filter(p=>p[1]);return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');$('undo').click();return say('Undone. '+roomInfo())}
  let prior=JSON.stringify(s),index=sel;
  try{
- let result=msg.split(/;|\n|\bthen\b|\band\s+(?=add |put |build |make |remove |place |create |set )/i).filter(t=>t.trim()).map(interpret);
+ let result=msg.split(/;|\n|\bthen\b|\band\s+(?=add |put |build |make |remove |place |create |set )/i).filter(t=>t.trim()).map(advanced);
  if(!result.length)throw Error('Please enter a command.');
  historyList.push(prior);if(historyList.length>50)historyList.shift();show=true;refresh();fit();say(result.join('\n')+'.'+($('hint').hidden?'':' Check the overlap warning.'))
  }catch(err){s=JSON.parse(prior);sel=index;refresh();say('No changes made. '+err.message)}
@@ -353,7 +585,7 @@ $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.pre
 document.querySelectorAll('[data-cmd]').forEach(el=>el.onclick=()=>run(el.dataset.cmd));
 $('reset').onclick=()=>{run('New lab');tab(false)};
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
-say($('data').textContent==='null'?'Start with an empty floor. Tell me the size of your lab and I’ll draw it.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
+say($('data').textContent==='null'?'Tell me the room size or try “Build a computer lab for 8 students”. Use Manual edit to place objects or Photo → 3D to scan a room.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
 tab(false);
 
 $('add').onclick=()=>{let k=$('type').value,old=JSON.stringify(s);try{place(k);historyList.push(old);if(historyList.length>50)historyList.shift();refresh()}catch(e){$('note').textContent=e.message}};
