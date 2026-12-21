@@ -194,7 +194,10 @@ body.focus #drawer{color:var(--accent)}
 <button data-cmd="Inventory">Inventory</button><button data-cmd="Help">Commands</button></div>
 <form id="compose"><textarea id="prompt" rows="3" maxlength="500" aria-label="Design command" placeholder="Add a door, then add 5 chairs"></textarea><div class="row"><small>Enter to build · Shift + Enter for a line</small><i></i><button class="on">Build ↑</button></div></form>
 <small>Commands work offline. Enable AI downloads MiniLM and its runtime (~34 MB). Messages stay on this device.</small></div>
-<div id="edit" hidden><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div id="palette"></div></details><hr>
+<dialog id="tour" style="width:min(94vw,1250px);background:#151515;color:#eee;border:1px solid #555;border-radius:14px;padding:12px">
+<canvas id="interior" style="display:block;width:100%;max-height:76vh;object-fit:contain"></canvas>
+<div class="row" style="margin-top:10px"><button id="prevAngle" aria-label="Previous view">←</button><strong id="angleName"></strong><button id="nextAngle" aria-label="Next view">→</button><i></i><button id="closeTour">Close</button></div></dialog>
+<div id="edit" hidden><div class="row"><button id="loadPhotoLab">Reload photo lab</button><button style="color:var(--accent)" id="tourButton">Inside views ↗</button></div><p>Room size and placement estimated from five photos.</p><hr><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div id="palette"></div></details><hr>
 <div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
 <script>/*The MIT License
 
@@ -249,17 +252,150 @@ const veneer=new T.CanvasTexture(grain);
 function box(g,x,y,z,w,h,d,col,round=false){let m=mats[col]??=new T.MeshStandardMaterial({color:col,roughness:col===stone?.29:.72,map:col===oak?veneer:null,metalness:col===metal?.35:0});let b=new T.Mesh(round?cyl:cube,m);b.position.set(x,y,z);b.scale.set(w,h,d);b.receiveShadow=true;b.castShadow=h>.025;g.add(b);return b}
 const sizes={Chair:[.52,.53,.96],Workbench:[1.4,.68,.9],Computer:[.57,.42,.48],Stool:[.4,.605,.4],Sink:[1.2,.72,1.22],Fridge:[.79,.74,1.84],Microscope:[.25,.34,.47],Shelving:[1.2,.45,1.88],Cart:[.88,.53,.95],Whiteboard:[1.65,.45,1.695],Partition:[2,.11,2.6],'Central island':[1.7,3.25,1.98],'Glass cabinet':[.55,1.85,2.24],'Instrument':[.42,.42,.35],'Upper cabinets':[.36,4.7,.78]};
 function item(k,x,z,a=0,y=0){let [w,d,h]=sizes[k];return {k,x,z,a,y,w,d,h}}
+Object.assign(sizes,{
+ 'Round station':[1.38,1.38,.76],'Power hub':[.34,.34,.16],
+ 'Instructor desk':[1.35,.63,.76],'Yellow station':[.29,.19,.11],
+ 'Test kit':[.35,.26,.25],'Tool case':[.39,.22,.17],
+ 'Parts tray':[.32,.23,.05],'Bench display':[.22,.16,.31],
+ 'Oak column':[.52,.48,2.9]
+});
+// Looking at the teaching wall, the blinds are on the left.
+function photoLab(){
+ const o=[];
+ function put(k,x,z,a=0,y=0,w,d,h){
+  const t=item(k,x,z,a,y);
+  if(w)Object.assign(t,{w,d,h});
+  o.push(t);
+ }
+ put('Whiteboard',1.68,.43);
+ put('Instructor desk',3.86,1.12);
+ put('Chair',3.86,.41,180);
+ put('Workbench',.33,3.57,270,0,7.14,.66,.9);
+ put('Workbench',3.9,7.47,180,0,7.8,.66,.9);
+ put('Workbench',7.47,4.65,90,0,4.98,.66,.9);
+ for(const x of [.27,7.53])put('Oak column',x,6.14,0,.9,.54,.56,2);
+ for(const [x,z,kit] of [[3.86,2.97,false],[2.34,5.57,false],[5.38,5.57,true]]){
+  put('Round station',x,z);
+  put('Power hub',x,z,0,.76);
+  if(kit)put('Test kit',x+.42,z,0,.76);
+  else put('Yellow station',x,z,0,.92);
+  for(const [dx,dz,a] of [[-.96,0,90],[.96,0,270],[0,.96,0],[-.61,-.96,180],[.61,-.96,180]])
+   put('Chair',x+dx,z+dz,a);
+ }
+ for(const [z,k] of [[1.3,'Yellow station'],[1.82,'Bench display'],[2.41,'Yellow station'],[3.42,'Instrument'],[4.04,'Instrument'],[5.43,'Bench display']])
+  put(k,.35,z,270,.9);
+ for(const [z,k] of [[2.95,'Tool case'],[3.56,'Parts tray'],[3.98,'Parts tray'],[4.6,'Test kit'],[5.2,'Tool case']])
+  put(k,7.43,z,90,.9);
+ for(const [x,k] of [[1.55,'Test kit'],[2.16,'Test kit'],[3.37,'Instrument'],[4.63,'Parts tray'],[5.64,'Tool case']])
+  put(k,x,7.45,180,.9);
+ return {photoRoom:true,W:7.8,D:7.8,H:2.9,sides:['left','right','front','back'],doors:['right'],o};
+}
+function photoFurniture(k,b){
+ const yellow=0xffbf11;
+ if(k==='Oak column')b(0,1.45,0,.52,2.9,.48,oak);
+ if(k==='Round station'){
+  b(0,.36,0,.59,.72,.59,oak,true);
+  b(0,.74,0,1.38,.04,1.38,white,true);
+ }
+ if(k==='Instructor desk'){
+  b(0,.74,0,1.35,.04,.63,white);
+  b(0,.38,.19,1.16,.64,.05,oak);
+  for(const x of [-.56,.56])b(x,.36,0,.06,.72,.56,oak);
+ }
+ if(k==='Power hub'){
+  b(0,.08,0,.334,.16,.334,oak);
+  for(const sign of [-1,1]){
+   b(0,.08,.168*sign,.26,.09,.005,white);
+   b(.168*sign,.08,0,.005,.09,.26,white);
+   for(const x of [-.09,-.056,.056,.09]){
+    b(x,.075,.171*sign,.011,.011,.004,stone);
+    b(.171*sign,.075,x,.004,.011,.011,stone);
+   }
+  }
+ }
+ if(k==='Yellow station'){
+  b(-.05,.055,0,.19,.11,.19,yellow);
+  b(-.05,.055,.096,.11,.05,.005,black);
+  b(.1,.014,0,.09,.028,.18,yellow);
+  b(.1,.06,0,.029,.022,.17,yellow).rotation.x=.52;
+ }
+ if(k==='Test kit'){
+  b(0,.03,0,.35,.06,.25,black);
+  b(0,.06,0,.35,.009,.25,metal);
+  b(0,.066,0,.31,.01,.21,0x087d73);
+  b(0,.155,-.105,.35,.19,.022,black).rotation.x=-.15;
+  b(0,.155,-.09,.31,.16,.008,stone).rotation.x=-.15;
+ }
+ if(k==='Bench display'){
+  b(0,.01,0,.16,.02,.16,metal);
+  b(0,.09,0,.025,.16,.025,metal);
+  b(0,.23,0,.22,.16,.018,black);
+  b(0,.23,.01,.19,.13,.004,0x223546);
+ }
+ if(k==='Tool case'){
+  b(0,.06,0,.39,.12,.22,black);
+  b(0,.145,0,.39,.05,.22,0xff8916);
+  b(0,.105,.11,.065,.05,.01,metal);
+ }
+ if(k==='Parts tray'){
+  b(0,.02,0,.32,.04,.23,0x088ce3);
+  for(let x=-.12;x<.15;x+=.06)b(x,.045,0,.036,.01,.15,metal);
+ }
+}
+function photoWall(g,side,len,h){
+ const L=len/2,face=side==='right'||side==='front'?-1:1;
+ const b=(x,y,z,w,t,d,col)=>box(g,x,y,z*face,w,t,d,col);
+ const panel=(a,e)=>{if(e>a)b((a+e)/2,h/2,0,e-a,h,.11,oak)};
+ let start=-L;
+ if(side==='right'&&s.doors.includes(side)){
+  const leaf=Math.min(.83,len*.21),dh=Math.min(2.45,h-.1);
+  start+=.12+leaf*2;
+  panel(-L,-L+.12);
+  b(-L+.12+leaf,(dh+h)/2,0,leaf*2,h-dh,.11,oak);
+  for(const sign of [-1,1]){
+   const mid=-L+.12+leaf+sign*leaf/2;
+   b(mid,dh/2,0,leaf-.012,dh,.1,oak);
+   b(mid,dh/2,.052,leaf*.31,dh-.44,.008,0x95acb9);
+   b(mid-sign*leaf*.34,1.1,.094,.027,.38,.035,metal);
+  }
+ }
+ const width=L-start,mid=(L+start)/2;
+ b(mid,.51,0,width,1.02,.11,oak);
+ b(mid,.033,0,width,.066,.12,metal);
+ b(mid,1.02,0,width,.019,.13,0x684d39);
+ if(side==='right'){
+  b(mid,h-.12,0,width,.24,.11,oak);
+  for(let i=0;i<3;i++){
+   let x=start+width*(i+.5)/3;
+   b(x,(h+.78)/2,0,width/3-.01,h-1.26,.035,0xacc7d1);
+   b(x-width/6,(h+.78)/2,0,.023,h-1.26,.055,metal);
+  }
+ }else{
+  b(0,(h+1.02)/2,0,len,h-1.02,.11,0xf5f4ed);
+  if(side==='left')for(const x of [-len*.31,len*.032]){
+   b(x,h/2+.41,.066,len*.293,h-1.22,.025,stone);
+   b(x,h/2+.41,.083,len*.293-.065,h-1.25,.014,0xeee3e7);
+   b(x,h/2+.41,.092,len*.293-.06,.023,.01,0xd6cdd3);
+  }
+ }
+ if(side!=='back')for(let x=start+.58;x<L-.25;x+=1.15){
+  b(x,.96,.066,.22,.078,.015,white);
+  for(let dx of [-.06,-.03,.03,.06])b(x+dx,.953,.077,.01,.013,.008,stone);
+ }
+}
+
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
 for(let [x,z,a] of [[2,.34,0],[4.7,.34,0],[5.7,.34,0],[.34,1.55,270],[.34,2.56,270],[.34,4.24,270],[7.04,2.5,90],[7.04,3.35,90],[3.24,4.6,90]])o.push(item('Instrument',x,z,a,.9));
 return {demo:true,sides:["left","right","back"],doors:[],W:7.4,D:7.2,H:2.85,o}}
-let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||initial(),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
+let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||photoLab(),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
 function cabinet(g,w,d,h,upper=false){let n=Math.max(1,Math.round(w/.52));box(g,0,h/2,0,w,h,d-.03,upper?trim:oak);for(let i=0;i<n;i++){let x=(i+.5)*w/n-w/2;box(g,x,h/2,d/2,w/n-.009,h-.025,.028,upper?white:oak);if(upper)box(g,x,h/2,d/2+.016,w/n-.065,h-.095,.01,0x67828a);else{box(g,x,h*.81,d/2+.022,.116,.022,.025,metal);if(i%3===1)for(let y of [.35,.68]){box(g,x,h*y,d/2+.016,w/n-.015,.008,.003,trim);box(g,x,h*(y-.12),d/2+.022,.116,.022,.025,metal)}}}}
 function bench(g,w,d,h){cabinet(g,w-.02,d-.04,h-.05);box(g,0,h-.025,0,w,.05,d,stone)}
 function group(x,y,z,a=0){let g=new T.Group();root.add(g);g.position.set(x,y,z);g.rotation.y=-a*Math.PI/180;return g}
 function model(o,i){let {k,x,y,z,a,w,d,h}=o,g=group(x-s.W/2,y,z-s.D/2,a);groups.push(g);g.userData.index=i;
 let b=(...args)=>box(g,...args);
+photoFurniture(k,b);
 if(k==='Central island'){bench(g,1.7,3.25,.9);for(let j of [-1,0,1])b(0,1.44,j*1.585,.55,1.08,.05,oak);for(let t of [1.43,1.96])b(0,t,0,.55,.04,3.23,oak)}
 if(k==='Partition'){b(0,1.3,0,2,2.6,.11,0xd7e4ea);b(0,2.58,0,2,.04,.115,metal)}if(k==='Workbench'){if(w>.18&&d>.12&&h>.12){bench(g,w,d,h);return g}bench(g,1.4,.68,.9)}
 if(k==='Glass cabinet'||k==='Upper cabinets'){let f=new T.Group();g.add(f);f.rotation.y=k==='Glass cabinet'?Math.PI/2:-Math.PI/2;let [u,v,t]=sizes[k];cabinet(f,v,u,t,true)}
@@ -293,7 +429,7 @@ if(k==='Whiteboard'){
 }
 let n=sizes[k];g.scale.set(w/n[0],h/n[2],d/n[1]);return g}
 function rebuild(){root.traverse(q=>{if(q.isLine){q.geometry.dispose();q.material.dispose()}});root.clear();groups=[];wall=[];let {W:w,D:d,H:h}=s,X=w/2,Z=d/2;
-box(root,0,-.09,0,w,.18,d,0xd7dadd);
+box(root,0,-.09,0,w,.18,d,s.photoRoom?0xb0ada8:0xd7dadd);
 for(let x=-X+.6;x<X;x+=.6)box(root,x,.001,0,.007,.002,d,0xb8c2c9);
 for(let z=-Z+.6;z<Z;z+=.6)box(root,0,.001,z,w,.002,.007,0xb8c2c9);
 for(let side of ['left','right','back','front']){
@@ -301,6 +437,7 @@ for(let side of ['left','right','back','front']){
  let g=group(lateral?(side==='left'?-X-.055:X+.055):0,0,lateral?0:(side==='front'?Z+.055:-Z-.055),lateral?90:0);
  wall.push(g);g.userData.side=side;
  if(!s.sides.includes(side))continue;
+ if(s.photoRoom&&(!s.doors.includes(side)||side==="right")){photoWall(g,side,len,h);continue}
  let color=(s.demo||s.reference)&&side==='back'?glass:0xf3f4ef;
  function segment(start,end){
  let mid=(start+end)/2,L=end-start;
@@ -355,9 +492,9 @@ function detach(i){
  s.o.splice(i,1)
 }
 function linked(o){
-if(!o||!['Central island','Workbench'].includes(o.k))return ()=>{};
-let [w,d]=span(o),old={...o},items=s.o.filter(t=>['Computer','Microscope','Instrument'].includes(t.k)&&Math.abs(t.y-o.y-o.h*(o.k==='Workbench'?1:.9/1.98))<.02&&Math.abs(t.x-o.x)<w/2&&Math.abs(t.z-o.z)<d/2).map(t=>[t,{...t}]);
-return ()=>{let [u,v]=span(o);for(let [t,q] of items){let x=(q.x-old.x)/w,z=(q.z-old.z)/d;let delta=(o.a-old.a+360)%360;for(let j=0;j<delta;j+=90)[x,z]=[-z,x];t.a=(q.a+delta)%360;t.x=o.x+x*u;t.z=o.z+z*v;t.y=o.y+o.h*(o.k==='Workbench'?1:.9/1.98);limit(t);let g=groups[s.o.indexOf(t)];if(g)g.position.set(t.x-s.W/2,t.y,t.z-s.D/2)}}
+if(!o||!['Central island','Workbench','Round station','Power hub'].includes(o.k))return ()=>{};
+let [w,d]=span(o),old={...o},items=s.o.filter(t=>devices.includes(t.k)&&Math.abs(t.y-o.y-o.h*(o.k==='Central island'?.9/1.98:1))<.02&&Math.abs(t.x-o.x)<w/2&&Math.abs(t.z-o.z)<d/2).map(t=>[t,{...t}]);
+const follow=items.map(([t])=>t.k==='Power hub'?linked(t):()=>{});return ()=>{let [u,v]=span(o);for(let [t,q] of items){let x=(q.x-old.x)/w,z=(q.z-old.z)/d;let delta=(o.a-old.a+360)%360;for(let j=0;j<delta;j+=90)[x,z]=[-z,x];t.a=(q.a+delta)%360;t.x=o.x+x*u;t.z=o.z+z*v;t.y=o.y+o.h*(o.k==='Central island'?.9/1.98:1);limit(t);let g=groups[s.o.indexOf(t)];if(g)g.position.set(t.x-s.W/2,t.y,t.z-s.D/2)}follow.forEach(fn=>fn())}
 }
 function resize(k,v){let links=s.o.map(linked);let old=s[k];s[k]=v;if(k==='H')for(let o of s.o)if(o.k==='Partition'&&o.h===old)o.h=v;if(k!=='H'){let x=k==='W',key=x?'x':'z';for(let o of s.o){let t=o[key];if(!s.demo){let half=span(o)[x?0:1]/2;o[key]=t-half<.3?t:old-t-half<.3?v-old+t:t*v/old;limit(o);continue}if(!x&&o.k==='Glass cabinet'&&Math.abs(old-t-1.5)<.01){o.z=v-1.5;limit(o);continue}o[key]=x&&t<.72||!x&&t<.7?t:old-t<(x?.72:2.1)?v-old+t:t*v/old;limit(o)}}else s.o.forEach(limit);links.forEach(f=>f());zoom=1;pan.set(0,0,0)}
 function fields(el,obj,arr){el.innerHTML='';let row;arr.forEach(([k,title,min,max],j)=>{if(j% (obj===s?3:2)===0){row=document.createElement('div');row.className='row';el.append(row)}let lab=document.createElement('label');lab.textContent=title;let f=document.createElement('input');Object.assign(f,{type:'number',value:round(obj[k]),step:.01,min,max,id:'f'+k});lab.append(f);row.append(lab);f.onkeydown=e=>{if(e.key==='Enter')f.blur()};f.onchange=()=>{if(f.value!==''){keep();let v=round(clamp(+f.value,min,max));if(obj===s)resize(k,v);else{let follow=linked(obj);obj[k]=v;limit(obj);follow()}}refresh()}})}
@@ -460,7 +597,7 @@ $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s);let do
  doc.querySelector('#placeBar').hidden=true;
  doc.querySelector('#showGrid').classList.add('on');doc.querySelector('#measure').classList.add('on');doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 let pending='',paletteReady=false,markers=[],serial=0,detector;
-const allKinds=Object.keys(sizes),devices=['Computer','Microscope','Instrument'];
+const allKinds=Object.keys(sizes),devices=['Computer','Microscope','Instrument','Power hub','Yellow station','Test kit','Tool case','Parts tray','Bench display'];
 function options(el,choice){el.replaceChildren(...allKinds.map(k=>new Option(k,k)));el.value=choice}
 function arm(k){if(k)endBuild();
  pending=k;if(k){drawer(false);setMode('select')}stopSpin();$('placeBar').hidden=!k;$('placeBar').textContent='Place '+k+' on map  ·  × Cancel';
@@ -842,7 +979,8 @@ function tab(edit){endBuild();arm('');$('photoTab').classList.remove('on');$('ph
 $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
 function roomInfo(){return [s.W,s.D,s.H].join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
- $('summary').replaceChildren();let b=document.createElement('b');b.textContent=s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
+ $('summary').replaceChildren();let b=document.createElement('b');$('tourButton').hidden=!s.photoRoom;
+ b.textContent=s.photoRoom?'Electronics lab · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
 }
 function wallAction(side,remove,door){
@@ -1411,6 +1549,67 @@ $('compose').onsubmit=e=>{e.preventDefault();let msg=$('prompt').value;$('prompt
 $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('compose').requestSubmit()}};
 document.querySelectorAll('[data-cmd]').forEach(el=>el.onclick=()=>run(el.dataset.cmd));
 $('reset').onclick=()=>{keep();s=blank();sel=-1;lastTarget=null;show=true;refresh();fit();tab(false);say('Started a blank floor. Undo restores your previous design.')};
+function ceiling(){
+ const g=group(0,s.H,0),w=s.W,d=s.D;
+ const b=(...args)=>box(g,...args);
+ b(0,.04,0,w,.08,d,0xededeb);
+ for(let i=-6;i<=6;i++){
+  b(w*i/13,0,0,.008,.006,d,metal);
+  b(0,0,d*i/13,w,.006,.008,metal);
+ }
+ for(let i of [-5,-1,3,5])for(let j of [-5,-1,3]){
+  const panel=b(w*(i+.5)/13,-.01,d*(j+.5)/13,w/13,.02,d/13,0xf9feff);
+  panel.material.emissive.setHex(0xcceaff);
+ }
+ for(let x of [-w*.24,w*.24]){
+  b(x,-.03,0,.86,.06,.86,white);
+  b(x,-.066,0,.64,.02,.64,metal);
+  for(let z of [-d*.28,d*.28]){
+   b(x,-.17,z,.035,.34,.035,white,true);
+   b(x,-.34,z,.21,.12,.21,white,true);
+   for(let i=0;i<3;i++){
+    const a=i*Math.PI*2/3;
+    b(x+.32*Math.sin(a),-.35,z+.32*Math.cos(a),.11,.02,.54,white).rotation.y=a;
+   }
+  }
+ }
+ return g;
+}
+function tour(){
+ endBuild();stopSpin();
+ const dialog=$('tour'),screen=$('interior'),camera=new T.PerspectiveCamera(65,1,.035,100);
+ const {W:w,D:d}=s,roof=ceiling();
+ const views=[
+  ['Teaching wall',.51,.84,.5,0],['Window bench',.75,.28,0,.4],
+  ['Glass partition',.31,.61,1,.53],['Double doors',.4,.16,1,.29],
+  ['Rear bench',.55,.11,.5,1]
+ ];
+ let i=0;
+ function renderView(){
+  let [name,x,z,u,v]=views[i];
+  $('angleName').textContent=(i+1)+' / 5   ·   '+name;
+  camera.aspect=c.width/c.height;
+  camera.position.set((x-.5)*w,1.56,(z-.5)*d);
+  camera.lookAt((u-.5)*w,1.17,(v-.5)*d);
+  camera.updateProjectionMatrix();
+  wall.forEach(q=>{q.visible=true;q.scale.y=1});
+  outline.visible=false;
+  marks.forEach(v=>v.ruler.visible=false);
+  roof.visible=true;
+  r.render(scene,camera);
+  screen.width=c.width;screen.height=c.height;
+  screen.getContext('2d').drawImage(c,0,0);
+  roof.visible=false;draw();
+ }
+ $('prevAngle').onclick=()=>{i=(i+4)%5;renderView()};
+ $('nextAngle').onclick=()=>{i=(i+1)%5;renderView()};
+ $('closeTour').onclick=()=>dialog.close();
+ dialog.onclose=()=>{root.remove(roof);draw()};
+ dialog.showModal();renderView();
+}
+$('tourButton').onclick=tour;
+$('loadPhotoLab').onclick=()=>{keep();s=photoLab();sel=-1;show=true;refresh();$('orbit').click()};
+
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
 say($('data').textContent==='null'?'Try “Plan stations”, “Review layout” or “Add 5 chairs”. Follow up with “make it 7” or “move it left 20 cm”.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
 focusMode(false);setMode('select');$('showGrid').classList.add('on');$('measure').classList.add('on');tab(false);
