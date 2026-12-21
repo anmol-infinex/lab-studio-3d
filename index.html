@@ -343,7 +343,7 @@ function photoFurniture(k,b){
  }
 }
 function photoWall(g,side,len,h){
- const L=len/2,face=side==='right'||side==='front'?-1:1;
+ const L=len/2,face=side==='left'||side==='front'?-1:1;
  const b=(x,y,z,w,t,d,col)=>box(g,x,y,z*face,w,t,d,col);
  const panel=(a,e)=>{if(e>a)b((a+e)/2,h/2,0,e-a,h,.11,oak)};
  let start=-L;
