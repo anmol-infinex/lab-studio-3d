@@ -61,6 +61,38 @@ def test_studio():
         assert preview.locator("title").text_content() == "Viewer"
         page.click("#closeViewer")
         assert page.evaluate("s") == saved
+        # Layer filters are reversible and the original room survives a save.
+        def choose_layer(number):
+            page.click("#layoutToggle")
+            page.click(f'[data-layer="{number}"]')
+            assert page.evaluate("activeLayer") == str(number)
+
+        page.click("#reset")
+        page.click("#plan")
+        choose_layer(0)
+        page.click("#editSize")
+        page.fill("#fW", "9")
+        page.press("#fW", "Enter")
+        assert page.inner_text("#addedArea") == "+6 m²"
+        for layer, kind in [(2, "Low voltage"), (2, "High voltage"), (3, "Sink")]:
+            choose_layer(layer)
+            page.click(f'[data-place="{kind}"]')
+            page.locator("#view canvas").click()
+            assert page.evaluate("s.o.at(-1).k") == kind
+        choose_layer(4)
+        assert page.evaluate("groups.every(g => !g.visible)")
+        choose_layer(1)
+        choose_layer(5)
+        assert page.evaluate("visibleRoom().W === 8 && groups.length === 0")
+        with page.expect_download() as download:
+            page.click("#save")
+        page.click("#demo")
+        page.set_input_files("#htmlFile", {**file, "buffer": download.value.path().read_bytes()})
+        page.wait_for_function("s.W === 9 && s.original.W === 8 && groups.length === 3")
+        choose_layer(2)
+        assert page.evaluate("groups.filter(g => g.visible).length === 2")
+        choose_layer("all")
+        assert page.evaluate("groups.every(g => g.visible)")
         # Exercise the real parser and placement engine without rendering
         # hundreds of intermediate frames. Include bounds checks on every step.
         report = page.evaluate(CASES)
