@@ -27,6 +27,40 @@ def test_studio():
         assert page.evaluate("s.o.length === 0")
         page.click("#redo")
         assert page.evaluate("s.o.length === 5")
+        # Round-trip an actual standalone export through the local picker.
+        saved = page.evaluate("s")
+        with page.expect_download() as download:
+            page.click("#save")
+        file = {"name": "Room.HTML", "mimeType": "text/html",
+                "buffer": download.value.path().read_bytes()}
+        page.click("#reset")
+        with page.expect_file_chooser() as picker:
+            page.click("#openHtml")
+        picker.value.set_files(file)
+        page.wait_for_function("groups.length === 5")
+        assert page.evaluate("s") == saved
+        page.click("#undo")
+        assert page.evaluate("s.o.length === 0")
+        page.click("#redo")
+        assert page.evaluate("s") == saved
+
+        # Invalid data must neither run file scripts nor replace the room.
+        page.set_input_files("#htmlFile", {**file, "buffer": (
+            b'<script>window.didRun=true</script>'
+            b'<script id="data" type="application/json">{"o":[]}</script>'
+        )})
+        page.wait_for_function("document.querySelector('#htmlNotice')?.textContent.includes('Invalid')")
+        assert not page.evaluate("window.didRun")
+        assert page.evaluate("s") == saved
+        page.set_input_files("#htmlFile", {**file, "buffer": (
+            b'<canvas></canvas><script>document.title="Viewer"</script>'
+        )})
+        page.click("#previewHtml")
+        preview = page.frame_locator("#htmlViewer iframe")
+        preview.locator("canvas").wait_for()
+        assert preview.locator("title").text_content() == "Viewer"
+        page.click("#closeViewer")
+        assert page.evaluate("s") == saved
         # Exercise the real parser and placement engine without rendering
         # hundreds of intermediate frames. Include bounds checks on every step.
         report = page.evaluate(CASES)

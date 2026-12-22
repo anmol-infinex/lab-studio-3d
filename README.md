@@ -24,6 +24,10 @@ Dimensions use width × length × height. Use metres, centimetres, millimetres o
 
 ## Saving and offline use
 
+Choose **Open HTML** next to **Save HTML** or in fullscreen Tools. Select a local `.html` or `.htm` file up to 24 MB. Lab Studio exports reopen as editable rooms. Undo restores your previous room. The browser reads the file locally.
+
+Standalone viewers with a canvas or SVG can open in an isolated preview. Choose **Preview layout** only for files you trust, as their scripts run inside the preview. Close it to return to your room. Viewers that depend on external assets may display incompletely.
+
 Save HTML downloads an editable standalone file containing the design, excluding chat history. Use PNG for a snapshot. The editor starts fresh on reload, so save a copy before closing. On supported browsers install the web app from the address bar or Install button. The service worker caches the editor after the first online visit.
 
 To run locally open index.html. To test the service worker serve the folder on localhost with a static HTTP server.
