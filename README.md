@@ -22,18 +22,25 @@ Enter one request at a time, or separate steps with a semicolon.
 
 Dimensions use width × length × height. Use metres, centimetres, millimetres or feet. Custom floor dimensions range from 2 to 30 m and height from 2.3 to 8 m. Doorways are centred on a wall. The nearest walls cut away automatically in 3D. Use the plan view to inspect all sides.
 
+## Research lab drawings
+
+Open [the research plan](https://lab-studio-3d.vercel.app/?plan=35) or choose **Layout → Open 35-item lab plan**. The plan is bundled for offline use. Select a drawing, search the schedule and click a row to highlight the corresponding objects. Edit opens the selected object's properties, including its label and installation status. PNG exports include visible callouts.
+
+The proposal uses the 7.5 × 8 × 2.667 m model and furniture dimensions in the repository. It combines 32 schedule groups from the combined lab with three proposed cold-storage units. Repeated units and packs share IDs. The separate comparison lists the 28 A-series groups on their modeled supports. Door geometry, glazing, utility symbols and dashed plumbing routes are indicative. Confirm measurements and connections on site.
+
 ## Layout layers
 
 Select the stacked **Layout** icon beside the wall control in either 3D or plan view. Choose **All layers** to see the complete current design.
 
 | Layer | View |
 | --- | --- |
-| 0 · Layout extension | Change the room size to highlight added floor area in green, measured from the original back-left corner. |
+| 0 · Floor plan | Change the room size to highlight added floor area in green, measured from the original back-left corner. |
 | 1 · Equipment placement | Position equipment with seating and utility markers hidden. |
-| 2 · Electrical connections | Choose Low voltage or High voltage, then click to place a blue or orange marker. |
-| 3 · Plumbing placement | Choose Add washing station, then click to place a sink. |
-| 4 · Clear bench | Inspect benches, cabinets and partitions with loose equipment hidden. |
-| 5 · Original lab setup | Compare with the read-only starting layout. |
+| 2 · Electrical connections | Place sockets, dedicated connections, UPS and high-load points, or low- and high-voltage markers. |
+| 3 · Plumbing placement | Place washing stations, water inlets and drains. |
+| 4 · Furniture | Inspect benches, seating, cabinets, storage and partitions. |
+| 5 · Existing laboratory | Compare with the read-only starting layout. |
+| 6 · Functional areas | Locate work areas and their associated equipment. |
 
 Save HTML includes the edited room and its original setup. An older file uses its saved room as the starting layout when first opened.
 
