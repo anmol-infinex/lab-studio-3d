@@ -162,10 +162,26 @@ body.focus #drawer{color:var(--accent)}
 #log button:disabled{display:none}
 #assistant{gap:10px}
 @media(max-height:680px){#examples{flex-wrap:nowrap;overflow:auto;flex:none}#examples button{flex:none}#prompt{height:42px}}
+#htmlNotice{position:fixed;top:calc(var(--head) + 12px);left:50%;transform:translateX(-50%);z-index:12;
+ max-width:92vw;width:max-content;padding:10px 16px;border:1px solid var(--edge);border-radius:var(--radius);
+ background:var(--panel);box-shadow:0 4px 20px #0004;overflow-wrap:anywhere;pointer-events:none}
+#htmlViewer{width:min(450px,94vw);padding:18px;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:10px}
+#htmlViewer::backdrop{background:#0009}
+#htmlViewer strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#htmlViewer p{line-height:1.6;margin:14px 0}
+#htmlViewer.preview{width:96vw;height:94dvh;padding:10px;display:flex;flex-direction:column;gap:10px}
+#htmlViewer iframe{width:100%;flex:1;min-height:0;background:white;border:0}
+#fsActions{flex-wrap:wrap}
+@media(max-width:1050px){header small{display:none}}
+@media(max-width:870px){header button span{display:none}}
+@media(max-width:480px){header strong{display:none}}
+@media(max-width:380px){header:has(#install:not([hidden]))>svg{display:none}header button,#save,#theme,#redo,#undo{padding:0 5px}}
 </style>
-<header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><button id="save" title="Save editable HTML" aria-label="Save editable HTML" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save HTML</span></button></header>
+<header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><input hidden id="htmlFile" type="file" accept=".html,.htm,text/html">
+<button id="openHtml" title="Open HTML from this device" aria-label="Open HTML"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Open HTML</span></button>
+<button id="save" title="Save editable HTML" aria-label="Save editable HTML" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save HTML</span></button></header>
 <main><article id="view"><button hidden id="botNote" title="Finish animation"></button><button id="placeBar" hidden></button><div id="summary"></div><nav><button id="orbit" title="3D view" aria-label="3D view" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>3D view</span></button><button id="plan" title="2D plan" aria-label="2D plan" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h7V3M10 10h4m4 0h3"/></svg><span>2D plan</span></button></nav><section><button id="minus" title="Zoom out" aria-label="Zoom out" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button id="fit" title="Fit to view" aria-label="Fit to view" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8z"/></svg></button><button id="plus" title="Zoom in" aria-label="Zoom in" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><em></em><button id="walls" title="Show or hide walls" aria-label="Show or hide walls" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5l9 4 9-4v15l-9-4zM12 9v7"/></svg></button><button id="full" title="Fullscreen" aria-label="Fullscreen" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></section><div id="rail"><button id="fsTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><button id="select" title="Select and move objects" aria-label="Select and move objects" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 8z"/></svg></button><button id="rotateView" title="Orbit camera" aria-label="Orbit camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16c-6-5 2-11 11-9l3 1M16 4l3 4-4 2M19 11c6 5-3 10-12 7M12 11a2 2 0 1 0 .01 4A2 2 0 0 0 12 11"/></svg></button><button id="panView" title="Pan camera" aria-label="Pan camera" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button><hr><button id="measure" title="Toggle dimensions" aria-label="Toggle dimensions" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16 16 3l5 5L8 21zM7 12l3 3M10 9l2 2M13 6l3 3"/></svg></button><button id="showGrid" title="Toggle grid" aria-label="Toggle grid" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button></div><button id="drawer" title="Open editing tools" aria-label="Open editing tools" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM14 3v18M17 8h1m-1 4h1"/></svg><span>Tools</span></button><span class="dim" id="dw"></span><span class="dim" id="dl"></span><div id="hint" hidden></div><div id="tools"><button id="spin">▷ Turntable</button><button id="light">☀ Daylight</button><button id="snap" title="Snap to 5 cm" aria-label="Snap to 5 cm" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0zM4 9h5M15 9h5"/></svg><span>Snap 5 cm</span></button><em></em><button id="shot" title="Export PNG" aria-label="Export PNG" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3zM12 10a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 12 10"/></svg><span>PNG</span></button></div><footer><span>Grid &nbsp; <b>1 m</b></span><span>Drag to orbit &nbsp; / &nbsp; Right-drag to pan &nbsp; / &nbsp; Scroll to zoom</span><span id="zoom"></span></footer></article>
-<aside><div id="tabs"><button id="editTab" title="Manual edit" aria-label="Manual edit" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M8 17v4"/></svg><span>Manual edit</span></button><button id="chatTab" title="Chat" aria-label="Chat" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>Chat</span></button><button id="photoTab" title="Photo to 3D" aria-label="Photo to 3D" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 16 7"/></svg><span>Photo to 3D</span></button><button id="closePanel" title="Close panel" aria-label="Close panel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="fsActions" class="row"><button id="fsUndo">Undo</button><button id="fsRedo">Redo</button><button id="fsNew">New lab</button><button id="fsSave">Save HTML</button></div><div id="photos" hidden>
+<aside><div id="tabs"><button id="editTab" title="Manual edit" aria-label="Manual edit" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v4M15 10v4M8 17v4"/></svg><span>Manual edit</span></button><button id="chatTab" title="Chat" aria-label="Chat" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span>Chat</span></button><button id="photoTab" title="Photo to 3D" aria-label="Photo to 3D" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 7a1.5 1.5 0 1 0 .01 3A1.5 1.5 0 0 0 16 7"/></svg><span>Photo to 3D</span></button><button id="closePanel" title="Close panel" aria-label="Close panel" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><div id="fsActions" class="row"><button id="fsUndo">Undo</button><button id="fsRedo">Redo</button><button id="fsNew">New lab</button><button id="fsOpen">Open HTML</button><button id="fsSave">Save HTML</button></div><div id="photos" hidden>
 <div class="row"><h2 style="margin:0">Photo to 3D</h2><i></i><span class="tag">On device</span></div>
 <p>Choose one room photo for automatic 3D. You can also combine up to four matching views of the reference lab. The first scan downloads about 20 MB of open-source files. Your photo stays here.</p>
 <label id="drop">＋ Choose lab photos<input id="uploadPhoto" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
@@ -196,7 +212,7 @@ body.focus #drawer{color:var(--accent)}
 <small>Commands work offline. Enable AI downloads MiniLM and its runtime (~34 MB). Messages stay on this device.</small></div>
 <div id="edit" hidden><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div id="palette"></div></details><hr>
 <div class="row"><h2 style="margin:0">Room dimensions</h2><i></i><span class="tag" id="area"></span></div><p>All measurements in metres</p><div class="row" id="room"></div><p>Room walls · toggle each side</p><div id="sides"></div><small>Near walls hide as you orbit. Switch to 2D to see every side.</small><hr><h2>Object properties</h2><select id="pick" aria-label="Selected item"></select><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
-<script>/*The MIT License
+<script id="threeLibrary">/*The MIT License
 
 Copyright © 2010-2021 three.js authors
 
@@ -398,7 +414,7 @@ function pointer(e){let b=c.getBoundingClientRect();ray.setFromCamera({x:2*(e.cl
 function ground(y){return ray.ray.intersectPlane(new T.Plane(new V(0,1,0),-y),new V())}
 let motion='select',measure=true;
 const shell=document.body;
-for(let [id,action] of [['fsUndo','undo'],['fsNew','reset'],['fsSave','save']])$(id).onclick=()=>$(action).click();
+for(let [id,action] of [['fsUndo','undo'],['fsNew','reset'],['fsOpen','openHtml'],['fsSave','save']])$(id).onclick=()=>$(action).click();
 function drawer(open){shell.classList.toggle('open',open&&shell.classList.contains('focus'))}
 $('drawer').onclick=()=>drawer(true);$('closePanel').onclick=()=>drawer(false);
 function focusMode(on){
@@ -452,7 +468,130 @@ if(drag.mode==='move'){if(!drag.saved){keep();drag.saved=true}pointer(e);let o=s
 else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
-$('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s);let doc=document.documentElement.cloneNode(true);
+// Parse saved state in an inert template. Never attach imported nodes to the editor.
+function readLayout(text){
+ const template=document.createElement('template');
+ template.innerHTML=text;
+ const data=template.content.querySelector('script#data[type="application/json"]');
+ if(!data){
+  if(template.content.querySelector('canvas,svg,script#embedded-gltf')){
+   // Older viewers load Three.js from a CDN. Supply the editor's local copy offline.
+   const needsThree=template.content.querySelector('script[src$="/three.min.js"],script[src$="/three.js"]');
+   return {preview:needsThree?$('threeLibrary').outerHTML+text:text};
+  }
+  throw Error('Choose a layout created with Save HTML or a standalone lab viewer.');
+ }
+ let room;
+ try{room=JSON.parse(data.textContent)}catch{throw Error('The saved layout data is damaged.')}
+ if(room===null)throw Error('This file contains the editor without a saved layout. Use Save HTML to export a room.');
+ const between=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+ const validSides=list=>Array.isArray(list)&&list.length<=4&&new Set(list).size===list.length&&list.every(side=>directions.includes(side));
+ const {W,D,H,o,sides,doors,demo=false,reference}=room;
+ if(typeof demo!=='boolean'||!between(W,demo?5:2,30)||!between(D,demo?5:2,30)||!between(H,2.3,8)||
+    !validSides(sides)||!validSides(doors)||!doors.every(side=>sides.includes(side))||!Array.isArray(o)||o.length>100){
+  throw Error('Invalid room dimensions, walls, doors or object count.');
+ }
+ const objects=o.map((entry,index)=>{
+  const {k,x,y,z,w,d,h,a}=entry??{};
+  if(!allKinds.includes(k)||!between(x,0,W)||!between(z,0,D)||!between(y,0,H)||
+     !between(w,.001,30)||!between(d,.001,30)||!between(h,.001,H)||!Number.isFinite(a)||a%90!==0){
+   throw Error('Invalid or unsupported object '+(index+1)+'.');
+  }
+  const object={k,x,y,z,w,d,h,a};
+  // Preserve inventory labels from the bundled lab examples.
+  for(const key of ['name','v','ref','form','zone','num','qty','row','loc','legacy']){
+   if(['string','number','boolean'].includes(typeof entry[key]))object[key]=entry[key];
+  }
+  return object;
+ });
+ const layout={W,D,H,o:objects,sides,doors,demo};
+ if(typeof room.replica==='boolean')layout.replica=room.replica;
+ if(typeof reference==='boolean')layout.reference=reference;
+ return {layout};
+}
+
+let noticeTimer;
+function htmlNotice(message){
+ let notice=$('htmlNotice');
+ if(!notice){
+  notice=document.createElement('div');
+  notice.id='htmlNotice';
+  notice.setAttribute('role','status');
+  document.body.append(notice);
+ }
+ notice.textContent=message;
+ clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>notice.remove(),5000);
+}
+
+function offerViewer(fileName,text){
+ const dialog=document.createElement('dialog');
+ dialog.id='htmlViewer';
+ dialog.innerHTML='<div class="row"><strong></strong><button id="closeViewer">Close</button></div>'+
+  '<p>This standalone file has no editable Lab Studio data. Preview runs its scripts in an isolated frame. Only preview files you trust. External resources are blocked.</p>'+
+  '<button id="previewHtml">Preview layout</button>';
+ dialog.querySelector('strong').textContent=fileName;
+ dialog.onclose=()=>dialog.remove();
+ dialog.onkeydown=e=>e.stopPropagation();
+ document.body.append(dialog);
+ $('closeViewer').onclick=()=>dialog.close();
+ $('previewHtml').onclick=()=>{
+  const viewer=document.createElement('iframe');
+  viewer.title='Standalone lab preview';
+  viewer.setAttribute('sandbox','allow-scripts');
+  viewer.referrerPolicy='no-referrer';
+  const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'";
+  viewer.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+policy+'">'+text;
+  dialog.classList.add('preview');
+  dialog.querySelector('p').remove();
+  $('previewHtml').replaceWith(viewer);
+  $('closeViewer').focus();
+ };
+ dialog.showModal();
+}
+
+let openRequest=0;
+$('openHtml').onclick=()=>$('htmlFile').click();
+$('htmlFile').onchange=async event=>{
+ const file=event.target.files[0];
+ event.target.value='';
+ if(!file)return;
+ const request=++openRequest;
+ if(!/\.html?$/i.test(file.name)||!file.size||file.size>24000000){
+  htmlNotice('Choose a nonempty .html or .htm file up to 24 MB.');
+  return;
+ }
+ let text;
+ try{text=await file.text()}catch{
+  if(request===openRequest)htmlNotice('Could not read the file. Choose it again.');
+  return;
+ }
+ if(request!==openRequest)return;
+ let result;
+ try{result=readLayout(text)}catch(error){htmlNotice(error.message);return}
+ if(result.preview){offerViewer(file.name,result.preview);return}
+
+ // A pending detector or assistant response belongs to the previous room.
+ serial++;
+ chatSeq++;
+ pendingReply=retryRequest=lastTarget=drag=null;
+ $('feedback').textContent=$('review').hidden?'Choose a photo to begin.':'Review the marks before building a new layout.';
+ keep();
+ s=result.layout;
+ sel=-1;
+ show=true;
+ setMode('select');
+ refresh();
+ $('orbit').click();
+ drawer(false);
+ if(!$('photos').hidden)tab(true);
+ view.scrollIntoView({block:'nearest'});
+ htmlNotice('Opened '+file.name+' · Undo restores the previous layout.');
+};
+
+$('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s).replace(/</g,'\\u003c');let doc=document.documentElement.cloneNode(true);
+ doc.querySelector('#htmlNotice')?.remove();
+ doc.querySelector('#htmlViewer')?.remove();
  let ai=doc.querySelector('#brain');ai.disabled=false;ai.textContent='Enable AI';ai.setAttribute('aria-pressed','false');
  doc.querySelector('#botMotion').toggleAttribute('checked',$('botMotion').checked);
  doc.querySelector('#fsTheme').classList.remove('on');
@@ -840,7 +979,7 @@ function say(msg,mine=false){
 }
 function tab(edit){endBuild();arm('');$('photoTab').classList.remove('on');$('photos').hidden=true;if(edit)thumbnails();$('edit').hidden=!edit;$('assistant').hidden=edit;$('chatTab').classList.toggle('on',!edit);$('editTab').classList.toggle('on',edit);$('log').scrollTop=$('log').scrollHeight}
 $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
-function roomInfo(){return [s.W,s.D,s.H].join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
+function roomInfo(){return [s.W,s.D,s.H].map(round).join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
  $('summary').replaceChildren();let b=document.createElement('b');b.textContent=s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
