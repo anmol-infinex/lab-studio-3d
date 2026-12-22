@@ -22,6 +22,21 @@ Enter one request at a time, or separate steps with a semicolon.
 
 Dimensions use width × length × height. Use metres, centimetres, millimetres or feet. Custom floor dimensions range from 2 to 30 m and height from 2.3 to 8 m. Doorways are centred on a wall. The nearest walls cut away automatically in 3D. Use the plan view to inspect all sides.
 
+## Layout layers
+
+Select the stacked **Layout** icon beside the wall control in either 3D or plan view. Choose **All layers** to see the complete current design.
+
+| Layer | View |
+| --- | --- |
+| 0 · Layout extension | Change the room size to highlight added floor area in green, measured from the original back-left corner. |
+| 1 · Equipment placement | Position equipment with seating and utility markers hidden. |
+| 2 · Electrical connections | Choose Low voltage or High voltage, then click to place a blue or orange marker. |
+| 3 · Plumbing placement | Choose Add washing station, then click to place a sink. |
+| 4 · Clear bench | Inspect benches, cabinets and partitions with loose equipment hidden. |
+| 5 · Original lab setup | Compare with the read-only starting layout. |
+
+Save HTML includes the edited room and its original setup. An older file uses its saved room as the starting layout when first opened.
+
 ## Saving and offline use
 
 Choose **Open HTML** next to **Save HTML** or in fullscreen Tools. Select a local `.html` or `.htm` file up to 24 MB. Lab Studio exports reopen as editable rooms. Undo restores your previous room. The browser reads the file locally.
