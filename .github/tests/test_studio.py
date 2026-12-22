@@ -77,7 +77,7 @@ def test_studio():
         for layer, kind in [(2, "Low voltage"), (2, "High voltage"), (3, "Sink")]:
             choose_layer(layer)
             page.click(f'[data-place="{kind}"]')
-            page.locator("#view canvas").click()
+            page.locator("#sceneCanvas").click()
             assert page.evaluate("s.o.at(-1).k") == kind
         choose_layer(4)
         assert page.evaluate("groups.every(g => !g.visible)")
@@ -93,6 +93,22 @@ def test_studio():
         assert page.evaluate("groups.filter(g => g.visible).length === 2")
         choose_layer("all")
         assert page.evaluate("groups.every(g => g.visible)")
+        # The research plan counts inventory groups separately from placements.
+        page.click("#layoutToggle")
+        page.click("#projectPlan")
+        assert page.locator("#schedule button").count() == 35
+        assert page.evaluate("""s.o.filter(o=>o.row && o.k!=='Fridge').every(o=>
+            s.o.some(t=>t.k==='Workbench' && Math.abs(o.y-t.y-t.h)<.001 &&
+                Math.abs(o.x-t.x)+span(o)[0]/2<=span(t)[0]/2+.001 &&
+                Math.abs(o.z-t.z)+span(o)[1]/2<=span(t)[1]/2+.001))""")
+        page.fill("#findItem", "centrifuge")
+        page.click("#schedule button")
+        assert page.evaluate("s.o[sel].form === 'centr'")
+        for key, expected in [("2", 12), ("3", 4), ("6", 10), ("5", 28)]:
+            page.select_option("#sheetChoice", key)
+            assert page.locator("#schedule button").count() == expected
+        page.click("#undo")
+        assert page.evaluate("s.o.length === 3 && !s.project")
         # Exercise the real parser and placement engine without rendering
         # hundreds of intermediate frames. Include bounds checks on every step.
         report = page.evaluate(CASES)
