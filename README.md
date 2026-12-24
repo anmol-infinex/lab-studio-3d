@@ -64,7 +64,9 @@ Use the expand icon at the upper right or press F. On touchscreens, pinch to zoo
 
 ## Manual edit
 
-Choose one of 15 rendered icons in Object library and click the floor in 2D or 3D. Place devices on a workbench by clicking the countertop. Escape cancels placement.
+Open **Manual edit → Object library** to search 24 objects or select **Reju2 (9)** for the round station, instructor desk, oak column, power hub, yellow station, test kit, tool case, parts tray and bench display. Pick a thumbnail and click the floor or a work surface in 2D or 3D. Escape cancels placement.
+
+Place devices on workbenches, central islands, round stations or instructor desks. The yellow station also fits on a power hub. Devices move and turn with their supporting furniture. Use **Open HTML** to edit older Reju2 rooms locally, including their original wall finishes and right-side doorway.
 
 ## Chat shortcuts
 

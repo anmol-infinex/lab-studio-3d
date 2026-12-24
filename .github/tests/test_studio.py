@@ -61,6 +61,30 @@ def test_studio():
         assert preview.locator("title").text_content() == "Viewer"
         page.click("#closeViewer")
         assert page.evaluate("s") == saved
+        # Place a stack from the Reju2 catalog and move it as one unit.
+        page.click("#reset")
+        page.click("#plan")
+        page.click("#editTab")
+        assert page.locator("#palette button:visible").count() == 24
+        page.select_option("#librarySource", "reju")
+        assert page.locator("#palette button:visible").count() == 9
+        page.fill("#librarySearch", "KIT")
+        assert page.locator("#palette button:visible").all_text_contents() == ["Test kit"]
+        page.fill("#librarySearch", "")
+        for kind in ["Round station", "Power hub", "Yellow station"]:
+            page.click(f'#palette button[title="{kind}"]')
+            page.click("#sceneCanvas")
+        assert page.evaluate("s.o.map(o=>o.y)") == [0, .76, .92]
+        page.select_option("#pick", "0")
+        page.click("#turn")
+        assert page.evaluate("s.o.every(o=>o.a===90)")
+        page.fill("#fx", "3")
+        page.press("#fx", "Enter")
+        assert page.evaluate("s.o.every(o=>Math.abs(o.x-3)<.02)")
+        page.click("#del")
+        assert page.evaluate("s.o.map(o=>o.y)") == [0, .16]
+        page.select_option("#librarySource", "all")
+
         # Layer filters are reversible and the original room survives a save.
         def choose_layer(number):
             page.click("#layoutToggle")
