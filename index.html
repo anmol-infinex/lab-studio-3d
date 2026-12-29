@@ -251,8 +251,8 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 @container(max-width:680px){#layerBar:not([hidden])~#summary{display:none}}
 @media(max-height:560px){#sheets{padding:8px;gap:5px;overflow:auto}#schedule{min-height:150px}#sheetCaption{font-size:11px}}
 #lab105Heading{margin-bottom:9px;color:var(--muted);font-size:11px;letter-spacing:1.4px}
-#openSurvey{display:flex;justify-content:space-between;width:100%;height:42px;margin-bottom:10px;font-weight:600}
-#lab105Total{font-size:12px;font-weight:400}
+#open104,#openSurvey{display:flex;justify-content:space-between;width:100%;height:42px;margin-bottom:10px;font-weight:600}
+#lab104Total,#lab105Total{font-size:12px;font-weight:400}
 #surveyTools{margin:0 0 14px;padding:12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel)}
 #equipment105{max-height:clamp(180px,31vh,340px);overflow:auto;overscroll-behavior:contain}
 #equipment105>div{display:grid;grid-template-columns:minmax(0,1fr) 35px 32px;gap:3px;align-items:center;border-bottom:1px solid var(--edge);padding:3px 0}
@@ -355,6 +355,7 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <label><input id="markChanges" type="checkbox" checked>Show original and new markers</label>
 </div>
 <h2 id="lab105Heading">LAB Equipment</h2>
+<button id="open104" aria-label="LAB No. 104"><span>LAB No. 104</span><span id="lab104Total">Open ↗</span></button>
 <button id="openSurvey" aria-label="LAB Number 105"><span>LAB Number 105</span><span id="lab105Total">Open ↗</span></button>
 <div id="surveyTools" hidden>
 <div class="row"><button id="tourButton">Inside views ↗</button><button id="moveLabItem">Move selected</button></div>
@@ -362,7 +363,7 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <small>Drag items on the map, or select a name and use Move selected. Choose + to place another copy.</small>
 <input id="lab105Search" type="search" aria-label="Search LAB 105 equipment" placeholder="Search LAB 105 equipment">
 <div id="equipment105" aria-label="LAB 105 equipment list"></div><small hidden id="lab105Empty">No matching equipment.</small>
-<p>Room dimensions and equipment names are estimated from 11 photos.</p>
+<p id="surveyEstimate">Room dimensions and equipment names are estimated from 11 photos.</p>
 <button id="restore105" style="width:100%">Restore original LAB 105</button>
 </div><details id="generalLibrary" open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div class="row" id="libraryTools">
 <input id="librarySearch" type="search" aria-label="Search objects" placeholder="Search objects" autocomplete="off">
@@ -951,12 +952,190 @@ function materialsWall(g,side,len,h,room){
  }
 }
 
+// LAB 104. Looking along the island toward the corridor glazing.
+function lab104Room(){
+ const o=[];
+ function add(v,name,x,z,w,d,h,a=0,y=.9,k='Instrument'){
+  o.push({k,name,catalog:name,v,x,z,w,d,h,a,y,ref:[w,h,d],status:'Existing'});
+ }
+ add('counter104','Corridor counter',3.75,.39,7.5,.78,.9,0,0,'Workbench');
+ add('counter104','Left fabrication counter',.39,3.17,4.78,.78,.9,270,0,'Workbench');
+ add('counter104','Right instrument counter',7.11,3.34,5.12,.78,.9,90,0,'Workbench');
+ add('tall104','Three-door storage cabinet',.29,6.34,.58,1.56,2.56,0,0,'Glass cabinet');
+ add('upper104','Overhead cabinets',7.31,3.34,.38,5.12,.82,0,1.78,'Upper cabinets');
+ add('island104','Double-sided island',3.75,3.95,1.88,3.15,.9,0,0,'Workbench');
+ add('spine104','Open component shelves',3.75,3.95,.66,3.15,1.33,0,.9,'Shelving');
+ const left=(v,n,z,w,d,h)=>add(v,n,.39,z,w,d,h,270);
+ left('compact','White desktop unit',5.24,.53,.56,.24);
+ left('orange','Orange enclosed desktop machine',4.63,.51,.52,.48);
+ left('pc','Fabrication computer and tower',3.9,.87,.56,.46);
+ left('plot','Wide roll plotter',2.91,.99,.51,.37);
+ left('paper104','Loose sheet',2.22,.24,.28,.01);
+ left('test104','Bench test instruments and leads',1.54,1.02,.49,.26);
+ for(const x of [.72,2.33])add('divider104','Glazed corner partition',x,.39,.043,.77,1.7,0,.9,'Partition');
+ add('stand104','Black unit on metal stand',.4,.36,.54,.51,.79);
+ add('laptop','Open laptop',1.09,.43,.39,.38,.26);
+ add('enclosed','Black-front enclosed machine',1.83,.38,.78,.69,.78);
+ add('cartons','Cartons',2.73,.36,.55,.46,.23);
+ add('yellow104','Yellow divider',3.1,.39,.035,.72,.43,0,.9,'Partition');
+ add('roll','Yellow roller unit',3.58,.39,.72,.48,.27);
+ add('pad','White pad',4.14,.34,.28,.27,.04);
+ add('round','Round black benchtop unit',4.57,.29,.39,.45,.31);
+ add('tray','Orange parts tray',4.57,.64,.39,.21,.12);
+ add('tools','Hand meter, gauge and leads',5.12,.42,.53,.46,.25);
+ const right=(v,n,z,w,d,h)=>add(v,n,7.11,z,w,d,h,90);
+ right('clear104','Small clear enclosure',2.45,.22,.31,.18);
+ right('keypad104','Blue keypad controller',2.89,.19,.32,.22);
+ right('blue104','Blue bench unit',3.28,.36,.29,.18);
+ right('paper104','Bench papers',3.74,.32,.28,.014);
+ right('glass104','Amber bottle and glassware',4.21,.51,.4,.31);
+ right('rack104','Blue rack and glass tubes',4.63,.25,.28,.25);
+ right('grey104','Grey instrument and probe stand',4.95,.32,.43,.29);
+ right('litpc','Right computer and tower',5.50,.79,.56,.46);
+ add('floor104','Black floor unit on stand',7.13,6.22,.47,.51,.68,90,0);
+ add('dual','Island dual monitors',4.39,4.8,1.31,.56,.46,90, .9);
+ add('bottle','Steel flask',4.41,3.81,.1,.1,.31,90);
+ add('covered104','Covered island workstation',3.12,3.96,.86,.56,.48,270);
+ add('cases104','White tray and clear cases',3.1,5.13,.59,.43,.12,270);
+ add('paper104','Island papers',3.13,2.69,.31,.29,.014,270);
+ for(const [x,z,a,extra] of [[1.35,1.26,0],[5.79,1.23,0],[6.28,2.18,90],[6.28,3.72,90],[6.19,5.28,90],[5.13,2.79,270,'jacket'],[5.11,3.77,270,'bag'],[5.12,4.89,270]]){
+  const seat=item('Chair',x,z,a);
+  if(extra)seat.form=extra;
+  o.push(seat);
+ }
+ return {lab104:true,W:7.5,D:7.6,H:2.67,sides:['left','right','front','back'],doors:['right'],o};
+}
+function wall104(g,side,len,h,room){
+ const sign=['left','front'].includes(side)?-1:1,L=len/2;
+ const b=(x,y,z,w,t,d,c)=>box(g,x,y,z*sign,w,t,d,c);
+ b(0,h/2,0,len,h,.11,0xf2f0eb);
+ b(0,.51,.06,len,1.02,.019,oak);b(0,1.02,.071,len,.018,.02,trim);
+ b(0,.035,.074,len,.07,.018,metal);
+ if(side==='back'){
+  const x=len*.14,width=len*.59;
+  b(x,h/2+.49,.076,width,h-1.08,.026,trim);
+  b(x,h/2+.49,.098,width-.09,h-1.17,.016,0xd0dce1);
+  for(let i=1;i<4;i++)b(x+width*(i/4-.5),h/2+.49,.11,.012,h-1.13,.012,metal);
+ }else if(side==='left'){
+  b(L-2.24,h/2+.5,.081,.5,h-1.02,.025,0xe2eff4);
+  for(let i=0;i<5;i++)b(L-2.24,1.12+i*.16,.105,.5,.016,.02,metal);
+ }else if(side==='right'){
+  b(-.46,1.44,.068,len*.675,.84,.026,oak);
+  if(room.doors.includes(side)){
+   b(L-.75,1.17,.086,1.38,2.34,.034,oak);
+   b(L-.75,1.17,.11,.014,2.34,.013,trim);
+   for(const dx of [-1,1]){
+    b(L-.75+dx*.36,1.27,.11,.22,1.53,.016,0xc3d4dc);
+    b(L-.75+dx*.087,1.14,.14,.022,.32,.025,metal);
+   }
+  }
+ }
+ if(side!=='front')for(let x=-L+.78;x<L-(side==='right'?1.6:.4);x+=1.27){
+  b(x,.972,.087,.215,.067,.016,white);
+  for(const dx of [-.061,-.035,.035,.061])b(x+dx,.97,.098,.009,.012,.007,black);
+ }
+}
+function model104(g,o){
+ const [w,h,d]=o.ref,u=w/2,f=d/2,v=o.v;
+ g.scale.set(o.w/w,o.h/h,o.d/d);
+ const b=(...args)=>box(g,...args),cy=(...args)=>b(...args,true);
+ const glassPane=(...args)=>{const p=b(...args,glass);p.material=frosted;p.castShadow=false};
+ const dark=0x1b202a,blue=0x25456e,card=0xc39964;
+ function bundle(x,y,z,ww,dd,n,col){
+  for(let i=0;i<n;i++){
+   b(x,y+.019+i*.039,z,ww,.037,dd,col);
+   b(x,y+.032+i*.039,z,ww+.009,.005,dd+.009,ivory);
+  }
+ }
+ if(v==='counter104'||v==='island104'){
+  b(0,.877,0,w,.046,d,stone);
+  if(v==='counter104')cabinet(g,w-.017,d-.052,.849);
+  else{b(0,.443,0,w-.35,.82,d-.074,oak);b(0,.034,0,w-.39,.066,d-.112,trim)}
+ }else if(v==='spine104'){
+  for(let j of [-1,0,1])b(0,h/2,j*(f-.018),w,h,.036,oak);
+  for(let y of [.44,.88,h-.014])b(0,y,0,w,.028,d,oak);
+  for(let j of [-1,1]){
+   b(j*(u-.013),.065,0,.026,.13,d,oak);
+   for(let z of [-.89,.89])b(j*u,.073,z,.009,.079,.205,white);
+  }
+  for(const [z,y,n,col] of [[-1.19,0,2,card],[-.66,0,3,card],[.43,0,2,metal],[.89,0,2,ivory],[1.28,0,3,metal],[-1.16,.454,2,dark],[-.57,.454,2,white],[.4,.454,2,metal],[.91,.454,2,white],[1.29,.454,2,metal],[-1.24,.894,1,dark],[.79,.894,2,white],[1.18,.894,3,metal]])
+   bundle(0,y,z,.32,.29,n,col);
+  b(0,.91,-1.25,.26,.045,.32,dark);
+  for(let j=0;j<15;j++)b(.09*Math.sin(j*.42),.97,-1.25+.09*Math.cos(j*.42),.042,.009,.008,black).rotation.y=j*.42;
+  b(0,1.14,f+.002,.09,.111,.005,white);b(0,1.14,f+.006,.052,.052,.005,stone);
+ }else if(v==='upper104'||v==='tall104'){
+  const tall=v==='tall104',n=tall?3:11,m=tall?4:2,sign=tall?1:-1;
+  b(-sign*(u-.014),h/2,0,.028,h,d,trim);
+  for(let j=0;j<=m;j++)b(0,.017+(h-.034)*j/m,0,w,.034,d,oak);
+  for(let j=0;j<=n;j++){
+   const z=(d-.04)*(j/n-.5);
+   b(0,h/2,z,w,h,.021,oak);b(sign*u,h/2,z,.027,h,.042,ivory);
+  }
+  for(let y of [.026,h-.026])b(sign*u,y,0,.027,.052,d,ivory);
+  glassPane(sign*u,h/2,0,.009,h-.095,d-.04);
+  if(tall){
+   for(const [z,y,c] of [[-.49,.036,card],[0,.036,card],[-.49,.667,dark],[.47,.667,blue],[0,1.313,black],[.46,1.95,ivory],[-.5,1.95,card]]){
+    b(0,y+.106,z,.34,.212,.35,c);b(.173,y+.12,z,.009,.071,.147,white);
+   }
+   bundle(0,.67,0,.28,.2,3,metal);
+  }else{
+   b(0,.158,-.46,.18,.24,.17,ivory);b(0,.286,-.46,.182,.046,.17,blue);
+  }
+ }else if(v==='divider104'){
+  for(let x of [0]){
+   glassPane(x,h/2,0,.012,h,d);
+   b(x,h/2,f-.018,.043,h,.036,oak);
+   b(x,h-.018,0,.04,.036,d,oak);
+   b(x,.086,0,.041,.172,d,oak);
+  }
+ }else if(v==='stand104'||v==='floor104'){
+  for(let x of [-u+.025,u-.025])for(let z of [-f+.025,f-.025])b(x,h*.234,z,.024,h*.468,.024,black);
+  b(0,h*.45,0,w,.025,d,black);b(0,h*.733,0,w*.76,h*.53,d*.83,dark);
+  b(0,h*.22,0,w*.86,h*.29,d*.9,black);
+  if(v==='floor104')b(0,h,.025,.23,.013,.19,white);
+ }else if(v==='yellow104')b(0,h/2,0,w,h,d,0xe5c93e);
+ else if(v==='paper104')b(0,h/2,0,w,h,d,white);
+ else if(v==='test104'){
+  for(let j=-1;j<=1;j++){
+   const x=j*.33;
+   b(x,.103,-.042,.297,.2,.31,0xc0c4c3);b(x-.042,.11,.121,.155,.096,.016,stone);
+   for(let y of [.071,.148])cy(x+.093,y,.138,.031,.019,.031,ivory).rotation.x=1.571;
+  }
+  for(let j=0;j<25;j++)b(-.19+.18*Math.sin(j*.25),.01,.185+.045*Math.cos(j*.25),.052,.008,.008,j%2?ruby:dark).rotation.y=j*.25;
+ }else if(v==='keypad104'||v==='blue104'||v==='clear104'){
+  const keypad=v==='keypad104';
+  b(0,h*.41,0,w-.024,h*.82,d-.035,v==='clear104'?black:blue);
+  if(keypad){
+   b(0,.133,f-.01,.127,.055,.011,0x55718e);
+   for(let j=-2;j<=2;j++)for(let i=0;i<3;i++)b(.025*j,.027+.023*i,f,.012,.012,.01,white);
+  }else if(v==='blue104')for(let x of [-.099,.099])cy(x,.153,0,.035,.049,.035,black);
+  else glassPane(0,h/2,0,w,h,d);
+ }else if(v==='glass104'){
+  bottle(g,-.162,0,-.063,.24,black,0x643c24);
+  bottle(g,.033,0,-.095,.29,gold,glass);
+  for(let i=0;i<3;i++)cy(.038+.078*i,.057,.086,.058,.11,.058,0xc4d8dd);
+ }else if(v==='rack104'){
+  for(let y of [.019,.091])b(0,y,0,.24,.015,.122,sky);
+  for(let i=-2;i<=2;i++)cy(i*.046,.099,0,.024,.18,.024,glass);
+ }else if(v==='grey104'){
+  b(-.055,.111,-.054,.183,.222,.231,0xb9bec0);b(.08,.016,.085,.15,.032,.14,ivory);
+  cy(.091,.145,.085,.009,.29,.009,metal);
+ }else if(v==='covered104'){
+  b(0,.216,0,.65,.424,.28,0x848994).rotation.x=-.12;
+  b(-.27,.24,-.062,.31,.401,.318,0x686f78).rotation.z=.14;
+  b(.261,.022,.203,.063,.041,.092,black,true);
+ }else if(v==='cases104'){
+  bundle(-.137,0,-.03,.262,.224,2,metal);bundle(.143,0,.02,.22,.19,1,white);
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++)cy(.067+.037*i,.042,-.04+.037*j,.014,.007,.014,metal);
+ }
+}
+
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
 for(let [x,z,a] of [[2,.34,0],[4.7,.34,0],[5.7,.34,0],[.34,1.55,270],[.34,2.56,270],[.34,4.24,270],[7.04,2.5,90],[7.04,3.35,90],[3.24,4.6,90]])o.push(item('Instrument',x,z,a,.9));
 return {demo:true,sides:["left","right","back"],doors:[],W:7.4,D:7.2,H:2.85,o}}
-let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(['105','materials'].includes(new URLSearchParams(location.search).get('lab'))?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
+let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(new URLSearchParams(location.search).get('lab')==='104'?lab104Room():['105','materials'].includes(new URLSearchParams(location.search).get('lab'))?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
 const benchKinds=[...workSurfaces,'Partition','Oak column','Glass cabinet','Upper cabinets'];
 const layerButtons=[...document.querySelectorAll('#layoutMenu [data-layer]')];
 let activeLayer='all';
@@ -1614,6 +1793,7 @@ if(o.v==='openDesk'){
  for(let side of [-1,1])b(side*(w/2-.01),(h-.05)/2,0,.02,h-.05,d-.04,oak);
  return g;
 }
+if(o.ref&&o.v?.endsWith('104')){model104(g,o);return g}
 if(o.ref&&o.v&&o.v!=='drape'&&o.v!=='spec'){details(g,o);return g}
 if(k==='Workbench'&&['Clean bench','PCR station'].includes(o.area)){
  bench(g,w,d,h);
@@ -1633,6 +1813,14 @@ if(k==='Central island'){bench(g,1.7,3.25,.9);for(let j of [-1,0,1])b(0,1.44,j*1
 if(k==='Partition'){b(0,1.3,0,2,2.6,.11,0xd7e4ea);b(0,2.58,0,2,.04,.115,metal)}if(k==='Workbench'){if(w>.18&&d>.12&&h>.12){bench(g,w,d,h);return g}bench(g,1.4,.68,.9)}
 if(k==='Glass cabinet'||k==='Upper cabinets'){let f=new T.Group();g.add(f);f.rotation.y=k==='Glass cabinet'?Math.PI/2:-Math.PI/2;let [u,v,t]=sizes[k];cabinet(f,v,u,t,true)}
 if(k==='Chair'){b(0,.46,0,.49,.1,.45,black);for(let k=0;k<4;k++)b(0,.65+k*.058,.165,.405,.012,.022,0x404957);b(0,.73,.21,.46,.45,.07,black).rotation.x=.08;b(0,.25,0,.067,.39,.067,metal,true);for(let j=0;j<5;j++){let q=j*1.257;b(.12*Math.sin(q),.08,.12*Math.cos(q),.032,.04,.25,black).rotation.y=q;b(.22*Math.sin(q),.042,.22*Math.cos(q),.066,.075,.066,black,true)}}
+if(k==='Chair'&&o.form==='bag'){
+ b(0,.69,.028,.326,.36,.21,0x121a23);b(0,.65,-.099,.27,.22,.064,0x202630);
+ b(0,.77,-.134,.037,.037,.009,0xcf5727);
+ for(let x of [-.09,.09])b(x,.87,.124,.028,.066,.18,black);
+}
+if(k==='Chair'&&o.form==='jacket'){
+ b(0,.965,.225,.45,.031,.123,0x959aa1);b(.039,.78,.282,.43,.39,.038,0x93989e).rotation.z=.12;
+}
 if(k==='Computer'){b(0,.31,-.11,.56,.33,.04,black);b(0,.31,-.086,.53,.3,.01,0x41859b);b(0,.11,-.12,.054,.21,.04,metal);b(0,.012,-.11,.24,.024,.14,black);b(-.035,.014,.12,.39,.025,.135,black);b(.23,.02,.12,.065,.04,.094,metal,true)}
 if(k==='Instrument'){b(0,.165,0,.4,.33,.4,white);b(0,.335,-.015,.355,.03,.31,i%3?metal:0xf6a537);b(-.055,.2,.204,.22,.115,.015,stone);b(.115,.2,.208,.055,.055,.02,0x18ad9d)}
 if(k==='Shelving'){
@@ -1662,7 +1850,7 @@ if(k==='Whiteboard'){
 }
 let n=sizes[k];g.scale.set(w/n[0],h/n[2],d/n[1]);return g}
 function rebuild(){const s=visibleRoom();root.traverse(q=>{if(q.isLine){q.geometry.dispose();q.material.dispose()}});root.clear();groups=[];wall=[];let {W:w,D:d,H:h}=s,X=w/2,Z=d/2;
-box(root,0,-.09,0,w,.18,d,s.materials?0xc5c1ba:s.photoRoom?0xb0ada8:0xd7dadd);
+box(root,0,-.09,0,w,.18,d,(s.materials||s.lab104)?0xc5c1ba:s.photoRoom?0xb0ada8:0xd7dadd);
 if(activeLayer==='0')extensionFloor(s);
 for(let x=-X+.6;x<X;x+=.6)box(root,x,.001,0,.007,.002,d,0xb8c2c9);
 for(let z=-Z+.6;z<Z;z+=.6)box(root,0,.001,z,w,.002,.007,0xb8c2c9);
@@ -1671,6 +1859,7 @@ for(let side of ['left','right','back','front']){
  let g=group(lateral?(side==='left'?-X-.055:X+.055):0,0,lateral?0:(side==='front'?Z+.055:-Z-.055),lateral?90:0);
  wall.push(g);g.userData.side=side;
  if(!s.sides.includes(side))continue;
+ if(s.lab104&&(!s.doors.includes(side)||side==='right')){wall104(g,side,len,h,s);continue}
  if(s.materials&&(!s.doors.includes(side)||side==='left')){materialsWall(g,side,len,h,s);continue}
  if(s.photoRoom&&(!s.doors.includes(side)||side==='right')){rejuWall(g,side,len,h,s);continue}
  let color=(s.demo||s.reference||s.project)&&side==='back'?glass:0xf3f4ef;
@@ -1706,7 +1895,7 @@ unit=zoom*Math.min((w-44)/((s.W+1)*ca+(s.D+1)*sa),(h-inset)/(((s.D+1)*ca+(s.W+1)
 if(spinning)unit=zoom*Math.min((w-45)/Math.hypot(s.W+1,s.D+1),(h-(h<500?115:156))/(Math.hypot(s.W+1,s.D+1)*Math.sin(p)+s.H*Math.cos(p)*1.3));
 unit=Math.max(1,unit);Object.assign(cam,{left:-w/2/unit,right:w/2/unit,top:h/2/unit,bottom:-h/2/unit});cam.updateProjectionMatrix();cam.updateMatrixWorld();
 wall.forEach((q,i)=>{q.visible=show&&(topView||[Math.sin(a)>.03,Math.sin(a)<-.03,Math.cos(a)>0,Math.cos(a)<0][i]);q.scale.y=topView?.015:1});
-groups.forEach((g,i)=>g.visible=visibleKind(s.o[i].k,s.o[i])&&(!(topView||(s.materials&&Math.sin(a)<-.03))||s.o[i].k!=='Upper cabinets'||sel===i));
+groups.forEach((g,i)=>g.visible=visibleKind(s.o[i].k,s.o[i])&&(!(topView||(s.lab104&&Math.sin(a)>.03)||(s.materials&&Math.sin(a)<-.03))||s.o[i].k!=='Upper cabinets'||sel===i));
 outline.visible=!!groups[sel]?.visible;if(outline.visible)outline.setFromObject(groups[sel]);
 $('zoom').textContent=Math.round(zoom*100)+'%';for(let v of marks)v.ruler.visible=measure;
 r.render(scene,cam);paintBot();drawSchedule(s,w,h);marks.forEach((v,i)=>{let q=v.clone().project(cam),e=$(i?'dl':'dw');e.hidden=!measure;e.style.left=(q.x+1)*w/2+'px';e.style.top=(1-q.y)*h/2+'px';e.textContent=(i?s.D:s.W).toFixed(2)+' m'});
@@ -1732,7 +1921,7 @@ function limit(o){let rot=o.a%180;o.w=Math.min(o.w,rot?s.D:s.W);o.d=Math.min(o.d
 function onSurface(base){
  if(!base||(!workSurfaces.includes(base.k)&&base.k!=='Power hub'))return [];
  const [w,d]=span(base);
- return s.o.filter(t=>(devices.includes(t.k)||t.form==='shelf')&&supports(base,t.k)&&Math.abs(t.y-surfaceY(base))<.02&&
+ return s.o.filter(t=>(devices.includes(t.k)||t.form==='shelf'||['divider104','spine104','yellow104'].includes(t.v))&&supports(base,t.k)&&Math.abs(t.y-surfaceY(base))<.02&&
   Math.abs(t.x-base.x)<w/2&&Math.abs(t.z-base.z)<d/2);
 }
 function detach(i){
@@ -2011,7 +2200,8 @@ function validateRoom(room){
  });
  const layout={W,D,H,o:objects,sides,doors,demo};
  if(room.project===true)layout.project=true;
- if(room.materials===true)layout.materials=true;
+ if(room.lab104===true)layout.lab104=true;
+ else if(room.materials===true)layout.materials=true;
  if(room.photoRoom===true)layout.photoRoom=true;
  if(typeof room.replica==='boolean')layout.replica=room.replica;
  if(typeof reference==='boolean')layout.reference=reference;
@@ -2122,12 +2312,29 @@ const allKinds=Object.keys(sizes);
 const lab105Templates=new Map(materialsRoom().o.map(o=>[o.name||o.k,o]));
 const lab105Rows=new Map();
 let labPlacement=null;
-const equipmentKey=o=>o.v==='field'?(o.catalog||o.name):o.k;
+const equipmentKey=o=>o.catalog||(o.v==='field'?o.name:o.k);
+let catalog104=false;
 function updateEquipment(room){
- const enabled=room.materials===true;
- $('openSurvey').classList.toggle('on',enabled);
- $('openSurvey').setAttribute('aria-pressed',String(enabled));
- $('lab105Total').textContent=enabled?room.o.length+' items':'Open ↗';
+ const is104=room.lab104===true,enabled=is104||room.materials===true;
+ if(catalog104!==is104){
+  catalog104=is104;
+  lab105Templates.clear();lab105Rows.clear();
+  for(const o of (is104?lab104Room():materialsRoom()).o)lab105Templates.set(o.name||o.k,o);
+  $('lab105Search').value='';$('lab105Empty').hidden=true;
+  buildEquipmentList();
+ }
+ const title=is104?'LAB 104':'LAB 105';
+ $('lab105Options').label=title+' equipment';
+ $('lab105Search').placeholder='Search '+title+' equipment';
+ $('lab105Search').setAttribute('aria-label',$('lab105Search').placeholder);
+ $('equipment105').setAttribute('aria-label',title+' equipment list');
+ $('restore105').textContent='Restore original '+title;
+ $('surveyEstimate').textContent='Room dimensions and equipment names are estimated from '+(is104?8:11)+' photos.';
+ for(const [button,total,active] of [['open104','lab104Total',is104],['openSurvey','lab105Total',!!room.materials]]){
+  $(button).classList.toggle('on',active);
+  $(button).setAttribute('aria-pressed',String(active));
+  $(total).textContent=active?room.o.length+' items':'Open ↗';
+ }
  $('lab105Options').hidden=!enabled;
  $('lab105Options').disabled=!enabled;
  if(!enabled){
@@ -2154,13 +2361,15 @@ function showLabItem(index,closeUp=false){
   $('orbit').click();
   yaw=-(o.a||0)*Math.PI/180-.21;
   if(['shelf','island'].includes(o.form))yaw=-1.32;
+  if(['upper104','spine104','island104'].includes(o.v))yaw-=1.32;
+  if(o.v==='tall104')yaw+=1.55;
   pitch=.47;zoom=Math.min(2.75,6/Math.max(o.w,o.d,o.h));
   pan.set(o.x-s.W/2,o.y+o.h/2-s.H*.32+.12,o.z-s.D/2);
  }
  panel();draw();
 }
 function beginLabPlacement(source,moving=false){
- if(!s.materials||!source)return;
+ if(!(s.materials||s.lab104)||!source)return;
  if(activeLayer!=='all')switchLayer('all');
  if(!moving&&s.o.length>=100)return htmlNotice('100 object limit reached.');
  arm(source.k);
@@ -2170,7 +2379,7 @@ function beginLabPlacement(source,moving=false){
 function placeLabItem(){
  const {source,moving}=labPlacement;
  const o=moving?source:structuredClone(source);
- const onBench=source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
+ const onBench=['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
  let y=source.k==='Upper cabinets'?source.y:0;
  let base=null;
  if(onBench){
@@ -2620,13 +2829,13 @@ $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
 function roomInfo(s=visibleRoom()){return [s.W,s.D,s.H].map(n=>+n.toFixed(3)).join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
  const s=visibleRoom();
- $('summary').replaceChildren();let b=document.createElement('b');$('surveyTools').hidden=!s.materials;
- if(s.materials){
+ $('summary').replaceChildren();let b=document.createElement('b');$('surveyTools').hidden=!(s.materials||s.lab104);
+ if(s.materials||s.lab104){
   $('fieldList').replaceChildren(new Option('Locate equipment…','-1'),...s.o.map((o,i)=>new Option((i+1)+' · '+(s.fileInventory?inventoryLabel(o):(o.name||o.k)),i)));
   $('fieldList').value=String(sel);
  }
  updateEquipment(s);
- b.textContent=s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());updateComparison(s);
+ b.textContent=s.lab104?'LAB 104 · estimated':s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());updateComparison(s);
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
 }
 function wallAction(side,remove,door){
@@ -3179,7 +3388,7 @@ function run(input){
 
  endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);let request=msg;msg=converse(plain(msg),reply);if(!msg)return;
  if(msg.startsWith('infer ')){if(brain)return infer(plain(request),seq);retryRequest={seq,text:plain(request),state:JSON.stringify(s),sel};return say('Enable AI to interpret this request, or try a direct command like “add 2 chairs”.')}
- if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.fileInventory?inventoryLabel(t):s.materials?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
+ if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.fileInventory?inventoryLabel(t):(s.lab104||s.materials)?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(msg==='redo')return say(revert(true)?'Redone. '+roomInfo():'Nothing to redo.');
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');revert();return say('Undone. '+roomInfo())}
@@ -3238,7 +3447,12 @@ function tour(){
  endBuild();stopSpin();if(activeLayer!=='all')switchLayer('all');
  const dialog=$('tour'),screen=$('interior'),camera=new T.PerspectiveCamera(65,1,.035,100);
  const {W:w,D:d}=s,roof=ceiling();
- const views=[
+ const views=s.lab104?[
+ ['Room overview',.81,.94,.36,.35],['Storage and fabrication',.28,.91,.12,.3],
+ ['Corridor bench',.4,.18,.98,.44],['Island',.5,.97,.5,0],
+ ['Instrument bench',.67,.58,.99,.53],['Plotter and desktop machines',.31,.48,0,.46],
+ ['Glazed workstation',.2,.28,.198,0],['Component shelves',.22,.19,.68,.69]
+ ]:[
  ['Entrance',.18,.92,.58,.23],['Prep counter',.25,.79,.045,.42],['Centre aisle',.5,.97,.5,.12],
  ['Reagent shelves',.204,.833,.55,.46],['Island',.19,.71,.59,.39],['Plasma aisle',.741,.814,.8,.19],
  ['Wash station',.59,.214,.965,.26],['Oven and hood',.38,.276,.55,0],['Motor assembly',.26,.679,.04,.549],
@@ -3247,7 +3461,7 @@ function tour(){
  let i=0;
  function renderView(){
   let [name,x,z,u,v]=views[i];
-  $('angleName').textContent=(i+1)+' / 11   ·   '+name;
+  $('angleName').textContent=(i+1)+' / '+views.length+'   ·   '+name;
   camera.aspect=c.width/c.height;
   camera.position.set((x-.5)*w,1.56,(z-.5)*d);
   camera.lookAt((u-.5)*w,1.17,(v-.5)*d);
@@ -3261,23 +3475,24 @@ function tour(){
   screen.getContext('2d').drawImage(c,0,0);
   roof.visible=false;draw();
  }
- $('prevAngle').onclick=()=>{i=(i+10)%11;renderView()};
- $('nextAngle').onclick=()=>{i=(i+1)%11;renderView()};
+ $('prevAngle').onclick=()=>{i=(i+views.length-1)%views.length;renderView()};
+ $('nextAngle').onclick=()=>{i=(i+1)%views.length;renderView()};
  $('closeTour').onclick=()=>dialog.close();
  dialog.onclose=()=>{root.remove(roof);draw()};
  dialog.showModal();renderView();
 }
 $('tourButton').onclick=tour;
 
-function open105(reset=false){
- if(!s.materials||reset){keep();s=materialsRoom();lastTarget=null}
+function openSurveyRoom(reset=false,is104=false){
+ if(!(is104?s.lab104:s.materials)||reset){keep();s=is104?lab104Room():materialsRoom();lastTarget=null}
  $('generalLibrary').open=false;
  $('lab105Search').value='';$('lab105Search').oninput();
  show=true;switchLayer('all');setMode('select');$('orbit').click();tab(true);
  $('edit').scrollTop=0;
 }
-$('openSurvey').onclick=()=>open105();
-$('restore105').onclick=()=>open105(true);
+$('open104').onclick=()=>openSurveyRoom(false,true);
+$('openSurvey').onclick=()=>openSurveyRoom();
+$('restore105').onclick=()=>openSurveyRoom(true,!!s.lab104);
 $('fieldList').onchange=e=>showLabItem(+e.target.value,true);
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
 say($('data').textContent==='null'?'Try “Plan stations”, “Review layout” or “Add 5 chairs”. Follow up with “make it 7” or “move it left 20 cm”.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
@@ -3291,7 +3506,7 @@ if(location.protocol==='https:'||location.hostname==='localhost'){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
 }
 refresh();tab(true);
-if(s.materials)$('generalLibrary').open=false;
+if(s.materials||s.lab104)$('generalLibrary').open=false;
 if(s.project&&!s.fileInventory){switchLayer('1');$('plan').click()}
 else if(new URLSearchParams(location.search).get('plan')==='35')loadProject(false);
 const rootStyle=document.documentElement,themeKey='labstudio.colorMode';
