@@ -250,6 +250,20 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 #sheetChoice{font-weight:600}
 @container(max-width:680px){#layerBar:not([hidden])~#summary{display:none}}
 @media(max-height:560px){#sheets{padding:8px;gap:5px;overflow:auto}#schedule{min-height:150px}#sheetCaption{font-size:11px}}
+#lab105Heading{margin-bottom:9px;color:var(--muted);font-size:11px;letter-spacing:1.4px}
+#openSurvey{display:flex;justify-content:space-between;width:100%;height:42px;margin-bottom:10px;font-weight:600}
+#lab105Total{font-size:12px;font-weight:400}
+#surveyTools{margin:0 0 14px;padding:12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel)}
+#equipment105{max-height:clamp(180px,31vh,340px);overflow:auto;overscroll-behavior:contain}
+#equipment105>div{display:grid;grid-template-columns:minmax(0,1fr) 35px 32px;gap:3px;align-items:center;border-bottom:1px solid var(--edge);padding:3px 0}
+#equipment105 button:first-child{text-align:left;justify-content:start;white-space:normal;height:auto;min-height:34px;padding:4px 6px;font-size:12px}
+#equipment105 button:not(.on):first-child{background:transparent;border-color:transparent}
+#equipment105 button:first-child:hover{color:var(--accent)}
+#equipment105 button:last-child{font-size:18px;height:31px;padding:0}
+#equipment105 span{text-align:center;font-size:12px;color:var(--muted)}
+#lab105Search{width:100%}
+#surveyTools .row button{flex:1;padding:0 5px;font-size:12px}
+#surveyTools p{font-size:12px}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><input hidden id="htmlFile" type="file" accept=".html,.htm,text/html">
 <button id="openHtml" title="Open HTML from this device" aria-label="Open HTML"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Open HTML</span></button>
@@ -320,11 +334,18 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <dialog id="tour" style="width:min(96vw,1200px);background:#14171a;color:white;border:1px solid #526063;border-radius:12px;padding:12px">
 <canvas id="interior" style="width:100%;height:auto;max-height:76vh;object-fit:contain;cursor:default"></canvas>
 <div class="row" style="margin-top:10px"><button id="prevAngle" aria-label="Previous view">←</button><strong id="angleName"></strong><button id="nextAngle" aria-label="Next view">→</button><i></i><button id="closeTour">Close</button></div></dialog>
-<div id="edit" hidden><button id="openSurvey" style="width:100%;margin-bottom:12px;color:var(--accent)">Open materials lab ↗</button>
-<div id="surveyTools" hidden style="padding:12px;background:#18282b;color:#efffff;border-radius:9px;margin-bottom:12px">
-<div class="row"><strong>Materials lab</strong><i></i><button id="tourButton" style="background:#a5e6d9;color:#102823">Inside views ↗</button></div>
-<p>Reconstructed from 11 photos. Dimensions and equipment identifications are estimates.</p>
-<select id="fieldList" aria-label="Locate equipment" style="width:100%"></select></div><details open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div class="row" id="libraryTools">
+<div id="edit" hidden>
+<h2 id="lab105Heading">LAB Equipment</h2>
+<button id="openSurvey" aria-label="LAB Number 105"><span>LAB Number 105</span><span id="lab105Total">Open ↗</span></button>
+<div id="surveyTools" hidden>
+<div class="row"><button id="tourButton">Inside views ↗</button><button id="moveLabItem">Move selected</button></div>
+<select id="fieldList" aria-label="Locate equipment"></select>
+<small>Drag items on the map, or select a name and use Move selected. Choose + to place another copy.</small>
+<input id="lab105Search" type="search" aria-label="Search LAB 105 equipment" placeholder="Search LAB 105 equipment">
+<div id="equipment105" aria-label="LAB 105 equipment list"></div><small hidden id="lab105Empty">No matching equipment.</small>
+<p>Room dimensions and equipment names are estimated from 11 photos.</p>
+<button id="restore105" style="width:100%">Restore original LAB 105</button>
+</div><details id="generalLibrary" open><summary>Object library</summary><small>Choose an object, then place it on the map.</small><div class="row" id="libraryTools">
 <input id="librarySearch" type="search" aria-label="Search objects" placeholder="Search objects" autocomplete="off">
 <select id="librarySource" aria-label="Object collection"><option value="all">All objects</option><option value="reju">Reju2</option></select>
 </div><div id="palette"></div><small id="libraryEmpty" hidden>No matches. Try another name or collection.</small></details><hr>
@@ -332,7 +353,7 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <div id="identity" hidden>
  <label>Item label<input id="itemTitle" maxlength="96"></label>
  <label>Installation status<select id="itemState"><option>Proposed</option><option>Existing</option></select></label>
-</div><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
+</div><div id="fields"></div><div class="row" id="ops"><button id="turn">↻ 90°</button><button id="copy">Duplicate</button><button id="del">Remove</button></div><hr><div class="row"><select id="type" aria-label="New item"><optgroup id="lab105Options" label="LAB Equipment · LAB 105" hidden disabled></optgroup></select><button class="on" id="add">+ Add</button></div><p id="note">Use chat to add a doorway. The demo uses estimated measurements. Verify all dimensions on site.</p></div></aside></main>
 <script id="threeLibrary">/*The MIT License
 
 Copyright © 2010-2021 three.js authors
@@ -651,7 +672,7 @@ function item(k,x,z,a=0,y=0){let [w,d,h]=powerKinds.includes(k)||plumbing.includ
 function materialsRoom(){
  const o=[];
  function add(form,name,x,z,w,d,h,a=0,y=0,k='Instrument'){
-  o.push({form,name,x,z,w,d,h,a,y,k,v:'field',ref:[w,d,h],status:'Existing'});
+  o.push({form,name,catalog:name,x,z,w,d,h,a,y,k,v:'field',ref:[w,d,h],status:'Existing'});
  }
  add('bench','Rear instrument bench',3.7,.36,7.4,.72,.9,0,0,'Workbench');
  add('bench','Preparation counter',.36,3.12,4.8,.72,.9,270,0,'Workbench');
@@ -907,7 +928,7 @@ for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
 for(let [x,z,a] of [[2,.34,0],[4.7,.34,0],[5.7,.34,0],[.34,1.55,270],[.34,2.56,270],[.34,4.24,270],[7.04,2.5,90],[7.04,3.35,90],[3.24,4.6,90]])o.push(item('Instrument',x,z,a,.9));
 return {demo:true,sides:["left","right","back"],doors:[],W:7.4,D:7.2,H:2.85,o}}
-let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(new URLSearchParams(location.search).get('lab')==='materials'?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
+let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(['105','materials'].includes(new URLSearchParams(location.search).get('lab'))?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
 const benchKinds=[...workSurfaces,'Partition','Oak column','Glass cabinet','Upper cabinets'];
 const layerButtons=[...document.querySelectorAll('#layoutMenu [data-layer]')];
 let activeLayer='all';
@@ -1683,7 +1704,7 @@ function limit(o){let rot=o.a%180;o.w=Math.min(o.w,rot?s.D:s.W);o.d=Math.min(o.d
 function onSurface(base){
  if(!base||(!workSurfaces.includes(base.k)&&base.k!=='Power hub'))return [];
  const [w,d]=span(base);
- return s.o.filter(t=>devices.includes(t.k)&&supports(base,t.k)&&Math.abs(t.y-surfaceY(base))<.02&&
+ return s.o.filter(t=>(devices.includes(t.k)||t.form==='shelf')&&supports(base,t.k)&&Math.abs(t.y-surfaceY(base))<.02&&
   Math.abs(t.x-base.x)<w/2&&Math.abs(t.z-base.z)<d/2);
 }
 function detach(i){
@@ -1875,7 +1896,7 @@ function validateRoom(room){
   }
   const object={k,x,y,z,w,d,h,a};
   // Preserve inventory labels from the bundled lab examples.
-  for(const key of ['name','v','form','zone','num','qty','row','loc','legacy','status','area']){
+  for(const key of ['name','catalog','v','form','zone','num','qty','row','loc','legacy','status','area']){
    if(['row','qty'].includes(key)){
     if(Number.isFinite(entry[key]))object[key]=entry[key];
    }else if(typeof entry[key]==='string')object[key]=entry[key];
@@ -1974,6 +1995,8 @@ $('htmlFile').onchange=async event=>{
 
 $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s).replace(/</g,'\\u003c');let doc=document.documentElement.cloneNode(true);
  doc.querySelector('#layoutMenu').hidden=true;
+ for(const id of ['equipment105','lab105Options','fieldList'])doc.querySelector('#'+id).replaceChildren();
+ doc.querySelectorAll('#type > option').forEach(el=>el.remove());
  doc.querySelector('#schedule').replaceChildren();
  doc.querySelector('#sheetChoice').replaceChildren();
  doc.querySelector('#sheets').hidden=true;
@@ -1987,14 +2010,119 @@ $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s).replac
  doc.querySelector('#note').textContent='Use chat to add a doorway. Check dimensions on site.';
  doc.querySelector('#placeBar').hidden=true;
  doc.querySelector('#libraryEmpty').hidden=true;
- doc.querySelector('#showGrid').classList.add('on');doc.querySelector('#measure').classList.add('on');doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';doc.querySelector('#type').replaceChildren();for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ doc.querySelector('#showGrid').classList.add('on');doc.querySelector('#measure').classList.add('on');doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 let pending='',paletteReady=false,markers=[],serial=0,detector;
 const allKinds=Object.keys(sizes);
+// Keep the original equipment definitions independent of edits made on the map.
+const lab105Templates=new Map(materialsRoom().o.map(o=>[o.name||o.k,o]));
+const lab105Rows=new Map();
+let labPlacement=null;
+const equipmentKey=o=>o.v==='field'?(o.catalog||o.name):o.k;
+function updateEquipment(room){
+ const enabled=room.materials===true;
+ $('openSurvey').classList.toggle('on',enabled);
+ $('openSurvey').setAttribute('aria-pressed',String(enabled));
+ $('lab105Total').textContent=enabled?room.o.length+' items':'Open ↗';
+ $('lab105Options').hidden=!enabled;
+ $('lab105Options').disabled=!enabled;
+ if(!enabled){
+  if($('type').value.startsWith('105:'))$('type').value='Chair';
+  return;
+ }
+ const key=room.o[sel]&&equipmentKey(room.o[sel]);
+ for(const [name,entry] of lab105Rows){
+  const count=room.o.filter(o=>equipmentKey(o)===name).length;
+  entry.count.textContent='× '+count;
+  entry.find.disabled=!count;
+  entry.find.classList.toggle('on',name===key);
+ }
+ $('moveLabItem').disabled=!room.o[sel]||activeLayer==='5';
+ $('moveLabItem').textContent=room.o[sel]?'Move selected':'Select an item';
+}
+function showLabItem(index,closeUp=false){
+ if(index<0)return;
+ arm('');
+ if(activeLayer!=='all')switchLayer('all');
+ setMode('select');stopSpin();sel=index;
+ const o=s.o[index];
+ if(closeUp){
+  $('orbit').click();
+  yaw=-(o.a||0)*Math.PI/180-.21;
+  if(['shelf','island'].includes(o.form))yaw=-1.32;
+  pitch=.47;zoom=Math.min(2.75,6/Math.max(o.w,o.d,o.h));
+  pan.set(o.x-s.W/2,o.y+o.h/2-s.H*.32+.12,o.z-s.D/2);
+ }
+ panel();draw();
+}
+function beginLabPlacement(source,moving=false){
+ if(!s.materials||!source)return;
+ if(activeLayer!=='all')switchLayer('all');
+ if(!moving&&s.o.length>=100)return htmlNotice('100 object limit reached.');
+ arm(source.k);
+ labPlacement={source,moving};
+ $('placeBar').textContent=(moving?'Move ':'Place ')+(source.name||source.k)+' · Click map or cancel ×';
+}
+function placeLabItem(){
+ const {source,moving}=labPlacement;
+ const o=moving?source:structuredClone(source);
+ const onBench=source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
+ let y=source.k==='Upper cabinets'?source.y:0;
+ let base=null;
+ if(onBench){
+  for(const t of s.o){
+   if(t===source||!workSurfaces.includes(t.k))continue;
+   const p=ground(surfaceY(t)),[w,d]=span(t);
+   if(p&&Math.abs(p.x+s.W/2-t.x)<=w/2&&Math.abs(p.z+s.D/2-t.z)<=d/2){base=t;y=surfaceY(t);break}
+  }
+ }
+ const point=ground(y);
+ if(!point||Math.abs(point.x)>s.W/2||Math.abs(point.z)>s.D/2){
+  $('placeBar').textContent='Click inside the room · Cancel ×';return;
+ }
+ const step=n=>snapping?Math.round(n*20)/20:round(n);
+ const follow=moving?linked(o):null;
+ keep();
+ o.x=step(point.x+s.W/2);o.z=step(point.z+s.D/2);o.y=y;
+ if(!moving){
+  o.status='Proposed';
+  if(base)o.a=base.a;
+  s.o.push(o);
+ }
+ limit(o);follow?.();sel=s.o.indexOf(o);refresh();
+}
+$('moveLabItem').onclick=()=>beginLabPlacement(s.o[sel],true);
+$('lab105Search').oninput=()=>{
+ const q=$('lab105Search').value.toLowerCase().trim();
+ let total=0;
+ for(const [name,{row}] of lab105Rows){
+  row.hidden=!name.toLowerCase().includes(q);if(!row.hidden)total++;
+ }
+ $('lab105Empty').hidden=!!total;
+};
+function buildEquipmentList(){
+ const options=$('lab105Options');
+ options.replaceChildren();$('equipment105').replaceChildren();
+ for(const [name,template] of [...lab105Templates].sort(([a],[b])=>a.localeCompare(b))){
+  options.append(new Option(name,'105:'+name));
+  const row=document.createElement('div'),find=document.createElement('button'),count=document.createElement('span'),plus=document.createElement('button');
+  find.textContent=name;find.title='Select '+name;
+  find.onclick=()=>{
+   const ids=s.o.flatMap((o,i)=>equipmentKey(o)===name?[i]:[]);
+   if(ids.length)showLabItem(ids[(ids.indexOf(sel)+1)%ids.length]);
+  };
+  plus.textContent='+';plus.setAttribute('aria-label','Add '+name);plus.title='Place another '+name;
+  plus.onclick=()=>beginLabPlacement(template);
+  row.append(find,count,plus);$('equipment105').append(row);
+  lab105Rows.set(name,{row,find,count});
+ }
+}
+buildEquipmentList();
+
 function options(el,choice){el.replaceChildren(...allKinds.map(k=>new Option(k,k)));el.value=choice}
 function arm(k){
  if(k&&!visibleKind(k))switchLayer('all');
  if(k)endBuild();
- pending=k;if(k){drawer(false);setMode('select')}stopSpin();$('placeBar').hidden=!k;$('placeBar').textContent='Place '+k+' on map  ·  × Cancel';
+ labPlacement=null;pending=k;if(k){drawer(false);setMode('select')}stopSpin();$('placeBar').hidden=!k;$('placeBar').textContent='Place '+k+' on map  ·  × Cancel';
  c.style.cursor=k?'crosshair':'grab';
  for(let btn of $('palette').children)btn.classList.toggle('on',btn.title===k);
  if(k&&innerWidth<=760&&!shell.classList.contains('focus'))view.scrollIntoView({block:'start'})
@@ -2029,7 +2157,7 @@ function thumbnails(){
  r.setPixelRatio(ratio);r.setSize(prev.x,prev.y,false);filterLibrary();draw()
 }
 function deposit(e){
- pointer(e);let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;
+ pointer(e);if(labPlacement)return placeLabItem();let hit=ray.intersectObjects(groups.filter(g=>g.visible),true)[0],g=hit?.object;while(g&&g.parent!==root)g=g.parent;
  let t=g?s.o[g.userData.index]:null;
  let y=pending==='Upper cabinets'?1.5:0;
  if(devices.includes(pending)){
@@ -2392,8 +2520,8 @@ function status(){
   $('fieldList').replaceChildren(new Option('Locate equipment…','-1'),...s.o.map((o,i)=>new Option((i+1)+' · '+(o.name||o.k),i)));
   $('fieldList').value=String(sel);
  }
- $('openSurvey').hidden=!!s.materials;
- b.textContent=s.materials?'Materials lab · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
+ updateEquipment(s);
+ b.textContent=s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
 }
 function wallAction(side,remove,door){
@@ -2432,7 +2560,7 @@ function place(k,where='',length,template=null){
  let lateral=['left','right'].includes(where),a=lateral?(where==='left'?270:90):where==='front'?180:0;
  if(k==='Glass cabinet')a=(a+90)%360;
  let o=item(k,s.W/2,s.D/2,a,k==='Upper cabinets'?1.5:0);
- if(template)Object.assign(o,{w:template.w,h:template.h,d:template.d});if(k==='Partition'){o.h=s.H;if(length)o.w=length}
+ if(template)Object.assign(o,structuredClone(template));if(k==='Partition'){o.h=s.H;if(length)o.w=length}
  if(k==='Workbench'&&length)o.w=length;
  let [w,d]=span(o);if(w>s.W||d>s.D||o.w<.05)throw Error('That item does not fit. Try another length or direction.');
  if(devices.includes(k)){
@@ -2946,7 +3074,7 @@ function run(input){
 
  endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);let request=msg;msg=converse(plain(msg),reply);if(!msg)return;
  if(msg.startsWith('infer ')){if(brain)return infer(plain(request),seq);retryRequest={seq,text:plain(request),state:JSON.stringify(s),sel};return say('Enable AI to interpret this request, or try a direct command like “add 2 chairs”.')}
- if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...allKinds,...serviceKinds].map(k=>[k,s.o.filter(t=>t.k===k).length]).filter(p=>p[1]);return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
+ if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.materials?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(msg==='redo')return say(revert(true)?'Redone. '+roomInfo():'Nothing to redo.');
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');revert();return say('Undone. '+roomInfo())}
@@ -3036,20 +3164,21 @@ function tour(){
 }
 $('tourButton').onclick=tour;
 
-$('openSurvey').onclick=()=>{keep();s=materialsRoom();show=true;switchLayer('all');$('orbit').click()};
-$('fieldList').onchange=e=>{
- const index=+e.target.value;if(index<0)return;
- if(activeLayer!=='all')switchLayer('all');
- $('orbit').click();
- sel=index;const o=s.o[sel];yaw=-(o.a||0)*Math.PI/180-.21;if(o.form==='shelf'||o.form==='island')yaw=-1.32;
- pitch=.47;zoom=2.75;pan.set(o.x-s.W/2,o.y+o.h/2-s.H*.32+.12,o.z-s.D/2);
- panel();draw();
-};
+function open105(reset=false){
+ if(!s.materials||reset){keep();s=materialsRoom();lastTarget=null}
+ $('generalLibrary').open=false;
+ $('lab105Search').value='';$('lab105Search').oninput();
+ show=true;switchLayer('all');setMode('select');$('orbit').click();tab(true);
+ $('edit').scrollTop=0;
+}
+$('openSurvey').onclick=()=>open105();
+$('restore105').onclick=()=>open105(true);
+$('fieldList').onchange=e=>showLabItem(+e.target.value,true);
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
 say($('data').textContent==='null'?'Try “Plan stations”, “Review layout” or “Add 5 chairs”. Follow up with “make it 7” or “move it left 20 cm”.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
 focusMode(false);setMode('select');$('showGrid').classList.add('on');$('measure').classList.add('on');tab(false);
 $('edit').scrollTop=0;
-$('add').onclick=()=>{let k=$('type').value,old=JSON.stringify(s);try{place(k);record(old);refresh()}catch(e){$('note').textContent=e.message}};
+$('add').onclick=()=>{let k=$('type').value;if(k.startsWith('105:'))return beginLabPlacement(lab105Templates.get(k.slice(4)));let old=JSON.stringify(s);try{place(k);record(old);refresh()}catch(e){$('note').textContent=e.message}};
 if(location.protocol==='https:'||location.hostname==='localhost'){
  for(let [rel,href] of [['manifest','/app.webmanifest'],['icon','/studio.svg']]){
  const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)}
@@ -3057,6 +3186,7 @@ if(location.protocol==='https:'||location.hostname==='localhost'){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
 }
 refresh();tab(true);
+if(s.materials)$('generalLibrary').open=false;
 if(s.project){switchLayer('1');$('plan').click()}
 else if(new URLSearchParams(location.search).get('plan')==='35')loadProject(false);
 const rootStyle=document.documentElement,themeKey='labstudio.colorMode';
