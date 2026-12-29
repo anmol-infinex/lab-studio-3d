@@ -275,6 +275,14 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 .fileCounts span,#comparison strong{font:600 12px/1.6 "Segoe UI",sans-serif;border-radius:5px;padding:2px 8px}
 .fileCounts .original,#originalTotal{background:#13394a;color:#6bd6ff}
 .fileCounts .new,#newTotal{background:#432c13;color:#ffac54}
+#kitPanel{margin:10px 0;padding:10px;border:1px solid #8996a54d;border-radius:10px}
+#kitPanel summary{cursor:pointer;font-weight:650;font-size:14px}
+#kitPanel summary small{float:right;margin:0}
+#kitPanel small{font-size:11px;line-height:1.4;opacity:.84;display:block}
+#kitNames{margin:10px 0;width:100%}#kitNames b{border:1px solid currentColor;border-radius:4px;padding:1px 4px;margin-right:6px}
+#kitList button{display:grid;grid-template-columns:48px 1fr 14px;text-align:left;align-items:center;width:100%;padding:6px;white-space:normal;height:auto;gap:6px;margin-top:6px;font-size:12px}
+#kitList img{width:48px;border-radius:5px;background:#77859440}#kitList strong{font-size:17px}
+#kitList small{margin:3px 0 0;font-weight:400}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><input hidden id="htmlFile" type="file" accept=".html,.htm,text/html">
 <button id="openHtml" title="Open HTML from this device" aria-label="Open HTML"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Open HTML</span></button>
@@ -357,6 +365,10 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <h2 id="lab105Heading">LAB Equipment</h2>
 <button id="open104" aria-label="LAB No. 104"><span>LAB No. 104</span><span id="lab104Total">Open ↗</span></button>
 <button id="openSurvey" aria-label="LAB Number 105"><span>LAB Number 105</span><span id="lab105Total">Open ↗</span></button>
+<details id="kitPanel"><summary>New Equipment <small>10</small></summary>
+<button type="button" id="kitNames" aria-pressed="true" class="on"><b>D</b> Display names</button>
+<small>Choose an item, then click the map. Estimated width × depth × height in mm.</small>
+<div id="kitList"></div></details>
 <div id="surveyTools" hidden>
 <div class="row"><button id="tourButton">Inside views ↗</button><button id="moveLabItem">Move selected</button></div>
 <select id="fieldList" aria-label="Locate equipment"></select>
@@ -1130,6 +1142,114 @@ function model104(g,o){
  }
 }
 
+// Estimated envelopes in metres, width × depth × height. No preset inventory changes.
+const newKit=[
+ ['reader','Microplate Reader',.53,.58,.51,'Thermo Fisher · ELISA / multimode · 96 & 384 wells · 200–1000 nm incl. 450 nm · absorbance, fluorescence, luminescence · endpoint, kinetic, scan, heat & shake'],
+ ['micro','Micro Centrifuge',.29,.48,.26,'Eppendorf / Thermo · 15,000 rpm · refrigerated'],
+ ['vortex','Vortex Mixer',.15,.19,.17,'Tarsons · digital'],
+ ['cold','Laboratory Freezer −20°C',.73,.82,1.96,'Thermo Fisher · upright'],
+ ['ultra','Laboratory Freezer −80°C',.88,.96,1.98,'Thermo Fisher · ultra-low temperature'],
+ ['pump','Vacuum Pump & Desiccator',.69,.34,.36,'Tarsons / Labtop · oil-free · paired set'],
+ ['meter','Conductivity Meter',.35,.25,.28,'Labtronics · digital with cell'],
+ ['uv','UV-Vis Spectrophotometer',.58,.46,.23,'Systronics 2202 · double beam'],
+ ['scope','Fluorescence Microscope',.32,.51,.54,'Upright fluorescence microscopy'],
+ ['tips','Micropipette Set',.21,.21,.34,'Eppendorf / Thermo · 0.1–2, 2–20, 20–200, 100–1000 µL']
+].map(([form,name,w,d,h,description])=>({...item('Instrument',0,0,0,h>1?0:.9),v:'newKit',form,name,w,d,h,ref:[w,h,d],description,status:'Proposed'}));
+
+function kitModel(g,o){
+ const {w,h,d,form}=o;
+ g.scale.set(w,h,d);
+ const blue=0x147bc3,navy=0x183851,grey=0xcbd3da,red=0xd33230,green=0x40ebad;
+ const b=(...a)=>box(g,...a),c=(x,y,z,r,l,color)=>b(x,y,z,r,l,r,color,true);
+ const disc=(x,y,z,r,l,color)=>{let m=c(x,y,z,r,l,color);m.rotation.x=Math.PI/2;return m};
+ const panel=(x,y,z,width,height)=>{
+  b(x,y,z,width,height,.018,navy);
+  b(x-width*.12,y,z+.011,width*.58,height*.58,.01,green);
+  for(let i=0;i<2;i++)disc(x+width*.33,y+height*(i-.5)*.37,z+.015,.024,.012,i?red:white);
+ };
+ const vents=(x,y,z,n,width)=>{for(let i=0;i<n;i++)b(x,y+i*.023,z,width,.01,.012,stone)};
+ const feet=()=>{for(let x of [-.37,.37])for(let z of [-.36,.36])c(x,.03,z,.09,.06,black)};
+ feet();
+ switch(form){
+ case 'reader':
+  b(0,.47,0,1,.83,.96,grey);b(0,.91,0,.94,.18,.94,white);
+  b(0,.67,.47,.94,.54,.06,white);b(0,.215,.47,.94,.32,.06,white);
+  b(0,.29,.5,.71,.088,.01,stone);b(0,.278,.51,.69,.069,.02,grey);
+  b(-.35,.11,.51,.15,.034,.01,red);b(.29,.13,.51,.23,.03,.01,blue);
+  for(let i=0;i<10;i++)b(-.5,.42,-.34+i*.037,.008,.22,.014,stone);
+  break;
+ case 'micro':
+  b(0,.39,-.03,.98,.68,.92,grey);b(0,.81,-.105,1,.16,.78,white);
+  b(0,.897,-.105,.94,.02,.74,navy);b(0,.95,-.105,.96,.1,.76,grey);
+  b(0,.39,.369,.97,.55,.18,white).rotation.x=-.29;
+  panel(0,.52,.436,.59,.15);
+  for(let i=-2;i<=2;i++)disc(i*.16,.30,.49,i%2?.117:.06,.055,blue);
+  for(let i=0;i<11;i++)b(-.494,.42,-.39+i*.045,.015,.31,.015,metal);
+  break;
+ case 'vortex':
+  b(0,.37,0,.92,.64,.82,blue);b(0,.38,.4,.78,.6,.07,white).rotation.x=-.17;
+  c(0,.731,0,.44,.13,stone);c(0,.87,0,.79,.18,black);
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)c(i*.116,.98,j*.116,.067,.04,stone);
+  for(let x of [-.18,.18]){panel(x,.53,.39,.31,.13);disc(x,.33,.45,.098,.05,metal);b(x,.18,.48,.15,.097,.032,black)}
+  break;
+ case 'cold':case 'ultra':{
+  const u=form==='ultra';
+  b(0,.52,-.06,1,.96,.86,grey);b(0,.517,.38,.98,.943,.03,stone);
+  b(0,u?.59:.45,.423,.98,u?.81:.8,.086,white);
+  b(0,u?.112:.925,.417,.98,u?.13:.14,.08,grey);
+  panel(u?-.2:.205,u?.715:.92,.473,.315,.08);
+  b(-.35,.957,.47,.19,.015,.01,red);
+  for(const y of [.50,.67])b(-.45,y,.478,.07,.025,.055,metal);
+  b(-.45,.585,.502,.046,.194,.03,u?stone:metal);
+  if(u)vents(.249,.067,.464,5,.38);
+  break;
+ }
+ case 'pump':
+  disc(-.27,.31,-.02,.37,.56,metal).scale.z=.48;
+  b(-.27,.575,-.02,.32,.18,.42,grey);
+  for(let i=0;i<7;i++)b(-.4+i*.043,.701,-.02,.021,.104,.41,metal);
+  for(let x of [-.38,-.16])b(x,.8,0,.023,.2,.052,black);
+  b(-.27,.9,0,.24,.05,.05,black);disc(-.27,.31,.274,.135,.04,red);
+  for(let i=0;i<2;i++){let m=b(.248,i?.696:.275,0,.474,i?.35:.45,.94,glass,true);m.material=frosted}
+  for(let y of [.08,.50,.85])b(.248,y,0,.48,.047,.96,0x70c5d9,true);
+  b(.248,.37,0,.424,.039,.84,white,true);c(.248,.93,0,.064,.14,blue);
+  for(let i=0;i<6;i++)b(-.107+i*.023,.54+.09*Math.sin(i*.63),.01,.032,.057,.05,navy);
+  break;
+ case 'meter':
+  b(-.2,.17,0,.56,.25,.91,white);b(-.2,.32,-.21,.53,.19,.46,grey);
+  b(-.2,.418,-.21,.365,.02,.28,green);b(-.2,.298,.22,.41,.02,.32,blue);
+  for(let i=0;i<5;i++)c(-.2+.145*Math.cos(i*1.257),.327,.22+.1*Math.sin(i*1.257),.055,.042,white);
+  c(.36,.5,-.32,.033,.94,metal);b(.303,.941,-.12,.14,.05,.51,metal);
+  c(.25,.58,.11,.061,.79,black);c(.25,.27,.11,.35,.44,glass).material=frosted;c(.25,.09,.11,.35,.049,metal);
+  break;
+ case 'uv':
+  b(0,.126,0,.98,.138,.95,black);b(0,.5,0,1,.67,1,0xeee4cb);
+  b(-.204,.91,0,.56,.164,.95,0xcdbd9e);b(.284,.91,-.19,.396,.16,.58,0xd6c6a7);
+  b(.284,.881,.287,.394,.103,.36,trim);b(.233,.436,.503,.39,.139,.02,navy);
+  b(.233,.435,.515,.302,.024,.01,white);
+  for(let i=0;i<9;i++)b(.5,.52,-.35+i*.04,.01,.31,.014,stone);
+  break;
+ case 'scope':
+  b(0,.112,0,.78,.132,.91,white);b(0,.46,-.31,.51,.73,.24,grey);b(0,.43,-.44,.44,.58,.1,blue);
+  b(0,.736,-.076,.55,.137,.53,white);b(0,.843,.09,.48,.114,.34,white);
+  c(0,.626,.074,.45,.085,black);b(0,.425,.05,.98,.046,.44,black);c(0,.304,.071,.29,.19,stone);
+  for(let side of [-1,1]){
+   c(.12*side,.54,.08,.097,.11,metal).rotation.z=.25*side;
+   c(.14*side,.912,.254,.122,.202,black).rotation.x=1.02;
+   c(.309*side,.282,-.21,.198,.158,black).rotation.z=1.571;
+  }
+  c(0,.938,-.089,.188,.12,black);b(0,.13,.461,.174,.033,.02,blue);break;
+ case 'tips':
+  c(0,.062,0,.97,.066,grey);c(0,.48,0,.094,.81,metal);c(0,.714,0,.838,.068,grey);
+  for(let i=0;i<4;i++){
+   let x=.32*Math.cos(i*1.571+.42),z=.32*Math.sin(i*1.571+.42),color=[red,0xf5ba20,blue,0x298567][i];
+   c(x,.65,z,.133,.427,white);c(x,.415,z,.084,.18,grey);c(x,.252,z,.036,.161,white);
+   c(x,.915,z,.053,.106,metal);c(x,.966,z,.129,.067,color);c(x,.813,z,.143,.034,color);
+   b(x,.645,z+.063,.074,.099,.017,navy);
+  }
+ }
+}
+
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
@@ -1313,7 +1433,8 @@ function drawSchedule(room,w,h){
  const ctx=planPen;
  ctx.setTransform(ratio,0,0,ratio,0,0);
  ctx.clearRect(0,0,w,h);
- if(activeLayer==='all'){drawFileMarkers(room,ctx,w,h);return}
+ if(activeLayer==='all'){drawFileMarkers(room,ctx,w,h);drawKit(room,ctx,w,h);return}
+ drawKit(room,ctx,w,h);
  const project=(o)=>new V(o.x-room.W/2,o.y+o.h+.04,o.z-room.D/2).project(cam);
  function point(x,z,y=.04){
   const v=new V(x-room.W/2,y,z-room.D/2).project(cam);
@@ -1793,6 +1914,7 @@ if(o.v==='openDesk'){
  for(let side of [-1,1])b(side*(w/2-.01),(h-.05)/2,0,.02,h-.05,d-.04,oak);
  return g;
 }
+if(o.v==='newKit'&&newKit.some(t=>t.form===o.form)){kitModel(g,o);return g}
 if(o.ref&&o.v?.endsWith('104')){model104(g,o);return g}
 if(o.ref&&o.v&&o.v!=='drape'&&o.v!=='spec'){details(g,o);return g}
 if(k==='Workbench'&&['Clean bench','PCR station'].includes(o.area)){
@@ -2134,12 +2256,37 @@ function updateComparison(room){
  }
  $('summary').append(badge);
 }
+$('kitNames').onclick=function(){
+ const on=this.getAttribute('aria-pressed')!=='true';
+ this.setAttribute('aria-pressed',String(on));this.classList.toggle('on',on);draw();
+};
+function drawKit(room,ctx,w,h){
+ const names=$('kitNames').getAttribute('aria-pressed')==='true';
+ const used=[];
+ ctx.save();ctx.font='bold 11px Arial, sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+ room.o.forEach((o,i)=>{
+  if(o.v!=='newKit'||!groups[i]?.visible)return;
+  const p=new V(o.x-room.W/2,o.y+o.h+.045,o.z-room.D/2).project(cam);
+  if(Math.abs(p.x)>1||Math.abs(p.y)>1||Math.abs(p.z)>1)return;
+  const x=(1+p.x)*w/2,y=(1-p.y)*h/2;
+  const name=names?'  '+(o.name||o.k).slice(0,36):'';
+  const width=Math.min(w-6,44+ctx.measureText(name).width),left=clamp(x-width/2,3,w-width-3);
+  let top=Math.max(2,y-29);
+  while(top>23&&used.some(([l,t,r])=>left<r+3&&left+width>l-3&&Math.abs(top-t)<22))top-=22;
+  used.push([left,top,left+width]);
+  ctx.lineWidth=1.5;ctx.strokeStyle='#ff344b';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,top+18);ctx.stroke();
+  ctx.fillStyle='#ff263e';ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#be1234';ctx.beginPath();ctx.roundRect(left,top,width,19,5);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText('NEW'+name,left+7,top+10,width-12);
+ });
+ ctx.restore();
+}
 function drawFileMarkers(room,ctx,w,h){
  if(!room.fileInventory||!$('markChanges').checked)return;
  ctx.save();
  ctx.lineWidth=1.5;ctx.strokeStyle='#10202d';
  for(const key of ['original','new'])room.o.forEach((o,i)=>{
-  if(o.fileGroup!==key||!groups[i]?.visible)return;
+  if(o.v==='newKit'||o.fileGroup!==key||!groups[i]?.visible)return;
   const v=new V(o.x-room.W/2,o.y+o.h+.035,o.z-room.D/2).project(cam);
   const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
   ctx.fillStyle=key==='new'?'#ffac54':'#6bd6ff';
@@ -2305,7 +2452,7 @@ $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s).replac
  doc.querySelector('#note').textContent='Use chat to add a doorway. Check dimensions on site.';
  doc.querySelector('#placeBar').hidden=true;
  doc.querySelector('#libraryEmpty').hidden=true;
- doc.querySelector('#showGrid').classList.add('on');doc.querySelector('#measure').classList.add('on');doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+ doc.querySelector('#showGrid').classList.add('on');doc.querySelector('#measure').classList.add('on');doc.querySelector('body').className='';doc.querySelector('#view canvas').remove();for(let id of ['palette','kitList','pins','matches','mark'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('#review').hidden=true;doc.querySelector('#angles').replaceChildren();doc.querySelector('#projection').disabled=false;doc.querySelector('#feedback').textContent='Choose a photo to begin.';doc.querySelectorAll('script[src]').forEach(n=>n.remove());doc.querySelector('#install').hidden=true;doc.querySelectorAll('link[rel=manifest],link[rel=icon]').forEach(n=>n.remove());doc.querySelector('#log').replaceChildren();doc.querySelector('#prompt').textContent='';for(let el of doc.querySelectorAll('#tools button'))el.className='';doc.querySelector('#spin').textContent='▷ Turntable';doc.querySelector('#light').textContent='☀ Daylight';doc.querySelector('#plan').className='';doc.querySelector('#orbit').className='on';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}));a.download='Lab-Studio.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 let pending='',paletteReady=false,markers=[],serial=0,detector;
 const allKinds=Object.keys(sizes);
 // Keep the original equipment definitions independent of edits made on the map.
@@ -2369,7 +2516,7 @@ function showLabItem(index,closeUp=false){
  panel();draw();
 }
 function beginLabPlacement(source,moving=false){
- if(!(s.materials||s.lab104)||!source)return;
+ if(!source||!(s.materials||s.lab104||source.v==='newKit'))return;
  if(activeLayer!=='all')switchLayer('all');
  if(!moving&&s.o.length>=100)return htmlNotice('100 object limit reached.');
  arm(source.k);
@@ -2379,7 +2526,7 @@ function beginLabPlacement(source,moving=false){
 function placeLabItem(){
  const {source,moving}=labPlacement;
  const o=moving?source:structuredClone(source);
- const onBench=['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
+ const onBench=source.v==='newKit'?newKit.find(t=>t.form===source.form)?.y>0:['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
  let y=source.k==='Upper cabinets'?source.y:0;
  let base=null;
  if(onBench){
@@ -2462,11 +2609,19 @@ function thumbnails(){
  let key=new T.DirectionalLight(0xfff9f0,.57);key.position.set(3,6,4);sc.add(key,new T.HemisphereLight(0xffffff,0xccccff,.87));
  camera.position.set(3,2.6,5);camera.lookAt(0,0,0);
  let prev=r.getSize(new V()),ratio=r.getPixelRatio();r.setPixelRatio(1);r.setSize(180,144,false);r.setClearColor(0,0);
- for(let k of allKinds){
- let g=model(item(k,s.W/2,s.D/2),1);groups.pop();sc.add(g);
+ $('kitList').replaceChildren();
+ for(let entry of [...allKinds,...newKit]){
+ let kit=typeof entry!=='string',k=kit?entry.k:entry;
+ let g=model(kit?{...entry,x:s.W/2,z:s.D/2,y:0}:item(k,s.W/2,s.D/2),1);groups.pop();sc.add(g);
  let bounds=new T.Box3().setFromObject(g),center=bounds.getCenter(new V()),dims=bounds.getSize(new V()),scale=1.85/Math.max(dims.x,dims.y,dims.z);
  g.position.copy(center).multiplyScalar(-scale);g.scale.multiplyScalar(scale);r.render(sc,camera);
- let btn=document.createElement('button'),img=new Image();img.src=c.toDataURL();img.alt='';if(k==='Chair')img.style.filter='brightness(3)';btn.title=k;btn.append(img,k);btn.onclick=()=>arm(pending===k?'':k);$('palette').append(btn);sc.remove(g)
+ let btn=document.createElement('button'),img=new Image();img.src=c.toDataURL();img.alt='';if(kit){
+  const title=document.createElement('span'),dim=document.createElement('small'),add=document.createElement('strong');
+  title.textContent=entry.name;dim.textContent=[entry.w,entry.d,entry.h].map(v=>Math.round(v*1000)).join(' × ');
+  title.append(dim);add.textContent='+';btn.title=entry.description;btn.setAttribute('aria-label','Add '+entry.name);
+  btn.append(img,title,add);btn.onclick=()=>beginLabPlacement(entry);$('kitList').append(btn);sc.remove(g);continue;
+ }
+ if(k==='Chair')img.style.filter='brightness(3)';btn.title=k;btn.append(img,k);btn.onclick=()=>arm(pending===k?'':k);$('palette').append(btn);sc.remove(g)
  }
  r.setPixelRatio(ratio);r.setSize(prev.x,prev.y,false);filterLibrary();draw()
 }
