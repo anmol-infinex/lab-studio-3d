@@ -495,7 +495,121 @@ THE SOFTWARE.
 {"k":"Socket","name":"Wall socket 4","x":6.87,"z":0.06,"w":0.16,"d":0.1,"h":0.075,"y":0.97,"a":0,"status":"Existing"}],"sides":["left","right","front","back"],"doors":["right"],"replica":true,"demo":false,"project":true}}</script>
 <script id="data" type="application/json">null</script>
 <script>
-const $=id=>document.getElementById(id),T=THREE,V=T.Vector3,view=$('view'),r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}),c=r.domElement;
+// Depth-buffered canvas fallback for browsers without a usable WebGL context.
+function studioRenderer(){
+ const canvas=document.createElement('canvas');
+ const options={antialias:true,alpha:true,preserveDrawingBuffer:true};
+ try{
+  const context=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options);
+  if(context)return new THREE.WebGLRenderer({...options,canvas,context});
+ }catch{}
+ const output=document.createElement('canvas'),ctx=output.getContext('2d');
+ const textures=new WeakMap();
+ let frame,depth,W,H;
+ function setSize(width,height){
+  W=output.width=Math.max(1,width);H=output.height=Math.max(1,height);
+  frame=ctx.createImageData(W,H);depth=new Float32Array(W*H);
+ }
+ setSize(300,150);
+ function texture(m){
+  let cv=m.map?.image;
+  if(!cv?.getContext)return null;
+  if(!textures.has(cv))textures.set(cv,cv.getContext('2d').getImageData(0,0,cv.width,cv.height));
+  return textures.get(cv);
+ }
+ function tri(a,b,c,color,light,tex){
+  const ax=a.x,ay=a.y,dx=b.x-ax,dy=b.y-ay,ex=c.x-ax,ey=c.y-ay;
+  const det=dx*ey-dy*ex;
+  if(det>=-.001)return;
+  const x0=Math.max(0,Math.ceil(Math.min(ax,b.x,c.x))),x1=Math.min(W-1,Math.floor(Math.max(ax,b.x,c.x)));
+  const y0=Math.max(0,Math.ceil(Math.min(ay,b.y,c.y))),y1=Math.min(H-1,Math.floor(Math.max(ay,b.y,c.y)));
+  const R=color.r*light,G=color.g*light,B=color.b*light,buf=frame.data;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   const u=((x-ax)*ey-(y-ay)*ex)/det,v=((y-ay)*dx-(x-ax)*dy)/det,t=1-u-v;
+   if(u<-.000001||v<-.000001||t<-.000001)continue;
+   const z=t*a.z+u*b.z+v*c.z,j=y*W+x;
+   if(z>depth[j]||z>1||z< -1)continue;
+   depth[j]=z;
+   let r=255,g=255,bv=255;
+   if(tex){
+    const inv=1/(t*a.q+u*b.q+v*c.q);
+    const col=Math.min(tex.width-1,Math.max(0,Math.floor((t*a.u+u*b.u+v*c.u)*inv*tex.width)));
+    const row=Math.min(tex.height-1,Math.max(0,Math.floor((1-(t*a.v+u*b.v+v*c.v)*inv)*tex.height)));
+    let idx=4*(row*tex.width+col);
+    r=tex.data[idx];g=tex.data[idx+1];bv=tex.data[idx+2];
+   }
+   buf[4*j]=R*r;buf[4*j+1]=G*g;buf[4*j+2]=B*bv;buf[4*j+3]=255;
+  }
+ }
+ function project(p){
+  let q=1/p.w;
+  return {x:(p.x*q+1)*W/2,y:(1-p.y*q)*H/2,z:p.z*q,q,u:p.u*q,v:p.v*q};
+ }
+ function render(sc,cam){
+  const T=THREE;
+  sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);
+  const vp=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+  const light=new T.Vector3(-6,10,4).normalize();
+  sc.children.forEach(q=>{if(q.isDirectionalLight)light.copy(q.position).normalize()});
+  depth.fill(Infinity);
+  if(this.autoClear){
+   const bg=sc.background;
+   new Uint32Array(frame.data.buffer).fill(bg?.isColor?0xff000000|(bg.b*255<<16)|(bg.g*255<<8)|Math.floor(bg.r*255):0);
+  }
+  const lines=[];
+  sc.traverseVisible(m=>{
+   const geo=m.geometry,mat=m.material;
+   if(!geo?.attributes?.position||!mat||mat.opacity<.25)return;
+   const matrix=new T.Matrix4().multiplyMatrices(vp,m.matrixWorld);
+   const {position:p,normal,uv}=geo.attributes,id=geo.index?.array;
+   const pts=[],screen=[];
+   const nm=new T.Matrix3().getNormalMatrix(m.matrixWorld);
+   for(let i=0;i<p.count;i++){
+    let pt=new T.Vector4(p.getX(i),p.getY(i),p.getZ(i),1).applyMatrix4(matrix);
+    pt.u=uv?.getX(i)||0;pt.v=uv?.getY(i)||0;
+    pts.push(pt);screen.push(pt.z>=-pt.w?project(pt):null);
+   }
+   if(m.isLine){lines.push({screen,id,mat});return}
+   if(!m.isMesh||!mat.color)return;
+   const tex=texture(mat),n=new T.Vector3();
+   for(let t=0;t<(id?.length||p.count);t+=3){
+    let i=id?id[t]:t,j=id?id[t+1]:t+1,k=id?id[t+2]:t+2;
+    if(!screen[i]&&!screen[j]&&!screen[k])continue;
+    const lum=mat.isMeshBasicMaterial||mat.emissive?.r>.4?1:normal?.count ? .745+.316*Math.max(0,n.fromBufferAttribute(normal,i).applyMatrix3(nm).normalize().dot(light)):1;
+    if(screen[i]&&screen[j]&&screen[k])tri(screen[i],screen[j],screen[k],mat.color,lum,tex);
+    else{
+     const poly=[];
+     for(let [a,b] of [[i,j],[j,k],[k,i]]){
+      if(screen[a])poly.push(screen[a]);
+      if(!!screen[a]===!!screen[b])continue;
+      let A=pts[a],B=pts[b],v=(A.z+A.w)/(A.z+A.w-B.z-B.w);
+      let q=A.clone().lerp(B,v);q.u=A.u+(B.u-A.u)*v;q.v=A.v+(B.v-A.v)*v;
+      poly.push(project(q));
+     }
+     for(let l=2;l<poly.length;l++)tri(poly[0],poly[l-1],poly[l],mat.color,lum,tex);
+    }
+   }
+  });
+  ctx.putImageData(frame,0,0);
+  for(let {screen,id,mat} of lines){
+   ctx.strokeStyle=mat.color.getStyle();
+   for(let i=0;i<(id?.length||screen.length)-1;i+=2){
+    const a=screen[id?id[i]:i],b=screen[id?id[i+1]:i+1];if(!a||!b)continue;
+    let count=Math.min(W+H,Math.ceil(Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))));
+    ctx.beginPath();let pen=false;
+    for(let j=0;j<count;j++){
+     let t=j/count,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t);
+     if(x<0||x>=W||y<0||y>=H||(mat.depthTest&&depth[y*W+x]<a.z+(b.z-a.z)*t)){pen=false;continue}
+     if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;
+    }
+    ctx.stroke();
+   }
+  }
+ }
+ return {domElement:output,shadowMap:{},autoClear:true,setSize,getSize:v=>v.set(W,H,0),setPixelRatio(){},getPixelRatio:()=>1,setClearColor(){},clearDepth(){},render};
+}
+
+const $=id=>document.getElementById(id),T=THREE,V=T.Vector3,view=$('view'),r=studioRenderer(),c=r.domElement;
 c.id='sceneCanvas';view.prepend(c);r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.1,150),ray=new T.Raycaster(),sun=new T.DirectionalLight(0xfff8ea,.37);
 sun.position.set(-6,10,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-17,right:17,bottom:-17,top:17});sun.shadow.normalBias=.009;sun.shadow.bias=-.00015;scene.add(sun,new T.HemisphereLight(0xffffff,0xc5d1de,.71));
