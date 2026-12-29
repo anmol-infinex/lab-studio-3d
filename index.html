@@ -588,9 +588,9 @@ function studioRenderer(){
    for(let i=0;i<p.count;i++){
     let pt=new T.Vector4(p.getX(i),p.getY(i),p.getZ(i),1).applyMatrix4(matrix);
     pt.u=uv?.getX(i)||0;pt.v=uv?.getY(i)||0;
-    pts.push(pt);screen.push(pt.z>=-pt.w?project(pt):null);
+    pts.push(pt);screen.push((pt.z>=-pt.w||(m.isLine&&cam.isOrthographicCamera))?project(pt):null);
    }
-   if(m.isLine){lines.push({screen,id,mat});return}
+   if(m.isLine){lines.push({screen,id,mat,colors:geo.attributes.color});return}
    if(!m.isMesh||!mat.color)return;
    const tex=texture(mat),n=new T.Vector3();
    for(let t=0;t<(id?.length||p.count);t+=3){
@@ -612,14 +612,23 @@ function studioRenderer(){
    }
   });
   ctx.putImageData(frame,0,0);
-  for(let {screen,id,mat} of lines){
+  for(let {screen,id,mat,colors} of lines){
    ctx.strokeStyle=mat.color.getStyle();
    for(let i=0;i<(id?.length||screen.length)-1;i+=2){
     const a=screen[id?id[i]:i],b=screen[id?id[i+1]:i+1];if(!a||!b)continue;
-    let count=Math.min(W+H,Math.ceil(Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))));
+    if(colors)ctx.strokeStyle=new T.Color().fromBufferAttribute(colors,id?id[i]:i).getStyle();
+    const dx=b.x-a.x,dy=b.y-a.y;
+    let start=0,end=1;
+    for(const [origin,delta,size] of [[a.x,dx,W],[a.y,dy,H]]){
+     if(!delta){if(origin<0||origin>size)end=-1;continue}
+     const lo=-origin/delta,hi=(size-origin)/delta;
+     start=Math.max(start,Math.min(lo,hi));end=Math.min(end,Math.max(lo,hi));
+    }
+    if(end<=start)continue;
+    let count=Math.ceil((end-start)*Math.max(Math.abs(dx),Math.abs(dy)));
     ctx.beginPath();let pen=false;
     for(let j=0;j<count;j++){
-     let t=j/count,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t);
+     let t=start+(end-start)*j/count,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t);
      if(x<0||x>=W||y<0||y>=H||(mat.depthTest&&depth[y*W+x]<a.z+(b.z-a.z)*t)){pen=false;continue}
      if(pen)ctx.lineTo(x,y);else ctx.moveTo(x,y);pen=true;
     }
