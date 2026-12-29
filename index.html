@@ -264,6 +264,17 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 #lab105Search{width:100%}
 #surveyTools .row button{flex:1;padding:0 5px;font-size:12px}
 #surveyTools p{font-size:12px}
+#comparison{margin-bottom:16px;border-bottom:1px solid var(--edge);padding-bottom:12px}
+#comparison .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+#comparison .groupList{max-height:148px;overflow:auto;margin-top:6px;overscroll-behavior:contain}
+#comparison .groupList button{width:100%;height:auto;min-height:31px;padding:5px 7px;text-align:left;justify-content:start;white-space:normal;overflow-wrap:anywhere;font-size:12px;margin-bottom:4px}
+#comparison .groupList small{display:block;padding:4px}
+#comparison input{width:auto;height:auto;display:inline;margin:0 5px 0 0;accent-color:#ffac54}
+#bothGroups{height:28px;font-size:12px}
+.fileCounts{display:flex;gap:8px;margin-top:4px;text-shadow:none}
+.fileCounts span,#comparison strong{font:600 12px/1.6 "Segoe UI",sans-serif;border-radius:5px;padding:2px 8px}
+.fileCounts .original,#originalTotal{background:#13394a;color:#6bd6ff}
+.fileCounts .new,#newTotal{background:#432c13;color:#ffac54}
 </style>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path fill="#ffa562" d="M16 1 30 9 16 17 2 9zM2 12l12.5 7v12L2 24zM17.5 19 30 12v12l-12.5 7z"/><path stroke="#111" stroke-width="2" d="M9 5 23 13v8"/></svg><strong>Lab Studio</strong><small>3D workspace</small><i></i><button hidden id="install">Install</button><button id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Light</span></button><button id="undo" title="Undo last change" aria-label="Undo last change" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l5-5M4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></svg><span>Undo</span></button><button id="redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4v8h-8M21 12l-5-5C10 1 1 7 4 14q2 5 8 5"/></svg></button><button id="demo" title="Open example lab" aria-label="Open example lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3zM3 9h18"/></svg><span>Demo</span></button><button id="reset" title="Start an empty lab" aria-label="Start an empty lab" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg><span>New lab</span></button><input hidden id="htmlFile" type="file" accept=".html,.htm,text/html">
 <button id="openHtml" title="Open HTML from this device" aria-label="Open HTML"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>Open HTML</span></button>
@@ -335,6 +346,14 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <canvas id="interior" style="width:100%;height:auto;max-height:76vh;object-fit:contain;cursor:default"></canvas>
 <div class="row" style="margin-top:10px"><button id="prevAngle" aria-label="Previous view">←</button><strong id="angleName"></strong><button id="nextAngle" aria-label="Next view">→</button><i></i><button id="closeTour">Close</button></div></dialog>
 <div id="edit" hidden>
+<div id="comparison" hidden>
+<div class="row"><h2>Room inventory</h2><i></i><button id="bothGroups">Show both</button></div>
+<div class="groups">
+<div><strong id="originalTotal">Original</strong><div id="originalList" class="groupList"></div></div>
+<div><strong id="newTotal">New</strong><div id="newList" class="groupList"></div></div>
+</div>
+<label><input id="markChanges" type="checkbox" checked>Show original and new markers</label>
+</div>
 <h2 id="lab105Heading">LAB Equipment</h2>
 <button id="openSurvey" aria-label="LAB Number 105"><span>LAB Number 105</span><span id="lab105Total">Open ↗</span></button>
 <div id="surveyTools" hidden>
@@ -1033,7 +1052,7 @@ function scheduleRows(room){
   if(activeLayer==='4'&&!furniture.includes(kind))return;
   if(activeLayer==='5'&&room.project&&!o.legacy)return;
   if(activeLayer==='6'&&!area)return;
-  const key=activeLayer==='6'?area:o.row?'row'+o.row+'-'+o.status:i;
+  const key=activeLayer==='6'?area:o.row?'row'+o.row+'-'+o.status+'-'+o.fileGroup:i;
   if(!rows.has(key)){
    const tag=activeLayer==='6'?areas[area][0]:symbol(o,i);
    const name=activeLayer==='6'?area:(o.row&&Object.hasOwn(groupNames,o.num)?groupNames[o.num]:itemName(o));
@@ -1088,7 +1107,7 @@ function renderSchedule(){
   const chosen=row.indexes.includes(highlight>=0?highlight:sel);
   button.classList.toggle('on',chosen);
   id.textContent=row.tag;
-  label.textContent=row.name;
+  label.textContent=room.fileInventory&&activeLayer!=='6'?(things[0].fileGroup==='new'?'New · ':'Original · ')+row.name:row.name;
   const first=things[0],qty=things.reduce((n,o)=>n+(Number(o.qty)||1),0);
   const sizes=[...new Set(things.map(mm))].join(' / ');
   detail.textContent=activeLayer==='6'?things.length+(things.length===1?' item':' items'):(qty>1?'Qty '+qty+' · ':'')+sizes;
@@ -1115,7 +1134,7 @@ function drawSchedule(room,w,h){
  const ctx=planPen;
  ctx.setTransform(ratio,0,0,ratio,0,0);
  ctx.clearRect(0,0,w,h);
- if(activeLayer==='all')return;
+ if(activeLayer==='all'){drawFileMarkers(room,ctx,w,h);return}
  const project=(o)=>new V(o.x-room.W/2,o.y+o.h+.04,o.z-room.D/2).project(cam);
  function point(x,z,y=.04){
   const v=new V(x-room.W/2,y,z-room.D/2).project(cam);
@@ -1763,12 +1782,17 @@ $('itemTitle').onchange=()=>{
  object.name=$('itemTitle').value.trim()||object.k;
  refresh();
 };
-function panel(){status();objectIdentity(s.o[sel]);fields($('room'),s,[['W','Width',s.demo?5:2,30],['D','Length',s.demo?5:2,30],['H','Height',2.3,8]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option((q.name||q.k)+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
+function panel(){status();objectIdentity(s.o[sel]);fields($('room'),s,[['W','Width',s.demo?5:2,30],['D','Length',s.demo?5:2,30],['H','Height',2.3,8]]);let o=s.o[sel];$('pick').replaceChildren(new Option('Select an object','-1'),...s.o.map((q,i)=>new Option((s.fileInventory?inventoryLabel(q):(q.name||q.k))+'  ·  '+String(i+1).padStart(2,'0'),i)));$('pick').value=sel;$('ops').style.display=o?'flex':'none';$('fields').innerHTML='';if(o)fields($('fields'),o,[['w','Local width',.05,20],['d','Local depth',.05,20],['h','Height',.05,s.H],['y','Base elevation',0,s.H-o.h],['x','Centre from left',0,s.W],['z','Centre from back',0,s.D]])}
 function refresh(){
  highlight=-1;
  endBuild(false);
  arm('');
  // Keep one non-recursive starting snapshot through edits, undo and HTML export.
+ if(classifyAdditions(s)){
+  activeLayer='all';
+  $('newList').scrollTop=0;
+  if(!$('edit').hidden)$('edit').scrollTop=0;
+ }
  if(!s.original){
   s.original=structuredClone(s);
   activeLayer='all';
@@ -1870,6 +1894,73 @@ else if(drag.mode==='orbit'){yaw-=dx*.009;pitch=clamp(pitch+dz*.007,.16,1.53)}
 else pan.add(new V(-dx/unit,dz/unit,0).applyQuaternion(cam.quaternion));draw()};
 c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>{drag=null;c.style.cursor='grab'};
 // Parse saved state in an inert template. Never attach imported nodes to the editor.
+// File provenance is independent of the editable Existing / Proposed status.
+function startComparison(room){
+ room.fileInventory=true;
+ for(const o of room.o)o.fileGroup=o.fileGroup==='new'?'new':'original';
+ return room;
+}
+function classifyAdditions(room){
+ if(!room.fileInventory)return false;
+ let added=false;
+ for(const o of room.o)if(!o.fileGroup){
+  o.fileGroup='new';
+  added=true;
+ }
+ return added;
+}
+function inventoryLabel(o){
+ return (o.fileGroup==='new'?'New':'Original')+' · '+(o.name||o.k);
+}
+function updateComparison(room){
+ const enabled=room.fileInventory===true && activeLayer!=='5';
+ $('comparison').hidden=!enabled;
+ if(!enabled)return;
+ const rows={original:[],new:[]};
+ room.o.forEach((o,i)=>rows[o.fileGroup==='new'?'new':'original'].push(i));
+ const badge=document.createElement('div');
+ badge.className='fileCounts';
+ for(const key of ['original','new']){
+  const label=key==='original'?'Original':'New',ids=rows[key];
+  const chip=document.createElement('span');
+  chip.className=key;chip.textContent=label+' '+ids.length;badge.append(chip);
+  $(key+'Total').textContent=chip.textContent;
+  const list=$(key+'List'),scroll=list.scrollTop;
+  list.replaceChildren();
+  if(!ids.length){
+   const text=document.createElement('small');
+   text.textContent=key==='original'?'No original items':'Add an item to see it here';
+   list.append(text);
+  }
+  if(key==='new')ids.reverse();
+  for(const i of ids){
+   const o=room.o[i],button=document.createElement('button');
+   button.textContent=String(i+1).padStart(2,'0')+'  '+(o.name||o.k);
+   button.title=inventoryLabel(o)+' · '+mm(o);
+   button.classList.toggle('on',i===sel);
+   button.onclick=()=>showLabItem(i,true);
+   list.append(button);
+  }
+  list.scrollTop=scroll;
+ }
+ $('summary').append(badge);
+}
+function drawFileMarkers(room,ctx,w,h){
+ if(!room.fileInventory||!$('markChanges').checked)return;
+ ctx.save();
+ ctx.lineWidth=1.5;ctx.strokeStyle='#10202d';
+ for(const key of ['original','new'])room.o.forEach((o,i)=>{
+  if(o.fileGroup!==key||!groups[i]?.visible)return;
+  const v=new V(o.x-room.W/2,o.y+o.h+.035,o.z-room.D/2).project(cam);
+  const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
+  ctx.fillStyle=key==='new'?'#ffac54':'#6bd6ff';
+  ctx.beginPath();ctx.arc(x,y,key==='new'?5:3.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+ });
+ ctx.restore();
+}
+$('markChanges').onchange=draw;
+$('bothGroups').onclick=()=>{switchLayer('all');tab(true);sel=-1;panel();fit()};
+
 function readLayout(text){
  const template=document.createElement('template');
  template.innerHTML=text;
@@ -1884,10 +1975,14 @@ function readLayout(text){
  }
  let room;
  try{room=JSON.parse(data.textContent)}catch{throw Error('The saved layout data is damaged.')}
- if(room===null)throw Error('This file contains the editor without a saved layout. Use Save HTML to export a room.');
+ if(room===null){
+  // Recognize the previously distributed offline preset without executing imported JS.
+  if(text.includes("JSON.parse($('data').textContent)||(materialsRoom()),sel="))room=materialsRoom();
+  else throw Error('This file contains the editor without a saved layout. Use Save HTML to export a room.');
+ }
  const layout=validateRoom(room);
  if(room.original)layout.original=validateRoom(room.original);
- return {layout};
+ return {layout:startComparison(layout)};
 }
 function validateRoom(room){
  const between=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
@@ -1904,6 +1999,7 @@ function validateRoom(room){
    throw Error('Invalid or unsupported object '+(index+1)+'.');
   }
   const object={k,x,y,z,w,d,h,a};
+  if(room.fileInventory===true&&entry.fileGroup==='new')object.fileGroup='new';
   // Preserve inventory labels from the bundled lab examples.
   for(const key of ['name','catalog','v','form','zone','num','qty','row','loc','legacy','status','area']){
    if(['row','qty'].includes(key)){
@@ -1997,14 +2093,14 @@ $('htmlFile').onchange=async event=>{
  refresh();
  $('orbit').click();
  drawer(false);
- if(s.project)switchLayer('1');else tab(true);
+ tab(true);$('edit').scrollTop=0;$('markChanges').checked=true;draw();
  view.scrollIntoView({block:'nearest'});
  htmlNotice('Opened '+file.name+' · Undo restores the previous layout.');
 };
 
 $('save').onclick=()=>{endBuild();$('data').textContent=JSON.stringify(s).replace(/</g,'\\u003c');let doc=document.documentElement.cloneNode(true);
  doc.querySelector('#layoutMenu').hidden=true;
- for(const id of ['equipment105','lab105Options','fieldList'])doc.querySelector('#'+id).replaceChildren();
+ for(const id of ['equipment105','lab105Options','fieldList','originalList','newList'])doc.querySelector('#'+id).replaceChildren();
  doc.querySelectorAll('#type > option').forEach(el=>el.remove());
  doc.querySelector('#schedule').replaceChildren();
  doc.querySelector('#sheetChoice').replaceChildren();
@@ -2177,7 +2273,7 @@ function deposit(e){
  if(s.o.length>=100){arm('');htmlNotice('100 object limit reached.');return}
  let step=n=>snapping?Math.round(n*20)/20:round(n);
  let o=item(pending,step(p.x+s.W/2),step(p.z+s.D/2),0,y);if(o.k==='Partition')o.h=s.H;
- arm('');add(o);if(activeLayer==='all')$('pick').scrollIntoView({block:'nearest'})
+ arm('');add(o);if(activeLayer==='all'&&!s.fileInventory)$('pick').scrollIntoView({block:'nearest'})
 }
 $('photoTab').onclick=()=>{hideSheet();arm('');$('edit').hidden=$('assistant').hidden=true;$('photos').hidden=false;for(let id of ['photoTab','editTab','chatTab'])$(id).classList.toggle('on',id==='photoTab')};
 options($('mark'),'Chair');
@@ -2495,7 +2591,7 @@ function advanced(q){
  if(new Set(units).size>1)throw Error('Use one unit per object edit.');
  let factor=({feet:.3048,ft:.3048,foot:.3048,cm:.01,mm:.001,in:.0254,inch:.0254,inches:.0254})[units[0]]||1;
  if(action==='delete'||action==='remove'){detach(sel);sel=-1;return 'Removed '+o.k}
- if(action==='copy'||action==='duplicate'){if(s.o.length>=100)throw Error('Object limit reached.');if(devices.includes(o.k)&&o.y>0)place(o.k,'',undefined,o);else{let other={...o};locate(other,'');limit(other);sel=s.o.push(other)-1;}return 'Duplicated '+o.k}
+ if(action==='copy'||action==='duplicate'){if(s.o.length>=100)throw Error('Object limit reached.');if(devices.includes(o.k)&&o.y>0)place(o.k,'',undefined,o);else{let other={...o};delete other.fileGroup;locate(other,'');limit(other);sel=s.o.push(other)-1;}return 'Duplicated '+o.k}
  if(action==='rotate'){let degrees=numbers[0]??90;if(!Number.isFinite(degrees)||degrees%90)throw Error('Choose a multiple of 90 degrees.');o.a=(o.a+degrees)%360}
  if(action==='rotate'&&(span(o)[0]>s.W||span(o)[1]>s.D))throw Error('The rotated item would not fit.');
  if(action==='resize'){
@@ -2526,11 +2622,11 @@ function status(){
  const s=visibleRoom();
  $('summary').replaceChildren();let b=document.createElement('b');$('surveyTools').hidden=!s.materials;
  if(s.materials){
-  $('fieldList').replaceChildren(new Option('Locate equipment…','-1'),...s.o.map((o,i)=>new Option((i+1)+' · '+(o.name||o.k),i)));
+  $('fieldList').replaceChildren(new Option('Locate equipment…','-1'),...s.o.map((o,i)=>new Option((i+1)+' · '+(s.fileInventory?inventoryLabel(o):(o.name||o.k)),i)));
   $('fieldList').value=String(sel);
  }
  updateEquipment(s);
- b.textContent=s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());
+ b.textContent=s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());updateComparison(s);
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
 }
 function wallAction(side,remove,door){
@@ -2569,7 +2665,7 @@ function place(k,where='',length,template=null){
  let lateral=['left','right'].includes(where),a=lateral?(where==='left'?270:90):where==='front'?180:0;
  if(k==='Glass cabinet')a=(a+90)%360;
  let o=item(k,s.W/2,s.D/2,a,k==='Upper cabinets'?1.5:0);
- if(template)Object.assign(o,structuredClone(template));if(k==='Partition'){o.h=s.H;if(length)o.w=length}
+ if(template){Object.assign(o,structuredClone(template));delete o.fileGroup;}if(k==='Partition'){o.h=s.H;if(length)o.w=length}
  if(k==='Workbench'&&length)o.w=length;
  let [w,d]=span(o);if(w>s.W||d>s.D||o.w<.05)throw Error('That item does not fit. Try another length or direction.');
  if(devices.includes(k)){
@@ -3083,7 +3179,7 @@ function run(input){
 
  endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);let request=msg;msg=converse(plain(msg),reply);if(!msg)return;
  if(msg.startsWith('infer ')){if(brain)return infer(plain(request),seq);retryRequest={seq,text:plain(request),state:JSON.stringify(s),sel};return say('Enable AI to interpret this request, or try a direct command like “add 2 chairs”.')}
- if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.materials?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
+ if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.fileInventory?inventoryLabel(t):s.materials?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(msg==='redo')return say(revert(true)?'Redone. '+roomInfo():'Nothing to redo.');
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');revert();return say('Undone. '+roomInfo())}
@@ -3196,7 +3292,7 @@ if(location.protocol==='https:'||location.hostname==='localhost'){
 }
 refresh();tab(true);
 if(s.materials)$('generalLibrary').open=false;
-if(s.project){switchLayer('1');$('plan').click()}
+if(s.project&&!s.fileInventory){switchLayer('1');$('plan').click()}
 else if(new URLSearchParams(location.search).get('plan')==='35')loadProject(false);
 const rootStyle=document.documentElement,themeKey='labstudio.colorMode';
 const nightIcon='<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>';
