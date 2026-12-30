@@ -133,6 +133,25 @@ def test_studio():
             assert page.locator("#schedule button").count() == expected
         page.click("#undo")
         assert page.evaluate("s.o.length === 3 && !s.project")
+        # New photo-based classroom must not replace the earlier labs.
+        page.click("#editTab")
+        page.click("#openTraining")
+        assert page.evaluate("s.training && s.o.length === 49 && groups.length === 49")
+        assert page.evaluate("s.o.filter(o=>o.v==='trainingChair').length === 30")
+        assert page.evaluate("s.o.filter(o=>o.v==='trainingBench').length === 6")
+        assert page.evaluate("!document.querySelector('#hint').hidden") is False
+        page.click("#tourButton")
+        assert "1 / 6" in page.inner_text("#angleName")
+        page.click("#nextAngle")
+        assert "2 / 6" in page.inner_text("#angleName")
+        page.click("#closeTour")
+        page.click("#open104")
+        assert page.evaluate("s.lab104 && !s.training")
+        page.click("#openSurvey")
+        assert page.evaluate("s.materials && !s.training")
+        page.click("#openTraining")
+        assert page.evaluate("s.training")
+        page.click("#reset")
         # Exercise the real parser and placement engine without rendering
         # hundreds of intermediate frames. Include bounds checks on every step.
         report = page.evaluate(CASES)

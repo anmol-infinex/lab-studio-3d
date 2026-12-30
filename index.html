@@ -251,8 +251,8 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 @container(max-width:680px){#layerBar:not([hidden])~#summary{display:none}}
 @media(max-height:560px){#sheets{padding:8px;gap:5px;overflow:auto}#schedule{min-height:150px}#sheetCaption{font-size:11px}}
 #lab105Heading{margin-bottom:9px;color:var(--muted);font-size:11px;letter-spacing:1.4px}
-#open104,#openSurvey{display:flex;justify-content:space-between;width:100%;height:42px;margin-bottom:10px;font-weight:600}
-#lab104Total,#lab105Total{font-size:12px;font-weight:400}
+#open104,#openSurvey,#openTraining{display:flex;justify-content:space-between;width:100%;height:42px;margin-bottom:10px;font-weight:600}
+#lab104Total,#lab105Total,#trainingTotal{font-size:12px;font-weight:400}
 #surveyTools{margin:0 0 14px;padding:12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel)}
 #equipment105{max-height:clamp(180px,31vh,340px);overflow:auto;overscroll-behavior:contain}
 #equipment105>div{display:grid;grid-template-columns:minmax(0,1fr) 35px 32px;gap:3px;align-items:center;border-bottom:1px solid var(--edge);padding:3px 0}
@@ -365,6 +365,7 @@ body.sheetOpen.focus.open #tabs button:not(#closePanel){display:none}
 <h2 id="lab105Heading">LAB Equipment</h2>
 <button id="open104" aria-label="LAB No. 104"><span>LAB No. 104</span><span id="lab104Total">Open ↗</span></button>
 <button id="openSurvey" aria-label="LAB Number 105"><span>LAB Number 105</span><span id="lab105Total">Open ↗</span></button>
+<button id="openTraining" aria-label="Training and research classroom"><span>Training &amp; Research Room</span><span id="trainingTotal">Open ↗</span></button>
 <details id="kitPanel"><summary>New Equipment <small>10</small></summary>
 <button type="button" id="kitNames" aria-pressed="true" class="on"><b>D</b> Display names</button>
 <small>Choose an item, then click the map. Estimated width × depth × height in mm.</small>
@@ -1250,12 +1251,137 @@ function kitModel(g,o){
  }
 }
 
+// Training room — estimated from the six supplied reference photographs, not a site survey.
+function trainingRoom(){
+ const W=9,D=8.2,H=2.8,o=[];
+ const add=(k,name,v,x,z,w,d,h,a=0,y=0)=>o.push({k,name,catalog:name,v,x,z,w,d,h,a,y,status:'Existing'});
+ for(const x of [2.12,6.88])for(const z of [2.12,3.9,5.68]){
+  add('Workbench','White study bench with power rail','trainingBench',x,z,3.28,.72,.76);
+  for(const offset of [-1.19,-.4,.4,1.19])
+   add('Chair','White mesh task chair','trainingChair',x+offset,z+.77,.62,.62,1.04);
+ }
+ add('Instructor desk','Instructor teaching desk','trainingDesk',4.5,1.03,1.48,.69,.76,180);
+ add('Chair','Instructor office chair','trainingChair',4.5,.34,.62,.62,1.04,180);
+ for(let i=0;i<5;i++)add('Chair','Spare white mesh chair','trainingChair',5.55+i*.65,.84,.62,.62,1.04,180);
+ add('Whiteboard','Portable whiteboard','trainingBoard',.82,1.07,.85,.45,1.73,90);
+ add('Instrument','Wall mounted teaching display','trainingScreen',4.75,.13,2.06,.14,1.19,0,1.13);
+ for(const [x,z] of [[.24,.25],[8.76,.25],[8.76,3.62],[.24,7.95],[8.76,7.95]])
+  add('Oak column','Oak-clad structural column','trainingColumn',x,z,.48,.46,H);
+ for(const [x,z] of [[1.3,3.9],[6.1,5.68],[7.6,3.9],[2.5,5.68]])
+  add('Computer','Open laptop','trainingLaptop',x,z,.37,.31,.26,0,.76);
+ add('Computer','Desktop monitor and keyboard','trainingPC',8.03,2.12,.58,.42,.48,0,.76);
+ return {training:true,W,D,H,sides:['left','right','front','back'],doors:['back'],o};
+}
+let trainingRounded;
+function trainingPad(g,x,y,z,w,h,d,color,angle=0){
+ if(!trainingRounded){
+  const sh=new T.Shape(),r=.17;
+  sh.moveTo(-.5+r,-.5);sh.lineTo(.5-r,-.5);sh.quadraticCurveTo(.5,-.5,.5,-.5+r);sh.lineTo(.5,.5-r);sh.quadraticCurveTo(.5,.5,.5-r,.5);sh.lineTo(-.5+r,.5);sh.quadraticCurveTo(-.5,.5,-.5,.5-r);sh.lineTo(-.5,-.5+r);sh.quadraticCurveTo(-.5,-.5,-.5+r,-.5);
+  trainingRounded=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false,curveSegments:8});trainingRounded.translate(0,0,-.5);
+ }
+ const mat=mats[color]??=new T.MeshStandardMaterial({color,roughness:.78});
+ const m=new T.Mesh(trainingRounded,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.rotation.x=angle;m.castShadow=m.receiveShadow=true;g.add(m);return m;
+}
+function trainingModel(g,o){
+ const {w,d,h,v}=o,b=(...a)=>box(g,...a),gray=0x8d969d,frame=0xf0f1ef,dark=0x34393e,beige=0xd1b58e;
+ if(v==='trainingBench'||v==='trainingDesk'){
+  b(0,h-.022,0,w,.044,d,frame);
+  b(0,(h-.06)/2,-d*.34,w-.06,h-.06,.047,oak);
+  for(const x of [-w/2+.035,w/2-.035]){
+   if(v==='trainingDesk')b(x,(h-.05)/2,0,.05,h-.05,d-.04,oak);
+   else {
+    for(const z of [-d*.39,d*.39])b(x,(h-.04)/2,z,.045,h-.04,.045,frame);
+    b(x,.055,0,.045,.042,d-.08,frame);b(x,h-.075,0,.045,.045,d-.08,frame);
+   }
+  }
+  if(v==='trainingBench'){
+   b(0,h+.075,-d*.41,w,.15,.055,frame);
+   for(let x=-w/2+.31;x<w/2-.12;x+=.77){
+    b(x,h+.078,-d*.41+.031,.133,.066,.006,0xe6e6e3);
+    for(const dx of [-.035,.035]){b(x+dx,h+.084,-d*.41+.035,.009,.022,.004,gray);b(x+dx,h+.058,-d*.41+.035,.006,.006,.004,gray)}
+   }
+  }
+ } else if(v==='trainingChair'){
+  const f=w/.62;g.scale.set(f,h/1.04,d/.62);
+  trainingPad(g,0,.47,-.02,.49,.49,.078,gray,-Math.PI/2);
+  b(0,.27,0,.055,.35,.055,dark,true);b(0,.365,0,.092,.19,.092,frame,true);
+  trainingPad(g,0,.79,.206,.49,.49,.045,frame,-.14);
+  trainingPad(g,0,.802,.179,.423,.42,.018,gray,-.14);
+  for(let j=0;j<16;j++)b(0,.626+j*.023,.164+(j*.023)*.14,.37,.003,.004,0x9fa7a9);
+  for(const x of [-.25,.25]){
+   b(x,.615,.105,.038,.24,.046,frame).rotation.x=.2;
+   trainingPad(g,x,.695,-.02,.077,.29,.04,frame,-Math.PI/2);
+  }
+  for(let i=0;i<5;i++){const a=i*2*Math.PI/5;
+   b(.14*Math.sin(a),.067,.14*Math.cos(a),.046,.052,.32,frame).rotation.y=a;
+   b(.28*Math.sin(a),.043,.28*Math.cos(a),.066,.075,.066,dark,true);
+  }
+ } else if(v==='trainingScreen'){
+  b(0,h/2,0,w,h,d,dark);b(0,h/2,d/2+.006,w-.043,h-.043,.012,0x242a31);
+  b(0,h/2,d/2+.014,w-.061,h-.061,.005,0x202428);b(.07,.012,d/2+.014,.021,.005,.006,0x5ec590);
+ } else if(v==='trainingBoard'){
+  b(0,h*.67,0,w,h*.64,.045,0x80898d).rotation.x=.1;
+  b(0,h*.67,.028,w-.055,h*.59,.014,white).rotation.x=.1;
+  for(const x of [-w*.36,w*.36]){b(x,h*.28,0,.036,h*.56,.04,metal);b(x,.038,0,.04,.04,d,metal)}
+  for(let i=0;i<6;i++)b(-w*.12,h*.45+i*.123,.061,w*(.35+.13*Math.sin(i)),.009,.003,0xc7ccd0);
+ } else if(v==='trainingColumn'){
+  b(0,h/2,0,w,h,d,oak);
+ } else if(v==='trainingLaptop'){
+  b(0,.019,0,w,.035,d,0x343a43);b(0,.041,.035,w*.89,.006,d*.57,0x555d65);
+  b(0,h*.55,-d*.40,w,h*.92,.027,dark).rotation.x=-.15;
+  b(0,h*.55,-d*.40+.018,w*.91,h*.8,.006,0x283e58).rotation.x=-.15;
+ } else if(v==='trainingPC'){
+  b(0,h*.63,-.095,w,h*.67,.045,dark);b(0,h*.63,-.069,w*.94,h*.60,.009,0x20262b);
+  b(0,h*.21,-.10,.045,h*.35,.045,dark);b(0,.017,-.10,.23,.034,.14,dark);
+  b(0,.019,.12,w*.86,.025,.128,dark);
+ }
+}
+function trainingWall(g,side,len,h,room){
+ const sign=side==='left'||side==='front'?-1:1,L=len/2,wallColor=0xf2f1ed;
+ const b=(x,y,z,w,t,d,c)=>box(g,x,y,z*sign,w,t,d,c);
+ function section(x,w){
+  if(w<=0)return;
+  b(x,h/2,0,w,h,.11,wallColor);b(x,.40,.061,w,.8,.023,oak);
+  b(x,.803,.076,w,.035,.026,trim);b(x,.038,.078,w,.075,.022,0x767b7f);
+ }
+ if(side==='back'&&room.doors.includes(side)){
+  const cx=-L+1.24,opening=1.46;
+  section((-L+cx-opening/2)/2,cx-opening/2+L);
+  section((cx+opening/2+L)/2,L-cx-opening/2);
+  b(cx,(h+2.15)/2,0,opening,h-2.15,.11,wallColor);
+  b(cx,2.16,.06,opening+.10,.085,.08,trim);
+  for(const a of [-1,1]){
+   b(cx+a*(opening/2+.02),1.075,.06,.065,2.15,.085,trim);
+   b(cx+a*.36,1.07,.06,.705,2.14,.045,oak);
+   b(cx+a*.44,1.26,.085,.10,1.39,.012,0x95a5ab);
+   b(cx+a*.12,1.02,.115,.025,.32,.042,metal);
+  }
+ }else section(0,len);
+ if(side==='front'){
+  const ww=len-.55,hh=h-.96,y=(h+.80)/2;
+  b(0,y,.083,ww+.12,hh+.10,.045,trim);
+  b(0,y,.112,ww,hh,.019,0xd1d7d7);
+  for(let i=0;i<5;i++)b(0,y-hh/2+.15+i*.19,.126,ww,.015,.008,0xbfc9ca);
+  for(let i=1;i<4;i++)b(-ww/2+ww*i/4,y,.13,.016,hh,.012,0xb4b8b9);
+ }
+ if(side==='right'){
+  for(const cx of [-len*.30,len*.22]){
+   const ww=Math.min(2.35,len*.31),hh=h-.94,y=(h+.85)/2;
+   b(cx,y,.081,ww+.12,hh+.10,.043,0x665b54);
+   b(cx,y,.11,ww,hh,.035,0xc6d8e0);
+   b(cx,y+.28,.14,ww,Math.max(.4,hh-.56),.021,0xe8e2d8);
+   for(let j=0;j<4;j++)b(cx,.91+j*.15,.159,ww,.025,.022,0x505154);
+   b(cx,y,.159,.045,hh,.022,0x505154);
+   b(cx,.835,.12,ww+.13,.06,.13,oak);
+  }
+ }
+}
 function initial(){let o=[item('Central island',3.7,4),item('Glass cabinet',.275,5.7),item('Upper cabinets',7.22,3.1,0,1.63)];
 for(let [x,z,a] of [[1.35,1.15,0],[5.9,1.15,0],[6.28,3.22,90],[6.28,5,90],[5,2.9,270],[5,4,270],[5,5.12,270],[2.45,3.3,90]])o.push(item('Chair',x,z,a));
 for(let [x,z,a] of [[1.22,.35,0],[.35,3.52,270],[7.03,5,90],[4.19,3,270],[4.19,5,270],[3.22,3.4,90]])o.push(item('Computer',x,z,a,.9));
 for(let [x,z,a] of [[2,.34,0],[4.7,.34,0],[5.7,.34,0],[.34,1.55,270],[.34,2.56,270],[.34,4.24,270],[7.04,2.5,90],[7.04,3.35,90],[3.24,4.6,90]])o.push(item('Instrument',x,z,a,.9));
 return {demo:true,sides:["left","right","back"],doors:[],W:7.4,D:7.2,H:2.85,o}}
-let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(new URLSearchParams(location.search).get('lab')==='104'?lab104Room():['105','materials'].includes(new URLSearchParams(location.search).get('lab'))?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
+let spinning=false,snapping=false,evening=false;let s=JSON.parse($('data').textContent)||(new URLSearchParams(location.search).get('lab')==='training'?trainingRoom():new URLSearchParams(location.search).get('lab')==='104'?lab104Room():['105','materials'].includes(new URLSearchParams(location.search).get('lab'))?materialsRoom():initial()),sel=-1,historyList=[],yaw=-.49,pitch=.72,topView=false,zoom=1,pan=new V(),show=true,groups=[],wall=[],outline,marks=[],target,unit;
 const benchKinds=[...workSurfaces,'Partition','Oak column','Glass cabinet','Upper cabinets'];
 const layerButtons=[...document.querySelectorAll('#layoutMenu [data-layer]')];
 let activeLayer='all';
@@ -1900,6 +2026,7 @@ function rejuWall(g,side,len,h,room){
 
 function model(o,i,room=s){let {k,x,y,z,a,w,d,h}=o,g=group(x-room.W/2,y,z-room.D/2,a);groups.push(g);g.userData.index=i;
 let b=(...args)=>box(g,...args);
+if(o.v?.startsWith('training')){trainingModel(g,o);return g}
 if(o.v==='field'&&o.ref&&o.form){surveyModel(g,o);return g}
 if(rejuKinds.includes(k))rejuModel(k,b);
 if(o.v==='spec'&&typeof o.form==='string'&&['D','M','L','R','F'].includes(o.zone)){apparatus(g,o);return g}
@@ -1972,7 +2099,7 @@ if(k==='Whiteboard'){
 }
 let n=sizes[k];g.scale.set(w/n[0],h/n[2],d/n[1]);return g}
 function rebuild(){const s=visibleRoom();root.traverse(q=>{if(q.isLine){q.geometry.dispose();q.material.dispose()}});root.clear();groups=[];wall=[];let {W:w,D:d,H:h}=s,X=w/2,Z=d/2;
-box(root,0,-.09,0,w,.18,d,(s.materials||s.lab104)?0xc5c1ba:s.photoRoom?0xb0ada8:0xd7dadd);
+box(root,0,-.09,0,w,.18,d,s.training?0xaaa9a6:(s.materials||s.lab104)?0xc5c1ba:s.photoRoom?0xb0ada8:0xd7dadd);
 if(activeLayer==='0')extensionFloor(s);
 for(let x=-X+.6;x<X;x+=.6)box(root,x,.001,0,.007,.002,d,0xb8c2c9);
 for(let z=-Z+.6;z<Z;z+=.6)box(root,0,.001,z,w,.002,.007,0xb8c2c9);
@@ -1981,6 +2108,7 @@ for(let side of ['left','right','back','front']){
  let g=group(lateral?(side==='left'?-X-.055:X+.055):0,0,lateral?0:(side==='front'?Z+.055:-Z-.055),lateral?90:0);
  wall.push(g);g.userData.side=side;
  if(!s.sides.includes(side))continue;
+ if(s.training&&(!s.doors.includes(side)||side==='back')){trainingWall(g,side,len,h,s);continue}
  if(s.lab104&&(!s.doors.includes(side)||side==='right')){wall104(g,side,len,h,s);continue}
  if(s.materials&&(!s.doors.includes(side)||side==='left')){materialsWall(g,side,len,h,s);continue}
  if(s.photoRoom&&(!s.doors.includes(side)||side==='right')){rejuWall(g,side,len,h,s);continue}
@@ -2347,6 +2475,7 @@ function validateRoom(room){
  });
  const layout={W,D,H,o:objects,sides,doors,demo};
  if(room.project===true)layout.project=true;
+ if(room.training===true)layout.training=true;
  if(room.lab104===true)layout.lab104=true;
  else if(room.materials===true)layout.materials=true;
  if(room.photoRoom===true)layout.photoRoom=true;
@@ -2460,24 +2589,24 @@ const lab105Templates=new Map(materialsRoom().o.map(o=>[o.name||o.k,o]));
 const lab105Rows=new Map();
 let labPlacement=null;
 const equipmentKey=o=>o.catalog||(o.v==='field'?o.name:o.k);
-let catalog104=false;
+let catalog104='105';
 function updateEquipment(room){
- const is104=room.lab104===true,enabled=is104||room.materials===true;
- if(catalog104!==is104){
-  catalog104=is104;
+ const is104=room.lab104===true,isTraining=room.training===true,enabled=is104||isTraining||room.materials===true,kind=isTraining?'training':is104?'104':'105';
+ if(catalog104!==kind){
+  catalog104=kind;
   lab105Templates.clear();lab105Rows.clear();
-  for(const o of (is104?lab104Room():materialsRoom()).o)lab105Templates.set(o.name||o.k,o);
+  for(const o of (isTraining?trainingRoom():is104?lab104Room():materialsRoom()).o)lab105Templates.set(o.name||o.k,o);
   $('lab105Search').value='';$('lab105Empty').hidden=true;
   buildEquipmentList();
  }
- const title=is104?'LAB 104':'LAB 105';
+ const title=isTraining?'Training & Research Room':is104?'LAB 104':'LAB 105';
  $('lab105Options').label=title+' equipment';
  $('lab105Search').placeholder='Search '+title+' equipment';
  $('lab105Search').setAttribute('aria-label',$('lab105Search').placeholder);
  $('equipment105').setAttribute('aria-label',title+' equipment list');
  $('restore105').textContent='Restore original '+title;
- $('surveyEstimate').textContent='Room dimensions and equipment names are estimated from '+(is104?8:11)+' photos.';
- for(const [button,total,active] of [['open104','lab104Total',is104],['openSurvey','lab105Total',!!room.materials]]){
+ $('surveyEstimate').textContent='Room dimensions and equipment names are estimated from '+(isTraining?6:is104?8:11)+' photos. Verify on site.';
+ for(const [button,total,active] of [['open104','lab104Total',is104],['openSurvey','lab105Total',!!room.materials],['openTraining','trainingTotal',isTraining]]){
   $(button).classList.toggle('on',active);
   $(button).setAttribute('aria-pressed',String(active));
   $(total).textContent=active?room.o.length+' items':'Open ↗';
@@ -2516,7 +2645,7 @@ function showLabItem(index,closeUp=false){
  panel();draw();
 }
 function beginLabPlacement(source,moving=false){
- if(!source||!(s.materials||s.lab104||source.v==='newKit'))return;
+ if(!source||!(s.materials||s.lab104||s.training||source.v==='newKit'))return;
  if(activeLayer!=='all')switchLayer('all');
  if(!moving&&s.o.length>=100)return htmlNotice('100 object limit reached.');
  arm(source.k);
@@ -2527,7 +2656,7 @@ function placeLabItem(){
  const {source,moving}=labPlacement;
  const o=moving?source:structuredClone(source);
  const onBench=source.v==='newKit'?newKit.find(t=>t.form===source.form)?.y>0:['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
- let y=source.k==='Upper cabinets'?source.y:0;
+ let y=source.k==='Upper cabinets'||source.v==='trainingScreen'?source.y:0;
  let base=null;
  if(onBench){
   for(const t of s.o){
@@ -2984,13 +3113,13 @@ $('editTab').onclick=()=>tab(true);$('chatTab').onclick=()=>tab(false);
 function roomInfo(s=visibleRoom()){return [s.W,s.D,s.H].map(n=>+n.toFixed(3)).join(' × ')+' m · '+s.sides.length+' walls · '+s.doors.length+(s.doors.length===1?' door · ':' doors · ')+s.o.length+' objects'}
 function status(){
  const s=visibleRoom();
- $('summary').replaceChildren();let b=document.createElement('b');$('surveyTools').hidden=!(s.materials||s.lab104);
- if(s.materials||s.lab104){
+ $('summary').replaceChildren();let b=document.createElement('b');$('surveyTools').hidden=!(s.materials||s.lab104||s.training);
+ if(s.materials||s.lab104||s.training){
   $('fieldList').replaceChildren(new Option('Locate equipment…','-1'),...s.o.map((o,i)=>new Option((i+1)+' · '+(s.fileInventory?inventoryLabel(o):(o.name||o.k)),i)));
   $('fieldList').value=String(sel);
  }
  updateEquipment(s);
- b.textContent=s.lab104?'LAB 104 · estimated':s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());updateComparison(s);
+ b.textContent=s.training?'Training & Research Room · estimated':s.lab104?'LAB 104 · estimated':s.materials?'LAB 105 · estimated':s.project?(activeLayer==='5'?'Existing laboratory':'Research lab · proposal'):s.photoRoom?'Reju2 · estimated':s.demo?'Example lab':s.sides.length?'Custom lab':'Open floor';$('summary').append(b,roomInfo());updateComparison(s);
  $('sides').replaceChildren();for(let side of directions){let el=document.createElement('button');el.textContent=side[0].toUpperCase()+side.slice(1);el.className=s.sides.includes(side)?'on':'';el.onclick=()=>run((s.sides.includes(side)?'Remove ':'Add ')+side+' wall');$('sides').append(el)}
 }
 function wallAction(side,remove,door){
@@ -3543,7 +3672,7 @@ function run(input){
 
  endBuild();arm('');let msg=input.trim();if(!msg)return;say(msg,true);let request=msg;msg=converse(plain(msg),reply);if(!msg)return;
  if(msg.startsWith('infer ')){if(brain)return infer(plain(request),seq);retryRequest={seq,text:plain(request),state:JSON.stringify(s),sel};return say('Enable AI to interpret this request, or try a direct command like “add 2 chairs”.')}
- if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.fileInventory?inventoryLabel(t):(s.lab104||s.materials)?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
+ if(/^(inventory|list items|what is in (the |my )?lab|summary)[?]?$/i.test(msg)){let counts=[...s.o.reduce((m,t)=>{const key=s.fileInventory?inventoryLabel(t):(s.lab104||s.materials||s.training)?(t.name||t.k):t.k;return m.set(key,(m.get(key)||0)+1)},new Map())];return say(roomInfo()+'\n'+counts.map(([k,n])=>k+' × '+n).join('\n'))}
  if(/^(help|commands|examples)\??$/i.test(msg))return say(guide);
  if(msg==='redo')return say(revert(true)?'Redone. '+roomInfo():'Nothing to redo.');
  if(/^undo$/i.test(msg)){if(!historyList.length)return say('Nothing to undo.');revert();return say('Undone. '+roomInfo())}
@@ -3569,6 +3698,27 @@ function ceiling(){
  const g=group(0,s.H,0),w=s.W,d=s.D;
  const b=(...args)=>box(g,...args);
  b(0,.04,0,w,.08,d,0xededeb);
+ if(s.training){
+  for(let x=-w/2+.6;x<w/2;x+=.6)b(x,-.004,0,.009,.008,d,0x9ca09f);
+  for(let z=-d/2+.6;z<d/2;z+=.6)b(0,-.004,z,w,.008,.009,0x9ca09f);
+  for(const x of [-w*.32,0,w*.32])for(const z of [-d*.34,0,d*.34]){
+   const panel=b(x,-.012,z,.57,.018,.57,0xf9feff);panel.material.emissive.setHex(0xcceaff);
+  }
+  for(const x of [-w*.24,w*.24]){
+   b(x,-.025,0,.88,.06,.88,white);
+   b(x,-.061,0,.64,.019,.64,0x969c9f);
+   for(const a of [-1,1]){
+    b(x+a*.365,-.053,0,.045,.013,.68,0x616970);
+    b(x,-.053,a*.365,.68,.013,.045,0x616970);
+   }
+   for(const z of [-d*.30,d*.30]){
+    b(x,-.17,z,.035,.34,.035,white,true);b(x,-.34,z,.22,.105,.22,white,true);
+    for(let j=0;j<3;j++){const q=j*2*Math.PI/3;b(x+.39*Math.sin(q),-.35,z+.39*Math.cos(q),.135,.018,.65,white).rotation.y=q}
+   }
+  }
+  for(const z of [-d*.39,d*.39]){b(0,-.025,z,.11,.045,.11,white,true);b(0,-.05,z,.045,.012,.045,0x9a9c9b,true)}
+  g.traverse(m=>m.castShadow=false);return g;
+ }
  for(let i=-6;i<=6;i++){
   b(w*i/13,0,0,.008,.006,d,metal);
   b(0,0,d*i/13,w,.006,.008,metal);
@@ -3602,7 +3752,9 @@ function tour(){
  endBuild();stopSpin();if(activeLayer!=='all')switchLayer('all');
  const dialog=$('tour'),screen=$('interior'),camera=new T.PerspectiveCamera(65,1,.035,100);
  const {W:w,D:d}=s,roof=ceiling();
- const views=s.lab104?[
+ const views=s.training?[
+ ['Rear centre toward teaching display',.5,.96,.5,.06],['Front centre toward glazing',.5,.12,.5,.95],['Rear right corner',.94,.94,.25,.22],['Front left corner',.10,.12,.75,.81],['Centre aisle',.5,.68,.5,.06],['Window-side benches',.91,.63,.38,.23]
+ ]:s.lab104?[
  ['Room overview',.81,.94,.36,.35],['Storage and fabrication',.28,.91,.12,.3],
  ['Corridor bench',.4,.18,.98,.44],['Island',.5,.97,.5,0],
  ['Instrument bench',.67,.58,.99,.53],['Plotter and desktop machines',.31,.48,0,.46],
@@ -3647,7 +3799,13 @@ function openSurveyRoom(reset=false,is104=false){
 }
 $('open104').onclick=()=>openSurveyRoom(false,true);
 $('openSurvey').onclick=()=>openSurveyRoom();
-$('restore105').onclick=()=>openSurveyRoom(true,!!s.lab104);
+function openTrainingRoom(reset=false){
+ if(!s.training||reset){keep();s=trainingRoom();lastTarget=null}
+ $('generalLibrary').open=false;$('lab105Search').value='';$('lab105Search').oninput();
+ show=true;switchLayer('all');setMode('select');$('orbit').click();tab(true);fit();$('edit').scrollTop=0;
+}
+$('openTraining').onclick=()=>openTrainingRoom();
+$('restore105').onclick=()=>s.training?openTrainingRoom(true):openSurveyRoom(true,!!s.lab104);
 $('fieldList').onchange=e=>showLabItem(+e.target.value,true);
 $('demo').onclick=()=>{keep();s=initial();sel=0;show=true;refresh();fit();say('Loaded the photo-based demo with estimated measurements. Undo returns to your design.')};
 say($('data').textContent==='null'?'Try “Plan stations”, “Review layout” or “Add 5 chairs”. Follow up with “make it 7” or “move it left 20 cm”.\n\nTry “Build a lab 8 m wide, 10 m long and 3 m high with a front door”.':'Your saved design is ready. Type a command or select Edit manually.');
@@ -3661,7 +3819,7 @@ if(location.protocol==='https:'||location.hostname==='localhost'){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}});
 }
 refresh();tab(true);
-if(s.materials||s.lab104)$('generalLibrary').open=false;
+if(s.materials||s.lab104||s.training)$('generalLibrary').open=false;
 if(s.project&&!s.fileInventory){switchLayer('1');$('plan').click()}
 else if(new URLSearchParams(location.search).get('plan')==='35')loadProject(false);
 const rootStyle=document.documentElement,themeKey='labstudio.colorMode';

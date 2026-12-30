@@ -22,6 +22,10 @@ Enter one request at a time, or separate steps with a semicolon.
 
 Dimensions use width × length × height. Use metres, centimetres, millimetres or feet. Custom floor dimensions range from 2 to 30 m and height from 2.3 to 8 m. Doorways are centred on a wall. The nearest walls cut away automatically in 3D. Use the plan view to inspect all sides.
 
+## Training and research classroom
+
+Open the [Training & Research Room](https://lab-studio-3d.vercel.app/?lab=training) or choose its button in Manual edit → LAB Equipment. The editable photo-based reconstruction includes six study benches with power rails, 24 task chairs plus spare/instructor seating, a teaching desk, display, portable whiteboard, laptops, oak columns and window/partition details. Use Inside views to inspect the tiled ceiling, LED panels, fans and cassette AC units. All geometry is procedural; source photographs are not published. Room dimensions (9 × 8.2 × 2.8 m), furniture counts and positions are estimates, not surveyed measurements. Existing LAB 104, LAB 105 and research layouts are unchanged.
+
 ## Research lab drawings
 
 Open [the research plan](https://lab-studio-3d.vercel.app/?plan=35) or choose **Layout → Open 35-item lab plan**. The plan is bundled for offline use. Select a drawing, search the schedule and click a row to highlight the corresponding objects. Edit opens the selected object's properties, including its label and installation status. PNG exports include visible callouts.
