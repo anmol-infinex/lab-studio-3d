@@ -1263,7 +1263,7 @@ function trainingRoom(){
  add('Instructor desk','Instructor teaching desk','trainingDesk',4.5,1.03,1.48,.69,.76,180);
  add('Chair','Instructor office chair','trainingChair',4.5,.34,.62,.62,1.04,180);
  for(let i=0;i<5;i++)add('Chair','Spare white mesh chair','trainingChair',5.55+i*.65,.84,.62,.62,1.04,180);
- add('Whiteboard','Portable whiteboard','trainingBoard',.82,1.07,.85,.45,1.73,90);
+ add('Whiteboard','Portable whiteboard','trainingBoard',.82,1.07,.85,.45,1.73,0);
  add('Instrument','Wall mounted teaching display','trainingScreen',4.75,.13,2.06,.14,1.19,0,1.13);
  for(const [x,z] of [[.24,.25],[8.76,.25],[8.76,3.62],[.24,7.95],[8.76,7.95]])
   add('Oak column','Oak-clad structural column','trainingColumn',x,z,.48,.46,H);
@@ -1307,7 +1307,12 @@ function trainingModel(g,o){
   b(0,.27,0,.055,.35,.055,dark,true);b(0,.365,0,.092,.19,.092,frame,true);
   trainingPad(g,0,.79,.206,.49,.49,.045,frame,-.14);
   trainingPad(g,0,.802,.179,.423,.42,.018,gray,-.14);
-  for(let j=0;j<16;j++)b(0,.626+j*.023,.164+(j*.023)*.14,.37,.003,.004,0x9fa7a9);
+  trainingPad(g,0,.792,.233,.423,.42,.016,gray,-.14);
+  for(let j=0;j<16;j++){
+   const y=.626+j*.023,z=(y-.79)*-.14;
+   b(0,y,.16+z,.37,.0025,.004,0x9fa7a9);
+   b(0,y,.246+z,.37,.0025,.004,0x9fa7a9);
+  }
   for(const x of [-.25,.25]){
    b(x,.615,.105,.038,.24,.046,frame).rotation.x=.2;
    trainingPad(g,x,.695,-.02,.077,.29,.04,frame,-Math.PI/2);
@@ -2655,7 +2660,7 @@ function beginLabPlacement(source,moving=false){
 function placeLabItem(){
  const {source,moving}=labPlacement;
  const o=moving?source:structuredClone(source);
- const onBench=source.v==='newKit'?newKit.find(t=>t.form===source.form)?.y>0:['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
+ const onBench=source.v==='newKit'?newKit.find(t=>t.form===source.form)?.y>0:['divider104','spine104','yellow104'].includes(source.v)||source.form==='shelf'||['trainingLaptop','trainingPC'].includes(source.v)||(source.k==='Instrument'&&(lab105Templates.get(equipmentKey(source))?.y??source.y)>0);
  let y=source.k==='Upper cabinets'||source.v==='trainingScreen'?source.y:0;
  let base=null;
  if(onBench){
